@@ -361,6 +361,62 @@ const articles = [
       { type: "tip", text: "Une fois installée, retrouvez le mode ❄️ Hivernage sur l'accueil pour préparer votre batterie à l'hiver, avec le temps de charge estimé." },
     ],
   },
+    {
+    id: "tuto-configurer-batterie",
+    lang: "fr",
+    slug: "tutoriel-configurer-batterie-batlife",
+    title: "Tutoriel : Comment configurer votre batterie dans BatLife",
+    description: "Apprenez à ajouter et configurer votre vélo ou trottinette en quelques clics. Suivez notre guide vidéo pour démarrer du bon pied.",
+    date: "2026-12-03",
+    readTime: 2,
+    category: "Tutoriels",
+    icon: "🛠️",
+    content: [
+      { type: "p", text: "Bienvenue sur BatLife ! Avant de pouvoir suivre la santé de votre batterie et d'enregistrer vos trajets, il y a une première étape indispensable : configurer votre matériel. C'est très simple, et ça ne prend que quelques secondes." },
+      { type: "h2", text: "Pourquoi est-il important de bien configurer sa batterie ?" },
+      { type: "p", text: "Pour que BatLife calcule votre autonomie et votre état de santé (SoH) avec précision, l'application a besoin de connaître les caractéristiques de votre batterie. Une fois ces informations entrées, vous n'aurez plus jamais à y toucher." },
+      { type: "list", items: [
+        "Le nom de votre vélo ou trottinette (pour vous y retrouver si vous en avez plusieurs).",
+        "La tension nominale (indiquée sur la batterie ou dans la notice).",
+        "La capacité en Ah (Ampères-heure).",
+        "Le courant de votre chargeur (facultatif, mais utile pour les temps de charge)."
+      ]},
+      { type: "h2", text: "La vidéo explicative" },
+      { type: "p", text: "Rien de mieux qu'une démonstration en images. Regardez ci-dessous comment ajouter et configurer une batterie dans l'application :" },
+      { type: "instagram", url: "https://www.instagram.com/reel/Dc0xDlbPKgj/" },
+      { type: "tip", text: "Vous avez plusieurs vélos ou trottinettes ? C'est tout l'intérêt du mode multi-batterie de BatLife ! Vous pouvez ajouter chaque batterie séparément et passer de l'une à l'autre en un clic depuis l'écran d'accueil." },
+      { type: "h2", text: "Et après ?" },
+      { type: "p", text: "Une fois votre batterie configurée, vous êtes prêt à utiliser l'application. Vous pouvez par exemple lancer un suivi de charge pour votre prochaine recharge. Si vous avez le moindre doute sur une étape, n'hésitez pas à nous contacter !" }
+    ]
+  },
+    {
+    id: "tuto-configure-battery",
+    lang: "en",
+    slug: "tutorial-configure-battery-batlife",
+    title: "Tutorial: How to set up your battery in BatLife",
+    description: "Learn how to add and configure your bike or scooter in a few clicks. Follow our video guide to get started on the right foot.",
+    date: "2026-12-03",
+    readTime: 2,
+    category: "Tutorials",
+    icon: "🛠️",
+    content: [
+      { type: "p", text: "Welcome to BatLife! Before you can track your battery's health and record your trips, there is one essential first step: setting up your equipment. It's very simple and only takes a few seconds." },
+      { type: "h2", text: "Why is it important to set up your battery correctly?" },
+      { type: "p", text: "For BatLife to calculate your range and state of health (SoH) accurately, the app needs to know your battery's specifications. Once this information is entered, you'll never have to touch it again." },
+      { type: "list", items: [
+        "The name of your bike or scooter (to help you find it if you have several).",
+        "The nominal voltage (indicated on the battery or in the manual).",
+        "The capacity in Ah (Amp-hours).",
+        "Your charger's current (optional, but useful for charging times)."
+      ]},
+      { type: "h2", text: "The video guide" },
+      { type: "p", text: "There's nothing better than a visual demonstration. Watch below how to add and configure a battery in the app:" },
+      { type: "instagram", url: "https://www.instagram.com/reel/Dc0xDlbPKgj/" },
+      { type: "tip", text: "Do you have several bikes or scooters? That's the whole point of BatLife's multi-battery mode! You can add each battery separately and switch between them with one click from the home screen." },
+      { type: "h2", text: "What's next?" },
+      { type: "p", text: "Once your battery is set up, you're ready to use the app. You can, for example, start a charge tracking session for your next recharge. If you have any doubts about a step, don't hesitate to contact us!" }
+    ]
+  },
   {
     id: "calibration" ,
     lang: "fr" ,

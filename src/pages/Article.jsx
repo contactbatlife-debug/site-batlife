@@ -38,6 +38,31 @@ function Block({ block }) {
       return <VideoEmbed videoId={block.videoId} title={block.title} />;
     default:
       return null;
+          case "instagram":
+      return (
+        <div className="my-6 flex justify-center">
+          <blockquote
+            className="instagram-media"
+            data-instgrm-permalink={block.url}
+            data-instgrm-version="14"
+            style={{
+              background: '#FFF',
+              border: 0,
+              borderRadius: '12px',
+              boxShadow: '0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)',
+              margin: '1px',
+              maxWidth: '540px',
+              minWidth: '326px',
+              padding: 0,
+              width: '99.375%'
+            }}
+          >
+            <a href={block.url} target="_blank" rel="noopener noreferrer">
+              Voir cette publication sur Instagram
+            </a>
+          </blockquote>
+        </div>
+      );
   }
 }
 
@@ -61,6 +86,17 @@ export default function Article() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [slug]);
+    // Charger le script Instagram
+  useEffect(() => {
+    if (window.instgrm) {
+      window.instgrm.Embeds.process();
+    } else {
+      const script = document.createElement("script");
+      script.src = "//www.instagram.com/embed.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
   }, [slug]);
 
   if (!article) {
