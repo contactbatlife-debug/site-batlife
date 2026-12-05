@@ -30,8 +30,11 @@ function fillTemplate(html, head, markup) {
   sub(/(<meta name="robots" content=")[^"]*(")/, (m, a, b) => `${a}${head.robots}${b}`);
   sub(/(<link rel="canonical" href=")[^"]*(")/, (m, a, b) => `${a}${escAttr(head.canonical)}${b}`);
 
+  sub(/<html lang="fr">/, `<html lang="${head.lang || "fr"}">`);
+
   for (const [prop, val] of [
     ["og:type", head.ogType],
+    ["og:locale", head.ogLocale || "fr_FR"],
     ["og:title", head.title],
     ["og:description", head.description],
     ["og:url", head.canonical],
@@ -53,9 +56,15 @@ function fillTemplate(html, head, markup) {
     (m, a, b) => `${a}\n${ld}\n    ${b}`
   );
 
-  if (head.publishedTime) {
-    sub("</head>", `  <meta property="article:published_time" content="${head.publishedTime}" />\n  </head>`);
+  // Balises hreflang (FR ↔ EN + x-default) + date de publication, dans le HTML statique
+  let extraHead = "";
+  for (const alt of head.alternates || []) {
+    extraHead += `  <link rel="alternate" hreflang="${alt.hreflang}" href="${escAttr(alt.href)}" />\n`;
   }
+  if (head.publishedTime) {
+    extraHead += `  <meta property="article:published_time" content="${head.publishedTime}" />\n`;
+  }
+  if (extraHead) sub("</head>", `${extraHead}  </head>`);
 
   sub('<div id="root"></div>', `<div id="root">${markup}</div>`);
   return out;
@@ -80,9 +89,10 @@ const routes = ["/", "/articles", ...articles.map((a) => `/${a.slug}`)];
 for (const route of routes) {
   const head = headForRoute(route);
   const html = fillTemplate(template, head, render(route));
-  const file = route === "/" ? "index.html" : path.join(route.slice(1), "index.html");
+  // Fichiers PLATS (slug.html) : Cloudflare Pages sert alors /slug SANS slash final,
+  // ce qui aligne URL servie = canonical = sitemap (fin des doublons avec/sans slash).
+  const file = route === "/" ? "index.html" : route.slice(1) + ".html";
   const dest = path.join(dist, file);
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);
   console.log(`  ✔ ${route.padEnd(42)} → dist/${file} (${(html.length / 1024).toFixed(1)} Ko)`);
 }

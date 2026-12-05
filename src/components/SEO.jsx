@@ -44,14 +44,15 @@ export default function SEO() {
   useEffect(() => {
     const head = headForRoute(pathname);
 
-    // ➕ NOUVEAU : Nettoyer les anciennes balises alternate avant d'ajouter les nouvelles
-    document.head.querySelectorAll('link[rel="alternate"]').forEach(el => el.remove());
+    // ➕ NOUVEAU : Nettoyer les balises hreflang (sans toucher au lien RSS alternate)
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
 
     document.title = head.title;
+    document.documentElement.lang = head.lang || "fr";
     upsertMeta("name", "description", head.description);
     upsertMeta("name", "robots", head.robots);
     upsertMeta("property", "og:site_name", SITE.name);
-    upsertMeta("property", "og:locale", SITE.locale);
+    upsertMeta("property", "og:locale", head.ogLocale || SITE.locale);
     upsertMeta("property", "og:type", head.ogType);
     upsertMeta("property", "og:title", head.title);
     upsertMeta("property", "og:description", head.description);

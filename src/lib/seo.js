@@ -55,6 +55,8 @@ export function headForRoute(pathname) {
     ogType: "website",
     image: abs(SITE.defaultImage),
     publishedTime: null,
+    lang: "fr",
+    ogLocale: "fr_FR",
     alternates: [], // ➕ NOUVEAU
     jsonld: {
       "@context": "https://schema.org",
@@ -107,6 +109,8 @@ export function headForRoute(pathname) {
     
     // ➕ NOUVEAU : Génération des balises hreflang (alternates)
     const alternates = [];
+    // Auto-référence (recommandé par Google : chaque page se liste elle-même)
+    alternates.push({ hreflang: isFr ? "fr" : "en", href: canonical });
     if (counterpartSlug) {
       // Lien vers la version alternative (EN si on est en FR, FR si on est en EN)
       alternates.push({
@@ -126,6 +130,8 @@ export function headForRoute(pathname) {
       description: article.description,
       ogType: "article",
       publishedTime: article.date,
+      lang: isFr ? "fr" : "en",
+      ogLocale: isFr ? "fr_FR" : "en_US",
       alternates, // ➕ NOUVEAU : on retourne le tableau
       jsonld: {
         "@context": "https://schema.org",
