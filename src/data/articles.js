@@ -2,6 +2,208 @@
 // { type: "video", videoId: "ID_YOUTUBE", title: "Titre de la vidéo" }
 
 const articles = [
+    {
+    id: "laisser-batterie-branchee",
+    lang: "fr",
+    slug: "laisser-batterie-vae-branchee",
+    title: "Faut-il laisser sa batterie de vélo électrique branchée ? Le vrai du faux",
+    description: "Laisser le chargeur branché après la charge, charger tous les jours même après 5 km : ce qui est sans risque, ce qui use la batterie, et la routine simple à adopter.",
+    date: "2026-12-05",
+    readTime: 4,
+    category: "Entretien",
+    icon: "🔌",
+    content: [
+      { type: "p", text: "C'est le débat le plus courant chez les propriétaires de VAE : « je laisse branché toute la nuit, c'est grave ? » et « je recharge tous les jours même après 5 km, j'abîme ma batterie ? ». Bonne nouvelle : les deux réponses sont plutôt rassurantes, à condition de comprendre ce qui use vraiment une batterie Li-Ion." },
+      { type: "h2", text: "Après la charge complète : faut-il débrancher ?" },
+      { type: "p", text: "Un chargeur d'origine moderne et le BMS de la batterie coupent le courant une fois le plein atteint. Laisser la batterie branchée quelques heures après la fin de charge n'est donc pas dangereux : elle ne « continue pas de charger »." },
+      { type: "list", items: [
+        "Quelques heures après le plein : sans risque, la charge est coupée par le chargeur et le BMS.",
+        "Plusieurs jours à 100 % : à éviter. Ce n'est pas le chargeur qui use la batterie, c'est le temps passé à tension maximale.",
+        "Chargeur branché à vide, sans batterie : consommation minime mais inutile ; débranchez-le par habitude, et pour la sécurité."
+      ]},
+      { type: "warning", text: "Chargez toujours sur une surface non inflammable, chargeur découvert (il chauffe), avec le chargeur d'origine ou un modèle strictement compatible. Un chargeur bas de gamme sans coupure fiable est le vrai risque, pas la durée de branchement." },
+      { type: "h2", text: "Charger tous les jours, même après 5 km ?" },
+      { type: "p", text: "Les batteries Li-Ion n'ont pas d'« effet mémoire » : recharger après 20 % ou après 60 % de décharge ne les abîme pas. Les charges partielles répétées sont même plus douces que les grands cycles complets. Ce qui compte, c'est le temps passé aux extrêmes et la température." },
+      { type: "list", items: [
+        "Pas d'effet mémoire : une petite recharge quotidienne est parfaitement saine.",
+        "Ce qui use : le temps passé à 100 % ou sous 10 %, la chaleur, et les décharges profondes répétées.",
+        "Bonne habitude : au quotidien, restez dans la zone 20–80 % ; réservez le plein complet aux longues sorties, en partant peu après la fin de charge."
+      ]},
+      { type: "tip", text: "Dans BatLife, enregistrez vos charges : l'app compte les cycles réels (deux demi-charges = un cycle) et estime votre SoH. Vous verrez noir sur blanc que vos petites recharges quotidiennes ne « consomment » pas un cycle complet." },
+      { type: "h2", text: "Et la nuit, dans tout ça ?" },
+      { type: "p", text: "Charger la nuit n'est pas un problème en soi avec un chargeur d'origine en bon état : la coupure automatique fait son travail. Le risque vient d'un chargeur défectueux, d'une batterie endommagée ou d'un environnement inflammable — pas de l'obscurité." },
+      { type: "list", items: [
+        "Évitez de charger en plein soleil ou dans un garage surchauffé : la chaleur est l'ennemi n°1.",
+        "Ne chargez jamais une batterie sous 0 °C : laissez-la d'abord revenir à température ambiante.",
+        "Batterie gonflée, chaude ou qui sent le solvant : ne la rechargez pas, faites-la examiner."
+      ]},
+      { type: "h2", text: "La routine simple à retenir" },
+      { type: "list", items: [
+        "Au quotidien : charges partielles dans la zone 20–80 %, sans culpabiliser.",
+        "Avant une longue sortie : plein complet, et départ peu après la fin de charge.",
+        "Après la charge : débranchez si la batterie doit rester immobilisée plusieurs jours.",
+        "Stockage prolongé : autour de 45 % de charge, au frais et au sec (mode ❄️ Hivernage de BatLife).",
+        "Toujours le chargeur d'origine, à température modérée, sur surface non inflammable."
+      ]},
+      { type: "tip", text: "Le meilleur indicateur que votre routine est bonne : un SoH qui descend lentement, cycle après cycle. Suivez-le dans BatLife plutôt que de vous fier aux mythes — et si la jauge affiche n'importe quoi, pensez d'abord à la recalibrer." }
+    ]
+  },
+  {
+    id: "reinitialiser-batterie-vae",
+    lang: "fr",
+    slug: "reinitialiser-batterie-vae",
+    title: "Réinitialiser une batterie de vélo électrique : reset du BMS, mode d'emploi",
+    description: "Batterie qui ne charge plus ou n'affiche plus rien ? Ce qu'un reset du BMS peut faire (et ne peut pas faire), la méthode douce pas à pas, et quand s'arrêter.",
+    date: "2026-12-05",
+    readTime: 5,
+    category: "Tutoriels",
+    icon: "🔄",
+    content: [
+      { type: "p", text: "Votre batterie de VAE ne charge plus, n'affiche plus rien, ou sort 0 V au multimètre ? Avant de la déclarer morte, sachez que le BMS — le circuit de protection de la batterie — s'est peut-être simplement mis en sécurité. Dans certains cas, un « reset » doux suffit à le réveiller. Voici la méthode, et ses limites." },
+      { type: "h2", text: "Ce qu'un reset peut faire (et ne peut pas faire)" },
+      { type: "list", items: [
+        "Peut : réveiller un BMS verrouillé en protection après une décharge profonde, un court-circuit ou une surintensité.",
+        "Peut : effacer un défaut temporaire et rendre la batterie à nouveau chargeable.",
+        "Ne peut pas : restaurer des cellules usées ou réparer une cellule endommagée.",
+        "Ne peut pas : recalibrer le pourcentage affiché — ça, c'est le rôle de la calibration, pas du reset."
+      ]},
+      { type: "h2", text: "Avant de toucher à quoi que ce soit : l'inspection" },
+      { type: "list", items: [
+        "Boîtier gonflé, déformé ou fissuré : ne tentez rien, faites examiner la batterie.",
+        "Odeur de solvant, chaleur anormale, traces de fuite : stop, risque d'emballement thermique.",
+        "Connecteurs oxydés ou humides : séchez et nettoyez avant toute tentative.",
+        "Batterie encore sous garantie : passez par le revendeur, pas par le bricolage."
+      ]},
+      { type: "warning", text: "N'ouvrez jamais le boîtier d'une batterie de VAE, ne court-circuitez jamais ses bornes, et ne tentez pas de la « réveiller » avec une alimentation de laboratoire ou une autre batterie. Ces manipulations présentent un risque réel d'incendie." },
+      { type: "h2", text: "La méthode douce : repos + reconnexion" },
+      { type: "list", items: [
+        "Éteignez le vélo et retirez la batterie (si elle est amovible).",
+        "Laissez-la reposer 30 à 60 minutes à température ambiante : ce repos permet au BMS de relâcher certaines protections verrouillées.",
+        "Inspectez et séchez les contacts, puis remettez la batterie en place correctement enclenchée.",
+        "Branchez le chargeur d'origine et observez : voyant de charge normal, tension qui remonte progressivement.",
+        "Si rien ne change après 1 à 2 heures de charge surveillée, passez à l'étape suivante."
+      ]},
+      { type: "tip", text: "Notez la tension au repos dans BatLife avant et après la tentative (mode expert) : vous objectivez le résultat au lieu de vous fier au seul pourcentage du display, souvent trompeur." },
+      { type: "h2", text: "Selon les marques : bouton, veille profonde, revendeur" },
+      { type: "list", items: [
+        "Batterie avec bouton test / reset : appuyez selon la notice (souvent 5 à 10 secondes), batterie déconnectée du vélo.",
+        "Batterie en veille profonde (0 V en sortie) : certains BMS se réveillent avec une charge d'origine prolongée ; laissez 1 à 2 heures sous surveillance, sans jamais quitter des yeux une batterie qui chauffe.",
+        "Bosch, Shimano, Yamaha, Brose : pas de reset utilisateur prévu ; le diagnostic passe par le revendeur agréé avec l'outil de diagnostic constructeur.",
+        "Chargeur qui reste vert sans batterie connectée, ou rouge fixe anormal : testez d'abord le chargeur seul, il est peut-être lui-même en cause."
+      ]},
+      { type: "h2", text: "Reset ≠ calibration : ne pas confondre" },
+      { type: "p", text: "Si la batterie charge et fonctionne mais que le pourcentage affiché est incohérent (chute de 30 % à 5 % d'un coup, plein qui semble durer des heures), le BMS n'est pas en cause : c'est la jauge qui dérive. La solution est une calibration, pas un reset — notre guide de calibration détaille la méthode en 4 étapes." },
+      { type: "h2", text: "Quand s'arrêter et consulter" },
+      { type: "list", items: [
+        "La protection se déclenche à répétition après chaque reset : cellules ou BMS fatigués.",
+        "Tension toujours à 0 V après repos et charge d'origine : panne interne, professionnel requis.",
+        "Gonflement, chaleur, odeur à n'importe quel moment : arrêt immédiat, stockage à l'écart, examen rapide.",
+        "Code erreur affiché sur la console : notez-le et transmettez-le au revendeur, il oriente le diagnostic."
+      ]},
+      { type: "warning", text: "Une batterie de VAE est un système lithium de plusieurs centaines de watts-heure : le respect des procédures constructeur n'est pas une formalité, c'est ce qui vous protège, vous et votre logement. Dans le doute, un professionnel vaut mieux qu'un tutoriel de plus." }
+    ]
+  },
+    {
+    id: "leave-battery-plugged-in",
+    lang: "en",
+    slug: "leave-ebike-battery-plugged-in",
+    title: "Should you leave your e-bike battery plugged in? Separating fact from fiction",
+    description: "Leaving the charger plugged in after charging, charging every day even after 5 km: what is safe, what wears out the battery, and the simple routine to adopt.",
+    date: "2026-12-05",
+    readTime: 4,
+    category: "Maintenance",
+    icon: "🔌",
+    content: [
+      { type: "p", text: "This is the most common debate among e-bike owners: \"I leave it plugged in all night, is that bad?\" and \"I recharge every day even after 5 km, am I damaging my battery?\". Good news: both answers are rather reassuring, as long as you understand what really wears out a Li-Ion battery." },
+      { type: "h2", text: "After a full charge: should you unplug it?" },
+      { type: "p", text: "A modern original charger and the battery's BMS cut the current once full. Leaving the battery plugged in for a few hours after charging ends is therefore not dangerous: it doesn't \"keep charging\"." },
+      { type: "list", items: [
+        "A few hours after full: safe, the charge is cut by the charger and the BMS.",
+        "Several days at 100%: avoid. It's not the charger that wears out the battery, it's the time spent at maximum voltage.",
+        "Charger plugged in empty, without a battery: minimal but unnecessary consumption; unplug it as a habit, and for safety."
+      ]},
+      { type: "warning", text: "Always charge on a non-flammable surface, with the charger uncovered (it heats up), using the original charger or a strictly compatible model. A low-quality charger without a reliable cut-off is the real risk, not the duration of connection." },
+      { type: "h2", text: "Charging every day, even after 5 km?" },
+      { type: "p", text: "Li-Ion batteries have no \"memory effect\": recharging after 20% or after 60% discharge does not damage them. Repeated partial charges are even gentler than large full cycles. What matters is the time spent at extremes and the temperature." },
+      { type: "list", items: [
+        "No memory effect: a small daily recharge is perfectly healthy.",
+        "What wears them out: time spent at 100% or below 10%, heat, and repeated deep discharges.",
+        "Good habit: for daily use, stay in the 20–80% zone; save the full charge for long rides, leaving shortly after charging ends."
+      ]},
+      { type: "tip", text: "In BatLife, record your charges: the app counts real cycles (two half-charges = one cycle) and estimates your SoH. You will see in black and white that your small daily recharges do not \"consume\" a full cycle." },
+      { type: "h2", text: "And what about charging at night?" },
+      { type: "p", text: "Charging at night is not a problem in itself with a good original charger: the automatic cut-off does its job. The risk comes from a faulty charger, a damaged battery or a flammable environment — not from the dark." },
+      { type: "list", items: [
+        "Avoid charging in direct sunlight or in an overheated garage: heat is enemy number one.",
+        "Never charge a battery below 0 °C: let it return to room temperature first.",
+        "Swollen, hot or solvent-smelling battery: do not recharge it, have it examined."
+      ]},
+      { type: "h2", text: "The simple routine to remember" },
+      { type: "list", items: [
+        "Daily: partial charges in the 20–80% zone, without guilt.",
+        "Before a long ride: full charge, and leave shortly after charging ends.",
+        "After charging: unplug if the battery will remain unused for several days.",
+        "Long storage: around 45% charge, cool and dry (BatLife's ❄️ Winter Storage mode).",
+        "Always the original charger, at moderate temperature, on a non-flammable surface."
+      ]},
+      { type: "tip", text: "The best indicator that your routine is good: a SoH that drops slowly, cycle after cycle. Track it in BatLife rather than relying on myths — and if the gauge shows nonsense, think about recalibrating it first." }
+    ]
+  },
+  {
+    id: "reset-battery-ebike",
+    lang: "en",
+    slug: "reset-ebike-battery",
+    title: "Resetting an e-bike battery: BMS reset guide",
+    description: "Battery won't charge or shows nothing? What a BMS reset can do (and cannot do), the gentle step-by-step method, and when to stop.",
+    date: "2026-12-05",
+    readTime: 5,
+    category: "Tutorials",
+    icon: "🔄",
+    content: [
+      { type: "p", text: "Your e-bike battery won't charge, shows nothing, or reads 0 V on a multimeter? Before declaring it dead, know that the BMS — the battery's protection circuit — may have simply entered a safe mode. In some cases, a gentle \"reset\" is enough to wake it up. Here is the method, and its limits." },
+      { type: "h2", text: "What a reset can do (and cannot do)" },
+      { type: "list", items: [
+        "Can: wake up a BMS locked in protection after a deep discharge, short circuit or overcurrent.",
+        "Can: clear a temporary fault and make the battery chargeable again.",
+        "Cannot: restore worn cells or repair a damaged cell.",
+        "Cannot: recalibrate the displayed percentage — that is the role of calibration, not a reset."
+      ]},
+      { type: "h2", text: "Before touching anything: the inspection" },
+      { type: "list", items: [
+        "Swollen, deformed or cracked casing: do not attempt anything, have the battery examined.",
+        "Solvent smell, abnormal heat, signs of leakage: stop, risk of thermal runaway.",
+        "Oxidized or damp connectors: dry and clean them before any attempt.",
+        "Battery still under warranty: go through the dealer, not DIY."
+      ]},
+      { type: "warning", text: "Never open an e-bike battery casing, never short-circuit its terminals, and do not try to \"wake it up\" with a laboratory power supply or another battery. These operations present a real fire risk." },
+      { type: "h2", text: "The gentle method: rest + reconnection" },
+      { type: "list", items: [
+        "Turn off the bike and remove the battery (if removable).",
+        "Let it rest for 30 to 60 minutes at room temperature: this rest allows the BMS to release certain locked protections.",
+        "Inspect and dry the contacts, then put the battery back in place, properly clicked in.",
+        "Plug in the original charger and observe: normal charging light, voltage gradually rising.",
+        "If nothing changes after 1 to 2 hours of supervised charging, move to the next step."
+      ]},
+      { type: "tip", text: "Record the resting voltage in BatLife before and after the attempt (expert mode): you objectify the result instead of relying solely on the display's percentage, which is often misleading." },
+      { type: "h2", text: "Depending on the brand: button, deep sleep, dealer" },
+      { type: "list", items: [
+        "Battery with a test/reset button: press according to the manual (often 5 to 10 seconds), battery disconnected from the bike.",
+        "Battery in deep sleep (0 V output): some BMS wake up with a prolonged original charge; leave for 1 to 2 hours under supervision, never taking your eyes off a battery that heats up.",
+        "Bosch, Shimano, Yamaha, Brose: no user reset provided; diagnosis goes through an authorized dealer with the manufacturer's diagnostic tool.",
+        "Charger stays green without a battery connected, or abnormal solid red: test the charger alone first, it may be the cause."
+      ]},
+      { type: "h2", text: "Reset ≠ calibration: do not confuse them" },
+      { type: "p", text: "If the battery charges and works but the displayed percentage is inconsistent (drops from 30% to 5% at once, full charge seems to last for hours), the BMS is not the cause: the gauge is drifting. The solution is a calibration, not a reset — our calibration guide details the 4-step method." },
+      { type: "h2", text: "When to stop and consult" },
+      { type: "list", items: [
+        "Protection triggers repeatedly after each reset: tired cells or BMS.",
+        "Voltage still 0 V after rest and original charge: internal failure, professional required.",
+        "Swelling, heat, smell at any time: immediate stop, store away, prompt examination.",
+        "Error code displayed on the console: note it and pass it on to the dealer, it guides the diagnosis."
+      ]},
+      { type: "warning", text: "An e-bike battery is a lithium system of several hundred watt-hours: respecting manufacturer procedures is not a formality, it is what protects you and your home. When in doubt, a professional is better than one more tutorial." }
+    ]
+  },
         {
     id: "batterie-vae-occasion",
     lang: "fr",

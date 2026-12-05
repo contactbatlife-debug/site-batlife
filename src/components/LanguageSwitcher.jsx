@@ -11,6 +11,8 @@ const pairs = {
   "hivernage-batterie-vae": "ebike-battery-winter-storage",
   "comprendre-le-soh": "understand-ebike-battery-soh",
   "tutoriel-configurer-batterie-batlife": "tutorial-configure-battery-batlife",
+  "laisser-batterie-vae-branchee": "leave-ebike-battery-plugged-in",
+  "reinitialiser-batterie-vae": "reset-ebike-battery",
 };
 
 // Map dans les deux sens (FR -> EN et EN -> FR)
