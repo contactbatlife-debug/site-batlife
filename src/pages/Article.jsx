@@ -145,6 +145,34 @@ export default function Article() {
       <div className="fade-up" style={{ animationDelay: "120ms" }}>
         {article.content.map((block, i) => <Block key={i} block={block} />)}
       </div>
+            {/* CTA de fin d'article */}
+      <div className="rounded-2xl p-6 my-8 text-center fade-up" style={{ 
+        background: "linear-gradient(135deg, rgba(56,189,248,0.1), rgba(99,102,241,0.1))",
+        border: "0.5px solid rgba(56,189,248,0.3)",
+        boxShadow: "0 0 24px rgba(56,189,248,0.08)"
+      }}>
+        <p className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>
+          {article.lang === "en" ? "Ready to take care of your battery?" : "Prêt à prendre soin de votre batterie ?"}
+        </p>
+        <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
+          {article.lang === "en" 
+            ? "BatLife is free, no account required, and your data stays on your device." 
+            : "BatLife est gratuit, sans compte, et vos données restent sur votre appareil."}
+        </p>
+        <a
+          href="https://batlife.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
+          style={{ 
+            background: "linear-gradient(135deg, #38bdf8, #4ade80)",
+            color: "#0a1830",
+            boxShadow: "0 0 20px rgba(56,189,248,0.3)"
+          }}
+        >
+          {article.lang === "en" ? "🔋 Discover BatLife" : "🔋 Découvrir BatLife"}
+        </a>
+      </div>
 
       {/* Partage */}
       <div className="flex flex-wrap items-center gap-2 mt-8 pt-6" style={{ borderTop: "0.5px solid rgba(255,255,255,0.08)" }}>
