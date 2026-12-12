@@ -37,6 +37,10 @@ const slugTranslations = {
   "ebike-battery-winter-storage": "hivernage-batterie-vae",
   "comprendre-le-soh": "understand-ebike-battery-soh",
   "understand-ebike-battery-soh": "comprendre-le-soh",
+  "laisser-batterie-vae-branchee": "leave-ebike-battery-plugged-in",
+  "leave-ebike-battery-plugged-in": "laisser-batterie-vae-branchee",
+  "reinitialiser-batterie-vae": "reset-ebike-battery",
+  "reset-ebike-battery": "reinitialiser-batterie-vae",
 };
 
 /**
