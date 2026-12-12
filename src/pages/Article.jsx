@@ -145,7 +145,7 @@ export default function Article() {
       <div className="fade-up" style={{ animationDelay: "120ms" }}>
         {article.content.map((block, i) => <Block key={i} block={block} />)}
       </div>
-            {/* CTA de fin d'article */}
+               {/* CTA de fin d'article */}
       <div className="rounded-2xl p-6 my-8 text-center fade-up" style={{ 
         background: "linear-gradient(135deg, rgba(56,189,248,0.1), rgba(99,102,241,0.1))",
         border: "0.5px solid rgba(56,189,248,0.3)",
@@ -160,7 +160,7 @@ export default function Article() {
             : "BatLife est gratuit, sans compte, et vos données restent sur votre appareil."}
         </p>
         <a
-          href="https://batlife.app"
+          href={`https://batlife.app/?utm_source=blog&utm_medium=cta&utm_campaign=article_${article.slug}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
