@@ -56,6 +56,8 @@ Aucun commit n'a été fait : les 8 fichiers ci-dessous sont modifiés mais pas 
 - Filtres testés par clic : 22 articles (FR + EN) → 11 (EN) → 3 (EN + Maintenance).
 - Aucune erreur dans la console du navigateur.
 
+AJOUT D'UN ARTICLES EN FR/EN : 
+Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ---
 
 ## 2. Ce qu'il reste à faire

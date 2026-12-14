@@ -41,6 +41,8 @@ export const slugTranslations = {
   "leave-ebike-battery-plugged-in": "laisser-batterie-vae-branchee",
   "reinitialiser-batterie-vae": "reset-ebike-battery",
   "reset-ebike-battery": "reinitialiser-batterie-vae",
+  "autonomie-vae-hiver": "winter-ebike-range",
+  "winter-ebike-range": "autonomie-vae-hiver",
   "tutoriel-configurer-batterie-batlife": "tutorial-configure-battery-batlife",
   "tutorial-configure-battery-batlife": "tutoriel-configurer-batterie-batlife",
 };
