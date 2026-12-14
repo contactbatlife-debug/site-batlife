@@ -19,8 +19,8 @@ export const SITE = {
 
 const abs = (p) => new URL(p, SITE.url).href;
 
-// ➕ NOUVEAU : Correspondance entre les slugs FR et EN pour les balises hreflang
-const slugTranslations = {
+// ➕ NOUVEAU : Correspondance entre les slugs FR et EN (utilisée ici et par LanguageSwitcher)
+export const slugTranslations = {
   "batterie-vae-se-decharge-toute-seule": "ebike-battery-drains-itself",
   "ebike-battery-drains-itself": "batterie-vae-se-decharge-toute-seule",
   "verifier-batterie-vae-occasion": "check-used-ebike-battery",
@@ -41,6 +41,8 @@ const slugTranslations = {
   "leave-ebike-battery-plugged-in": "laisser-batterie-vae-branchee",
   "reinitialiser-batterie-vae": "reset-ebike-battery",
   "reset-ebike-battery": "reinitialiser-batterie-vae",
+  "tutoriel-configurer-batterie-batlife": "tutorial-configure-battery-batlife",
+  "tutorial-configure-battery-batlife": "tutoriel-configurer-batterie-batlife",
 };
 
 /**

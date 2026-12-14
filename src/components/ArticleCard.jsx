@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 
-export function formatDate(date) {
+export function formatDate(date, lang = "fr") {
   // "T12:00:00" évite le décalage d'un jour dans les fuseaux derrière UTC
-  return new Date(`${date}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  // La langue de l'article donne la langue de la date (un article EN affiche "5 December 2026").
+  const locale = lang === "en" ? "en-GB" : "fr-FR";
+  return new Date(`${date}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 }
 
 export default function ArticleCard({ article, delay = 0 }) {
@@ -24,8 +26,8 @@ export default function ArticleCard({ article, delay = 0 }) {
       <h3 className="font-semibold leading-snug mb-1" style={{ color: "var(--text-primary)" }}>{article.title}</h3>
       <p className="text-sm leading-snug mb-3" style={{ color: "var(--text-secondary)" }}>{article.description}</p>
       <div className="flex items-center justify-between text-xs" style={{ color: "var(--text-label)" }}>
-        <span>{formatDate(article.date)} · {article.readTime} min</span>
-        <span style={{ color: "var(--accent-cyan)" }}>Lire →</span>
+        <span>{formatDate(article.date, article.lang)} · {article.readTime} min</span>
+        <span style={{ color: "var(--accent-cyan)" }}>{article.lang === "en" ? "Read →" : "Lire →"}</span>
       </div>
     </Link>
   );

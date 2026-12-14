@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 
-const PLAY_STORE_URL = "https://play.google.com/store/search?q=BatLife&c=apps"; // remplace par ton lien direct
 const WEB_APP_URL = "https://batlife.app";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=app.batlife.twa";
 
 const features = [
   { icon: "🔋", title: "Suivi du SoH", text: "Un indice de santé estimé cycle après cycle, avec indice de confiance." },

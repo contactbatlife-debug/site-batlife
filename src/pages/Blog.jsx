@@ -2,19 +2,81 @@ import { useMemo, useState } from "react";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 
+// Les catégories anglaises sont les mêmes thèmes que les françaises :
+// on les regroupe sous un seul libellé quand on affiche les deux langues.
+const CATEGORY_LABELS = {
+  Maintenance: "Entretien",
+  Tutorials: "Tutoriels",
+  Understanding: "Comprendre",
+};
+const labelOf = (article) => CATEGORY_LABELS[article.category] || article.category;
+
+const LANGS = [
+  { key: "all", label: "FR + EN" },
+  { key: "fr", label: "FR" },
+  { key: "en", label: "EN" },
+];
+
 export default function Blog() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Tous");
+  const [lang, setLang] = useState("all");
+  const [category, setCategory] = useState(null); // null = tous les thèmes
 
-  const categories = useMemo(() => ["Tous", ...new Set(articles.map(a => a.category))], []);
+  const isEn = lang === "en";
+  // Textes de la page : ils suivent la langue choisie.
+  const t = isEn
+    ? {
+      title: "The BatLife blog",
+      subtitle: "Guides, tutorials and tips to make your battery last longer.",
+      search: "Search an article…",
+      language: "Language:",
+      theme: "Theme:",
+      all: "All",
+      empty: "No article matches your search.",
+      count: (n) => `${n} article${n > 1 ? "s" : ""}`,
+    }
+    : {
+      title: "Le blog BatLife",
+      subtitle: "Guides, tutoriels et conseils pour prolonger la durée de vie de votre batterie.",
+      search: "Rechercher un article…",
+      language: "Langue :",
+      theme: "Thème :",
+      all: "Tous",
+      empty: "Aucun article ne correspond à votre recherche.",
+      count: (n) => `${n} article${n > 1 ? "s" : ""}`,
+    };
+  const allLabel = t.all;
+  // En anglais, on garde les noms de catégories anglais ; sinon, les libellés français.
+  const themeLabel = (article) => (isEn ? article.category : labelOf(article));
+
+  const byLang = useMemo(
+    () => (lang === "all" ? articles : articles.filter(a => a.lang === lang)),
+    [lang]
+  );
+
+  const categories = useMemo(
+    () => [...new Set([...byLang].sort((a, b) => b.date.localeCompare(a.date)).map(themeLabel))],
+    [byLang, lang]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [...articles]
+    return [...byLang]
       .sort((a, b) => b.date.localeCompare(a.date))
-      .filter(a => category === "Tous" || a.category === category)
+      .filter(a => category === null || themeLabel(a) === category)
       .filter(a => !q || a.title.toLowerCase().includes(q) || a.description.toLowerCase().includes(q));
-  }, [query, category]);
+  }, [byLang, query, category, lang]);
+
+  const chipActive = {
+    background: "linear-gradient(135deg,rgba(56,189,248,0.25),rgba(99,102,241,0.2))",
+    border: "0.5px solid rgba(56,189,248,0.5)",
+    color: "var(--accent-cyan)",
+  };
+  const chipIdle = {
+    background: "rgba(255,255,255,0.04)",
+    border: "0.5px solid rgba(255,255,255,0.1)",
+    color: "var(--text-secondary)",
+  };
 
   return (
     <div className="space-y-6 pb-8">
@@ -22,31 +84,53 @@ export default function Blog() {
         <h1 className="text-2xl font-black mb-2" style={{
           background: "linear-gradient(135deg,#38bdf8,#818cf8)",
           WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-        }}>Le blog BatLife</h1>
+        }}>{t.title}</h1>
         <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-          Guides, tutoriels et conseils pour prolonger la durée de vie de votre batterie.
+          {t.subtitle}
         </p>
       </header>
 
       {/* Recherche + filtres */}
       <div className="space-y-3 fade-up" style={{ animationDelay: "80ms" }}>
         <input type="search" value={query} onChange={e => setQuery(e.target.value)}
-          placeholder="Rechercher un article…"
+          placeholder={t.search}
+          aria-label={t.search}
           className="w-full rounded-xl px-4 py-2.5 text-sm outline-none"
           style={{ background: "var(--bg-input)", border: "var(--border-input)", color: "var(--text-primary)" }} />
-        <div className="flex flex-wrap gap-2">
-          {categories.map(c => (
-            <button key={c} onClick={() => setCategory(c)}
+
+        {/* Langue */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold" style={{ color: "var(--text-label)" }}>
+            {t.language}
+          </span>
+          {LANGS.map(l => (
+            <button key={l.key} onClick={() => { setLang(l.key); setCategory(null); }}
               className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
-              style={category === c
-                ? { background: "linear-gradient(135deg,rgba(56,189,248,0.25),rgba(99,102,241,0.2))", border: "0.5px solid rgba(56,189,248,0.5)", color: "var(--accent-cyan)" }
-                : { background: "rgba(255,255,255,0.04)", border: "0.5px solid rgba(255,255,255,0.1)", color: "var(--text-secondary)" }}>
-              {c}
+              style={lang === l.key ? chipActive : chipIdle}>
+              {l.label}
             </button>
           ))}
         </div>
+
+        {/* Thème */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold" style={{ color: "var(--text-label)" }}>
+            {t.theme}
+          </span>
+          {[allLabel, ...categories].map(c => {
+            const value = c === allLabel ? null : c;
+            return (
+              <button key={c} onClick={() => setCategory(value)}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
+                style={category === value ? chipActive : chipIdle}>
+                {c}
+              </button>
+            );
+          })}
+        </div>
+
         <p className="text-xs" style={{ color: "var(--text-label)" }}>
-          {filtered.length} article{filtered.length > 1 ? "s" : ""}
+          {t.count(filtered.length)}
         </p>
       </div>
 
@@ -57,7 +141,7 @@ export default function Blog() {
       ) : (
         <div className="text-center py-12 rounded-2xl" style={{ background: "var(--bg-card)", border: "var(--border-card)" }}>
           <div className="text-3xl mb-2">🔍</div>
-          <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Aucun article ne correspond à votre recherche.</p>
+          <p className="text-sm" style={{ color: "var(--text-secondary)" }}>{t.empty}</p>
         </div>
       )}
     </div>

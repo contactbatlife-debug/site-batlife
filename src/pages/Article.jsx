@@ -9,12 +9,12 @@ function Block({ block }) {
     case "h2":
       return <h2 className="text-lg font-bold mt-8 mb-3" style={{ color: "var(--text-primary)" }}>{block.text}</h2>;
     case "p":
-      return <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>{block.text}</p>;
+      return <p className="text-[15px] sm:text-base leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>{block.text}</p>;
     case "list":
       return (
         <ul className="space-y-2 mb-4 pl-1">
           {block.items.map((item, i) => (
-            <li key={i} className="flex gap-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+            <li key={i} className="flex gap-2 text-[15px] sm:text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>
               <span style={{ color: "var(--accent-cyan)" }}>▸</span>{item}
             </li>
           ))}
@@ -24,21 +24,19 @@ function Block({ block }) {
       return (
         <div className="rounded-xl p-4 mb-4 flex gap-3" style={{ background: "rgba(74,222,128,0.06)", border: "0.5px solid rgba(74,222,128,0.25)" }}>
           <span>💡</span>
-          <p className="text-sm leading-relaxed" style={{ color: "var(--accent-green)" }}>{block.text}</p>
+          <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "var(--accent-green)" }}>{block.text}</p>
         </div>
       );
     case "warning":
       return (
         <div className="rounded-xl p-4 mb-4 flex gap-3" style={{ background: "rgba(245,158,11,0.08)", border: "0.5px solid rgba(245,158,11,0.3)" }}>
           <span>⚠️</span>
-          <p className="text-sm leading-relaxed" style={{ color: "#fbbf24" }}>{block.text}</p>
+          <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "#fbbf24" }}>{block.text}</p>
         </div>
       );
     case "video":
       return <VideoEmbed videoId={block.videoId} title={block.title} />;
-    default:
-      return null;
-          case "instagram":
+    case "instagram":
       return (
         <div className="my-6 flex justify-center">
           <blockquote
@@ -63,6 +61,8 @@ function Block({ block }) {
           </blockquote>
         </div>
       );
+    default:
+      return null;
   }
 }
 
@@ -72,6 +72,8 @@ export default function Article() {
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== "undefined" && !!navigator.share;
+  // Le script Instagram ne se charge que sur les articles qui en contiennent un.
+  const hasInstagram = !!article?.content?.some(b => b.type === "instagram");
 
   useEffect(() => {
     let raf = 0;
@@ -87,30 +89,35 @@ export default function Article() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [slug]);
-    // Charger le script Instagram
+
   useEffect(() => {
+    if (!hasInstagram) return;
     if (window.instgrm) {
       window.instgrm.Embeds.process();
     } else {
       const script = document.createElement("script");
-      script.src = "//www.instagram.com/embed.js";
+      script.src = "https://www.instagram.com/embed.js";
       script.async = true;
       document.body.appendChild(script);
     }
-  }, [slug]);
+  }, [slug, hasInstagram]);
 
   if (!article) {
     return (
       <div className="text-center py-20">
         <div className="text-4xl mb-4">🔍</div>
         <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>Cet article n'existe pas.</p>
-        {/* ✅ Correction : retour vers /articles au lieu de /blog */}
         <Link to="/articles" className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>← Tous les articles</Link>
       </div>
     );
   }
 
-  const related = articles.filter(a => a.slug !== slug).slice(0, 2);
+  // Articles liés : même thème et même langue d'abord, puis le reste.
+  const related = [
+    ...articles.filter(a => a.slug !== slug && a.lang === article.lang && a.category === article.category),
+    ...articles.filter(a => a.slug !== slug && (a.lang !== article.lang || a.category !== article.category)),
+  ].slice(0, 2);
+
   const url = typeof window !== "undefined" ? window.location.href : "";
 
   const copyLink = () => {
@@ -127,8 +134,9 @@ export default function Article() {
         <div className="h-full transition-[width] duration-150" style={{ width: `${progress}%`, background: "linear-gradient(90deg,#38bdf8,#818cf8,#4ade80)" }} />
       </div>
 
-      {/* ✅ Correction : retour vers /articles au lieu de /blog */}
-      <Link to="/articles" className="inline-block text-sm mb-6 fade-up" style={{ color: "var(--accent-cyan)" }}>← Tous les articles</Link>
+      <Link to="/articles" className="inline-block text-sm mb-6 fade-up" style={{ color: "var(--accent-cyan)" }}>
+        {article.lang === "en" ? "← All articles" : "← Tous les articles"}
+      </Link>
 
       <header className="mb-6 fade-up" style={{ animationDelay: "60ms" }}>
         <div className="flex items-center gap-2 mb-3">
@@ -139,14 +147,17 @@ export default function Article() {
           </span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-black leading-tight mb-3" style={{ color: "var(--text-primary)" }}>{article.title}</h1>
-        <p className="text-xs" style={{ color: "var(--text-label)" }}>{formatDate(article.date)} · {article.readTime} min de lecture</p>
+        <p className="text-xs" style={{ color: "var(--text-label)" }}>
+          {formatDate(article.date, article.lang)} · {article.readTime} min {article.lang === "en" ? "read" : "de lecture"}
+        </p>
       </header>
 
       <div className="fade-up" style={{ animationDelay: "120ms" }}>
         {article.content.map((block, i) => <Block key={i} block={block} />)}
       </div>
-               {/* CTA de fin d'article */}
-      <div className="rounded-2xl p-6 my-8 text-center fade-up" style={{ 
+
+      {/* CTA de fin d'article */}
+      <div className="rounded-2xl p-6 my-8 text-center fade-up" style={{
         background: "linear-gradient(135deg, rgba(56,189,248,0.1), rgba(99,102,241,0.1))",
         border: "0.5px solid rgba(56,189,248,0.3)",
         boxShadow: "0 0 24px rgba(56,189,248,0.08)"
@@ -155,8 +166,8 @@ export default function Article() {
           {article.lang === "en" ? "Ready to take care of your battery?" : "Prêt à prendre soin de votre batterie ?"}
         </p>
         <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
-          {article.lang === "en" 
-            ? "BatLife is free, no account required, and your data stays on your device." 
+          {article.lang === "en"
+            ? "BatLife is free, no account required, and your data stays on your device."
             : "BatLife est gratuit, sans compte, et vos données restent sur votre appareil."}
         </p>
         <a
@@ -164,7 +175,7 @@ export default function Article() {
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
-          style={{ 
+          style={{
             background: "linear-gradient(135deg, #38bdf8, #4ade80)",
             color: "#0a1830",
             boxShadow: "0 0 20px rgba(56,189,248,0.3)"
@@ -176,7 +187,7 @@ export default function Article() {
 
       {/* Partage */}
       <div className="flex flex-wrap items-center gap-2 mt-8 pt-6" style={{ borderTop: "0.5px solid rgba(255,255,255,0.08)" }}>
-        <span className="text-xs mr-1" style={{ color: "var(--text-label)" }}>Partager :</span>
+        <span className="text-xs mr-1" style={{ color: "var(--text-label)" }}>{article.lang === "en" ? "Share:" : "Partager :"}</span>
         <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
           target="_blank" rel="noopener noreferrer"
           className="px-3 py-1.5 rounded-lg text-xs font-semibold"
@@ -185,7 +196,9 @@ export default function Article() {
         </a>
         <button onClick={copyLink} className="px-3 py-1.5 rounded-lg text-xs font-semibold"
           style={{ background: "rgba(255,255,255,0.05)", border: "0.5px solid rgba(255,255,255,0.12)", color: "var(--text-secondary)" }}>
-          {copied ? "✓ Lien copié" : "🔗 Copier le lien"}
+          {copied
+            ? (article.lang === "en" ? "✓ Link copied" : "✓ Lien copié")
+            : (article.lang === "en" ? "🔗 Copy link" : "🔗 Copier le lien")}
         </button>
         {canShare && (
           <button onClick={() => navigator.share({ title: article.title, url }).catch(() => {})}
@@ -199,7 +212,7 @@ export default function Article() {
       {/* Articles liés */}
       {related.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-lg font-bold mb-4" style={{ color: "var(--text-primary)" }}>À lire aussi</h2>
+          <h2 className="text-lg font-bold mb-4" style={{ color: "var(--text-primary)" }}>{article.lang === "en" ? "Read also" : "À lire aussi"}</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {related.map((a, i) => <ArticleCard key={a.slug} article={a} delay={i * 60} />)}
           </div>
