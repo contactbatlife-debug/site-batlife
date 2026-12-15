@@ -174,6 +174,7 @@ export default function Article() {
           href={`https://batlife.app/?utm_source=blog&utm_medium=cta&utm_campaign=article_${article.slug}`}
           target="_blank"
           rel="noopener noreferrer"
+          data-umami-event="app_click" data-umami-event-placement="article_cta"
           className="inline-block px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
           style={{
             background: "linear-gradient(135deg, #38bdf8, #4ade80)",

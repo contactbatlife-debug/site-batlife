@@ -18,7 +18,7 @@ export default function Footer() {
       </div>
 
       <div className="flex items-center justify-center gap-5 mb-4 text-sm">
-        <a href="https://play.google.com/store/apps/details?id=app.batlife.twa" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-cyan)" }}>Play Store</a>
+        <a href="https://play.google.com/store/apps/details?id=app.batlife.twa" target="_blank" rel="noopener noreferrer" data-umami-event="app_click" data-umami-event-placement="footer_play_store" style={{ color: "var(--accent-cyan)" }}>Play Store</a>
         <a href="https://linktr.ee/batlife.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-green)" }}>Linktree</a>
         <a href="https://www.instagram.com/batlife.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-purple)" }}>Instagram</a>
         <a href="mailto:contact.batlife@gmail.com" style={{ color: "var(--text-secondary)" }}>Contact</a>

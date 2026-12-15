@@ -20,7 +20,9 @@ export default function Navbar() {
 
           <LanguageSwitcher />
 
-          <a href="https://batlife.app" target="_blank" rel="noopener noreferrer"
+          <a href="https://batlife.app/?utm_source=blog&utm_medium=nav&utm_campaign=all_pages"
+            target="_blank" rel="noopener noreferrer"
+            data-umami-event="app_click" data-umami-event-placement="navbar"
             className="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-xs sm:text-sm"
             style={{ background: "linear-gradient(135deg,rgba(56,189,248,0.2),rgba(99,102,241,0.15))", border: "0.5px solid rgba(56,189,248,0.4)", color: "var(--accent-cyan)" }}>
             Ouvrir l'app

@@ -4,7 +4,7 @@
 **Mise à jour :** décembre 2026
 **Objet :** faire connaître l'application BatLife et attirer un trafic organique durable, sans publicité payante.
 
-> Version corrigée le 14/12/2026. Les chiffres et les faits ont été vérifiés dans le code, dans les pages générées par le build, et sur le site en ligne.
+> Version corrigée le 15/12/2026. Les chiffres et les faits ont été vérifiés dans le code, dans les pages générées par le build, et sur le site en ligne.
 
 # 1. Stack technique
 
@@ -63,18 +63,27 @@
 
 # 6. Mesure et analytics
 
-**Cloudflare Web Analytics** est l'outil prévu pour le blog : gratuit, sans cookies, respectueux de la vie privée, aucun script tiers lourd.
+**Umami Cloud** est l'outil retenu pour le blog : plan Hobby gratuit (100 000 événements par mois, 1 site, 6 mois d'historique), sans cookies et respectueux de la vie privée. Cloudflare Web Analytics a été écarté : il ne sait ni compter les clics sur les boutons ni lire les UTM, et aucun script de mesure n'était présent sur le site en ligne le 15/12/2026.
 
-Ce que l'outil permet de suivre :
+**Code prêt, mesure en attente :** le blog charge le script `https://cloud.umami.is/script.js` seulement si la variable de build `VITE_UMAMI_WEBSITE_ID` existe. Sans elle, aucun script n'est chargé. Les pages vues sont suivies automatiquement, y compris les navigations React.
 
-- le volume de visites et les pages les plus lues, en FR et en EN ;
-- les **clics** sur le bouton « Découvrir BatLife », grâce aux paramètres UTM (`utm_source=blog`, `utm_medium=cta`, `utm_campaign=<slug>`).
+Ce que le code envoie déjà :
 
-**À vérifier :** le script de mesure n'apparaît pas dans le HTML servi par blog.batlife.app (pas de `beacon.min.js`, pas de `data-cf-beacon`). Soit l'injection automatique de Cloudflare est active et invisible dans ce test, soit le site n'est pas encore mesuré. À contrôler dans le tableau de bord Cloudflare, onglet Web Analytics : si aucun site n'y est listé, aucune visite n'est comptée.
+- un événement `app_click`, avec l'emplacement dans `placement` : `navbar` (menu « Ouvrir l'app »), `home_web` (accueil « Ouvrir l'app web »), `home_play_store` (accueil « Play Store »), `article_cta` (bouton de fin d'article, avec le slug dans l'URL de la page) et `footer_play_store` (pied de page « Play Store ») ;
+- des UTM cohérents sur les liens vers l'app web : `utm_source=blog`, `utm_medium=nav` (menu), `utm_medium=hero` (accueil) ou `utm_medium=cta` (article), avec `utm_campaign=all_pages`, `home` ou `article_<slug>`.
 
-**Limite à connaître :** les UTM mesurent les clics vers l'app, pas les installations. Les magasins d'applications ne transmettent pas ces paramètres à l'application. Pour relier un clic à une installation, il faudra plus tard un outil de suivi de lien ou une page intermédiaire.
+**Pour activer la mesure :**
+1. Créer un compte gratuit sur `https://cloud.umami.is/signup` (plan Hobby, région UE conseillée).
+2. Ajouter le site `blog.batlife.app` et copier son identifiant public (Website ID).
+3. Dans Cloudflare Pages, ajouter la variable de build `VITE_UMAMI_WEBSITE_ID` avec cet identifiant, puis relancer le déploiement.
+4. Ouvrir le blog en ligne, cliquer sur chaque bouton mesuré et vérifier dans Umami les pages vues et les événements `app_click`.
 
-**Complément :** Google Search Console reste l'outil de référence pour le SEO. Cloudflare ne donne pas les requêtes de recherche.
+**Limites à connaître :**
+- les bloqueurs de publicité peuvent empêcher le chargement du script et réduire les chiffres ;
+- les UTM mesurent les clics vers l'app, pas les installations : les magasins d'applications ne transmettent pas ces paramètres à l'application. Pour relier un clic à une installation, il faudra plus tard un outil de suivi de lien ou une page intermédiaire ;
+- Google Search Console reste l'outil de référence pour le SEO. Umami ne donne pas les requêtes de recherche.
+
+**Signal de réussite :** 30 jours de pages vues et de clics `app_click` fiables, avec les clics par article et par emplacement.
 
 # 7. Communication et réseaux sociaux
 
@@ -105,13 +114,14 @@ Ce que l'outil permet de suivre :
 - Balises `hreflang` vérifiées dans le code généré : 3 balises sur chacune des 24 pages.
 - CTA avec UTM en place.
 - Page 404 vérifiée : vrai code 404, titre « Page introuvable ».
-- Cloudflare Web Analytics : script non détecté dans le HTML (voir section 6).
+- **Mesure Umami :** code prêt (pages vues et événements `app_click`), mesure inactive tant que `VITE_UMAMI_WEBSITE_ID` n'est pas ajoutée dans Cloudflare Pages (voir section 6).
 
 ## d) Historique
 
 - **22/11/2026 :** correction du problème d'indexation et des doublons `/blog/` ; ajout des champs `id` et `lang` dans les données.
-- **Décembre 2026 :** traduction complète des 10 articles, sélecteur de langue, liens internes, CTA, UTM et analytics.
+- **Décembre 2026 :** traduction complète des 10 articles, sélecteur de langue, liens internes, CTA et UTM.
 - **14/12/2026 :** filtres langue + thème sur la liste ; textes et dates localisés ; paire `hreflang` du tutoriel complétée ; source unique pour les paires FR/EN ; barre de navigation et pied de page corrigés ; lien Play Store direct ; 12ᵉ article (autonomie en hiver).
+- **15/12/2026 :** préparation de la mesure Umami et des événements `app_click` ; identifiant à ajouter dans Cloudflare Pages.
 
 # 9. Feuille de route
 
@@ -121,7 +131,8 @@ Ce que l'outil permet de suivre :
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
 - Contrôler les rapports `hreflang` dans Search Console. Le code est bon sur les 24 pages ; Search Console peut encore signaler d'anciennes paires.
 - Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
-- Vérifier que Cloudflare Web Analytics enregistre bien des visites.
+- Ajouter `VITE_UMAMI_WEBSITE_ID` dans Cloudflare Pages, redéployer, puis vérifier que Umami enregistre les visites et les clics `app_click`.
+- Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
 
 **Moyen terme**
 

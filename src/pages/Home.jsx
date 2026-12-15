@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 
-const WEB_APP_URL = "https://batlife.app";
+const WEB_APP_URL = "https://batlife.app/?utm_source=blog&utm_medium=hero&utm_campaign=home";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=app.batlife.twa";
 
 const features = [
@@ -66,11 +66,13 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer"
+              data-umami-event="app_click" data-umami-event-placement="home_web"
               className="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5"
               style={{ background: "linear-gradient(135deg,#38bdf8,#818cf8)", color: "#0a1830", boxShadow: "0 0 20px rgba(56,189,248,0.25)" }}>
               🔋 Ouvrir l'app web
             </a>
             <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer"
+              data-umami-event="app_click" data-umami-event-placement="home_play_store"
               className="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5"
               style={{ background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.15)", color: "var(--text-primary)" }}>
               ▶ Play Store

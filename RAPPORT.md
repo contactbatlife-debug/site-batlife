@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Aucun commit n'a été fait : les 8 fichiers ci-dessous sont modifiés mais pas enregistrés dans Git.
+Mis à jour le 15 décembre 2026 : les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`). Le lot « mesure Umami » est préparé (code, événements, documentation) et attend l'identifiant Umami dans Cloudflare Pages pour être actif.
 
 ---
 
@@ -62,29 +62,25 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 2. Ce qu'il reste à faire
 
-### À décider par vous
+### Décisions prises
 
-1. **« 280+ modèles de véhicules »** sur l'accueil : je n'ai aucune source pour ce chiffre. Gardez-le seulement s'il est exact ; sinon, remplacez-le par un chiffre vérifiable.
-2. **Le lien Play Store n'est pas vérifié côté site** : vous l'avez testé, pas moi. Après le déploiement, cliquez dessus une fois en ligne.
+1. **« 280+ modèles de véhicules »** : conservé tel quel sur l'accueil, confirmé par vous le 15 décembre 2026.
+2. **Mesure Umami** : Umami Cloud remplace Cloudflare Web Analytics. Le code est prêt, avec un identifiant en attente dans la variable de build `VITE_UMAMI_WEBSITE_ID` (voir `COMPTE-RENDU-BLOG.md`, section 6). Aucune mention de confidentialité visible n'est ajoutée.
 
 ### Priorité haute
 
-3. **Une image par article.** Les 22 articles n'ont aucune image et partagent `og-cover.png`. Cela pèse sur le taux de clic dans Google et sur les aperçus de partage.
+3. **Activer la mesure Umami.** Créer le compte Hobby, ajouter `blog.batlife.app`, mettre `VITE_UMAMI_WEBSITE_ID` dans Cloudflare Pages, redéployer, puis cliquer chaque bouton et vérifier les événements dans Umami. Sans cette variable, aucun script n'est chargé.
+4. **Une image par article.** Les 24 articles n'ont aucune image et partagent `og-cover.png`. Cela pèse sur le taux de clic dans Google et sur les aperçus de partage.
    - Il faut créer les visuels (1200 × 630), ajouter un champ `image` dans `src/data/articles.js`, puis utiliser ce champ dans `src/lib/seo.js` (Open Graph + JSON-LD).
    - Je peux générer les visuels et brancher le champ si vous voulez.
 
 ### Priorité moyenne
 
-4. **Enregistrer et déployer le travail.**
-   ```bash
-   git add -A
-   git commit -m "Blog : filtres langue/thème, dates localisées, hreflang complet, navbar mobile, lien Play Store"
-   git push
-   ```
-   Sur Cloudflare Pages, vérifiez : commande de build = `npm run build`, dossier de sortie = `dist`.
-5. **Après la mise en ligne :**
+5. **Vérifications après mise en ligne :**
+   - Vérifier que les visites et les clics `app_click` apparaissent dans Umami (après activation).
+   - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
    - Google Search Console : renvoyez `sitemap.xml` et demandez l'indexation des deux pages du tutoriel (leurs balises `hreflang` ont changé).
-   - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil (les boutons ont changé, l'aperçu est en cache).
+   - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
 ### Priorité basse (confort de lecture, pas urgent)
@@ -98,7 +94,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- 8 fichiers modifiés, non commités (voir `git status`).
-- `dist/` est à jour avec les corrections.
-- Un serveur de développement tourne encore sur `http://localhost:5174` (arrêtez-le quand vous avez fini de regarder).
+- Les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`). Le lot « mesure Umami » fait l'objet du commit local suivant.
+- Seuls des fichiers temporaires `.wrangler/tmp/*.pid` restent hors suivi ; ils ne font pas partie du travail.
+- `dist/` est reconstruit avec le lot « mesure Umami ».
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
