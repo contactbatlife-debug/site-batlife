@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 15 décembre 2026 : les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`). Le lot « mesure Umami » est préparé (code, événements, documentation) et attend l'identifiant Umami dans Cloudflare Pages pour être actif.
+Mis à jour le 15 décembre 2026 : les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`). La mesure Umami est activée dans le code avec l'identifiant public du site ; elle sera effective après le déploiement du commit correspondant.
 
 ---
 
@@ -65,11 +65,11 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ### Décisions prises
 
 1. **« 280+ modèles de véhicules »** : conservé tel quel sur l'accueil, confirmé par vous le 15 décembre 2026.
-2. **Mesure Umami** : Umami Cloud remplace Cloudflare Web Analytics. Le code est prêt, avec un identifiant en attente dans la variable de build `VITE_UMAMI_WEBSITE_ID` (voir `COMPTE-RENDU-BLOG.md`, section 6). Aucune mention de confidentialité visible n'est ajoutée.
+2. **Mesure Umami** : Umami Cloud remplace Cloudflare Web Analytics. Le code charge Umami avec l'identifiant public du site ; la variable de build `VITE_UMAMI_WEBSITE_ID` peut le remplacer (voir `COMPTE-RENDU-BLOG.md`, section 6). Aucune mention de confidentialité visible n'est ajoutée.
 
 ### Priorité haute
 
-3. **Activer la mesure Umami.** Créer le compte Hobby, ajouter `blog.batlife.app`, mettre `VITE_UMAMI_WEBSITE_ID` dans Cloudflare Pages, redéployer, puis cliquer chaque bouton et vérifier les événements dans Umami. Sans cette variable, aucun script n'est chargé.
+3. **Vérifier la mesure Umami en ligne.** Pousser le commit, attendre le déploiement Cloudflare Pages, puis cliquer chaque bouton et vérifier les événements `app_click` dans Umami.
 4. **Une image par article.** Les 24 articles n'ont aucune image et partagent `og-cover.png`. Cela pèse sur le taux de clic dans Google et sur les aperçus de partage.
    - Il faut créer les visuels (1200 × 630), ajouter un champ `image` dans `src/data/articles.js`, puis utiliser ce champ dans `src/lib/seo.js` (Open Graph + JSON-LD).
    - Je peux générer les visuels et brancher le champ si vous voulez.
@@ -77,7 +77,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ### Priorité moyenne
 
 5. **Vérifications après mise en ligne :**
-   - Vérifier que les visites et les clics `app_click` apparaissent dans Umami (après activation).
+   - Vérifier que les visites et les clics `app_click` apparaissent dans Umami (après déploiement).
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
    - Google Search Console : renvoyez `sitemap.xml` et demandez l'indexation des deux pages du tutoriel (leurs balises `hreflang` ont changé).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
@@ -94,7 +94,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- Les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`). Le lot « mesure Umami » fait l'objet du commit local suivant.
-- Seuls des fichiers temporaires `.wrangler/tmp/*.pid` restent hors suivi ; ils ne font pas partie du travail.
+- Les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`), ainsi que la préparation Umami (`8ffa087`). Le lot « mesure Umami » est commité avec l'identifiant public.
+- Les fichiers temporaires `.wrangler/` sont ignorés par Git.
 - `dist/` est reconstruit avec le lot « mesure Umami ».
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.

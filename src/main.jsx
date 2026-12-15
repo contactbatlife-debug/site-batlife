@@ -4,8 +4,10 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
 
-// Umami ne se charge que si l'identifiant du site est fourni au build.
-const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID?.trim();
+// L'identifiant public Umami est intégré au code ; la variable de build peut le remplacer.
+const umamiWebsiteId = (
+  import.meta.env.VITE_UMAMI_WEBSITE_ID || "f82d53dc-a56c-4818-ab02-e7ae15f8016b"
+).trim();
 
 if (umamiWebsiteId) {
   const script = document.createElement("script");
