@@ -92,15 +92,27 @@ export default function Article() {
 
   useEffect(() => {
     if (!hasInstagram) return;
+    const frameTitle = article?.lang === "en" ? "Instagram post" : "Publication Instagram";
+    // Le cadre Instagram est créé sans titre par leur script : on le complète dès son apparition.
+    const titleFrames = () => {
+      document.querySelectorAll('iframe[src*="instagram.com"]').forEach((frame) => {
+        if (!frame.title) frame.title = frameTitle;
+      });
+    };
+    const observer = new MutationObserver(titleFrames);
+    observer.observe(document.body, { childList: true, subtree: true });
     if (window.instgrm) {
       window.instgrm.Embeds.process();
     } else {
       const script = document.createElement("script");
       script.src = "https://www.instagram.com/embed.js";
       script.async = true;
+      script.onload = titleFrames;
       document.body.appendChild(script);
     }
-  }, [slug, hasInstagram]);
+    titleFrames();
+    return () => observer.disconnect();
+  }, [slug, hasInstagram, article?.lang]);
 
   if (!article) {
     return (
