@@ -10,11 +10,10 @@
   --border-inner: 0.5px solid rgba(255,255,255,0.06);
   --border-input: 0.5px solid rgba(255,255,255,0.15);
   --text-primary: rgba(255,255,255,0.92);
-  --text-secondary: rgba(148,197,240,0.7);
-  --text-label: rgba(148,197,240,0.55);
-  --text-muted: rgba(148,197,240,0.4);
+  --text-secondary: rgba(148,197,240,0.78);
+  --text-label: rgba(148,197,240,0.7);
   --accent-cyan: #38bdf8;
-  --accent-purple: #a855f7;
+  --accent-purple: #c084fc;
   --accent-green: #4ade80;
   --accent-red: #f87171;
   --shadow-card: 0 4px 20px rgba(0,0,0,0.25);

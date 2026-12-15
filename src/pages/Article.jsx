@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import articles from "../data/articles";
+import articles, { articlesBySlug } from "../data/articles";
 import ArticleCard, { formatDate } from "../components/ArticleCard";
 import VideoEmbed from "../components/VideoEmbed";
 
@@ -68,7 +68,7 @@ function Block({ block }) {
 
 export default function Article() {
   const { slug } = useParams();
-  const article = articles.find(a => a.slug === slug);
+  const article = articlesBySlug.get(slug);
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== "undefined" && !!navigator.share;

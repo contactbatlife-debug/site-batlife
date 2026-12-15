@@ -136,7 +136,7 @@ export default function Blog() {
 
       {filtered.length > 0 ? (
         <div className="grid sm:grid-cols-2 gap-3">
-          {filtered.map((a, i) => <ArticleCard key={a.slug} article={a} delay={i * 50} />)}
+          {filtered.map((a, i) => <ArticleCard key={a.slug} article={a} delay={i * 50} headingLevel="h2" />)}
         </div>
       ) : (
         <div className="text-center py-12 rounded-2xl" style={{ background: "var(--bg-card)", border: "var(--border-card)" }}>

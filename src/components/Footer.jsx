@@ -23,7 +23,7 @@ export default function Footer() {
         <a href="https://www.instagram.com/batlife.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-purple)" }}>Instagram</a>
         <a href="mailto:contact.batlife@gmail.com" style={{ color: "var(--text-secondary)" }}>Contact</a>
       </div>
-      <p className="text-xs" style={{ color: "var(--text-muted)" }}>© 2026 Marc P. — Tous droits réservés</p>
+      <p className="text-xs" style={{ color: "var(--text-label)" }}>© 2026 Marc P. — Tous droits réservés</p>
     </footer>
   );
 }

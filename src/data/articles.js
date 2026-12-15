@@ -1026,4 +1026,7 @@ const articles = [
   }
 ];
 
+// Index par slug construit une seule fois : recherche en O(1) au lieu de .find() à chaque rendu.
+export const articlesBySlug = new Map(articles.map((article) => [article.slug, article]));
+
 export default articles;

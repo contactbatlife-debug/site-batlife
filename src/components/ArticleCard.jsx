@@ -7,7 +7,8 @@ export function formatDate(date, lang = "fr") {
   return new Date(`${date}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 }
 
-export default function ArticleCard({ article, delay = 0 }) {
+export default function ArticleCard({ article, delay = 0, headingLevel = "h3" }) {
+  const Heading = headingLevel;
   return (
     // ✅ Correction : suppression de "/blog/" dans le lien
     <Link to={`/${article.slug}`}
@@ -23,7 +24,7 @@ export default function ArticleCard({ article, delay = 0 }) {
           {article.category}
         </span>
       </div>
-      <h3 className="font-semibold leading-snug mb-1" style={{ color: "var(--text-primary)" }}>{article.title}</h3>
+      <Heading className="font-semibold leading-snug mb-1" style={{ color: "var(--text-primary)" }}>{article.title}</Heading>
       <p className="text-sm leading-snug mb-3" style={{ color: "var(--text-secondary)" }}>{article.description}</p>
       <div className="flex items-center justify-between text-xs" style={{ color: "var(--text-label)" }}>
         <span>{formatDate(article.date, article.lang)} · {article.readTime} min</span>

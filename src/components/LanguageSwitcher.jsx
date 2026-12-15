@@ -1,5 +1,5 @@
 import { useLocation, Link } from "react-router-dom";
-import articles from "../data/articles";
+import { articlesBySlug } from "../data/articles";
 import { slugTranslations } from "../lib/seo";
 
 // La correspondance FR ↔ EN vient de src/lib/seo.js : une seule source,
@@ -10,7 +10,7 @@ export default function LanguageSwitcher() {
 
   if (!slug || !slugTranslations[slug]) return null;
 
-  const current = articles.find(a => a.slug === slug);
+  const current = articlesBySlug.get(slug);
   const isFr = current?.lang !== "en";
 
   return (

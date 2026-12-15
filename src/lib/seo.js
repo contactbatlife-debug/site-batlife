@@ -5,7 +5,7 @@
 //   - src/components/SEO.jsx (mise à jour lors de la navigation)
 // Toute nouvelle page/route doit être décrite ici.
 // ============================================================
-import articles from "../data/articles.js";
+import articles, { articlesBySlug } from "../data/articles.js";
 
 export const SITE = {
   name: "BatLife",
@@ -109,7 +109,7 @@ export function headForRoute(pathname) {
 
   // 3. Page d'article individuel
   const slug = path.startsWith("/") ? path.substring(1) : path;
-  const article = articles.find((a) => a.slug === slug);
+  const article = articlesBySlug.get(slug);
 
   if (article) {
     const isFr = article.lang === "fr";
