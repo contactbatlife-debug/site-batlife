@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 
@@ -17,12 +17,21 @@ const LANGS = [
   { key: "en", label: "EN" },
 ];
 
-export default function Blog() {
+export default function Blog({ uiLang = "fr" }) {
   const [query, setQuery] = useState("");
-  const [lang, setLang] = useState("all");
+  const [lang, setLang] = useState(() => {
+    if (typeof window === "undefined") return "all";
+    const asked = new URLSearchParams(window.location.search).get("lang");
+    if (asked === "en" || asked === "fr") return asked;
+    return uiLang === "en" ? "en" : "all";
+  });
   const [category, setCategory] = useState(null); // null = tous les thèmes
 
   const isEn = lang === "en";
+
+  useEffect(() => {
+    document.documentElement.lang = isEn ? "en" : "fr";
+  }, [isEn]);
   // Textes de la page : ils suivent la langue choisie.
   const t = isEn
     ? {

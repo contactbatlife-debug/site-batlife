@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
@@ -5,27 +6,65 @@ import ArticleCard from "../components/ArticleCard";
 const WEB_APP_URL = "https://batlife.app/?utm_source=blog&utm_medium=hero&utm_campaign=home";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=app.batlife.twa";
 
-const features = [
-  { icon: "🔋", title: "Suivi du SoH", text: "Un indice de santé estimé cycle après cycle, avec indice de confiance." },
-  { icon: "🎯", title: "Calibration", text: "Convertissez la tension au repos en charge réelle pour recaler votre jauge." },
-  { icon: "❄️", title: "Diagnostic hivernage", text: "La bonne tension de stockage pour passer l'hiver sans vieillir la batterie." },
-  { icon: "📄", title: "Certificat PDF", text: "Un historique exportable qui valorise votre vélo à la revente." },
-  { icon: "🔒", title: "100 % local", text: "Aucun compte, aucun serveur, aucune donnée collectée. Tout reste sur votre appareil." },
-  { icon: "🌍", title: "5 langues", text: "Français, anglais, espagnol, allemand et néerlandais." },
+const T = {
+  fr: {
+    badge: "Gratuit · Sans pub · Sans compte",
+    title: "Prenez soin de votre batterie, prolongez sa vie.",
+    intro: "BatLife suit la santé de votre batterie de vélo ou trottinette électrique, vous guide pour la charger au bon moment et vous aide à préserver son autonomie année après année.",
+    webApp: "🔋 Ouvrir l'app web",
+    batteryLabel: "Batterie BatLife en bonne santé",
+    stats: ["modèles de véhicules", "langues", "donnée collectée", "gratuit, sans pub"],
+    featuresTitle: "Ce que BatLife fait pour vous",
+    features: [
+      { icon: "🔋", title: "Suivi du SoH", text: "Un indice de santé estimé cycle après cycle, avec indice de confiance." },
+      { icon: "🎯", title: "Calibration", text: "Convertissez la tension au repos en charge réelle pour recaler votre jauge." },
+      { icon: "❄️", title: "Diagnostic hivernage", text: "La bonne tension de stockage pour passer l'hiver sans vieillir la batterie." },
+      { icon: "📄", title: "Certificat PDF", text: "Un historique exportable qui valorise votre vélo à la revente." },
+      { icon: "🔒", title: "100 % local", text: "Aucun compte, aucun serveur, aucune donnée collectée. Tout reste sur votre appareil." },
+      { icon: "🌍", title: "5 langues", text: "Français, anglais, espagnol, allemand et néerlandais." },
+    ],
+    latest: "Derniers articles",
+    allArticles: "Tout le blog →",
+    allArticlesHref: "/articles",
+    privacyTitle: "🔒 Vos données restent chez vous",
+    privacyText: "BatLife fonctionne entièrement en local sur votre appareil. Aucun compte, aucun tracking, aucun serveur. Vous pouvez exporter une sauvegarde JSON ou CSV à tout moment pour changer d'appareil en toute sérénité.",
+  },
+  en: {
+    badge: "Free · No ads · No account",
+    title: "Take care of your battery, extend its life.",
+    intro: "BatLife tracks the health of your e-bike or scooter battery, guides you to charge it at the right time and helps preserve its range year after year.",
+    webApp: "🔋 Open the web app",
+    batteryLabel: "Healthy BatLife battery",
+    stats: ["vehicle models", "languages", "data collected", "free, no ads"],
+    featuresTitle: "What BatLife does for you",
+    features: [
+      { icon: "🔋", title: "SoH tracking", text: "A health index estimated cycle after cycle, with a confidence level." },
+      { icon: "🎯", title: "Calibration", text: "Convert resting voltage into actual charge to recalibrate your gauge." },
+      { icon: "❄️", title: "Winter storage check", text: "The right storage voltage to get through winter without ageing the battery." },
+      { icon: "📄", title: "PDF certificate", text: "An exportable history that supports your bike's resale value." },
+      { icon: "🔒", title: "100% local", text: "No account, no server, no data collected. Everything stays on your device." },
+      { icon: "🌍", title: "5 languages", text: "French, English, Spanish, German and Dutch." },
+    ],
+    latest: "Latest articles",
+    allArticles: "All articles →",
+    allArticlesHref: "/articles?lang=en",
+    privacyTitle: "🔒 Your data stays with you",
+    privacyText: "BatLife runs entirely on your device. No account, no tracking, no server. You can export a JSON or CSV backup at any time to switch devices with peace of mind.",
+  },
+};
+
+const STATS = [
+  { value: "280+", key: 0 },
+  { value: "5", key: 1 },
+  { value: "0", key: 2 },
+  { value: "100 %", key: 3 },
 ];
 
-const stats = [
-  { value: "280+", label: "modèles de véhicules" },
-  { value: "5", label: "langues" },
-  { value: "0", label: "donnée collectée" },
-  { value: "100 %", label: "gratuit, sans pub" },
-];
-
-function BatteryHero() {
+function BatteryHero({ label }) {
   return (
     <div className="relative shrink-0 fade-up" style={{ animationDelay: "150ms" }}>
       <div className="absolute inset-0 rounded-full battery-halo" aria-hidden />
-      <svg width="150" height="190" viewBox="0 0 150 190" role="img" aria-label="Batterie BatLife en bonne santé">
+      <svg width="150" height="190" viewBox="0 0 150 190" role="img" aria-label={label}>
         <defs>
           <linearGradient id="batBody" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#4ade80" />
@@ -42,8 +81,15 @@ function BatteryHero() {
   );
 }
 
-export default function Home() {
+export default function Home({ uiLang = "fr" }) {
+  const isEn = uiLang === "en";
+  const t = T[isEn ? "en" : "fr"];
   const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
+  // La page d'accueil existe en une seule URL : la langue choisie s'applique au document.
+  useEffect(() => {
+    document.documentElement.lang = isEn ? "en" : "fr";
+  }, [isEn]);
 
   return (
     <div className="space-y-12 pb-8">
@@ -52,24 +98,23 @@ export default function Home() {
         <div className="flex-1 fade-up">
           <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4"
             style={{ background: "rgba(74,222,128,0.1)", border: "0.5px solid rgba(74,222,128,0.3)", color: "var(--accent-green)" }}>
-            Gratuit · Sans pub · Sans compte
+            {t.badge}
           </span>
           <h1 className="text-3xl sm:text-4xl font-black leading-tight mb-4" style={{
             background: "linear-gradient(135deg,#38bdf8,#818cf8,#4ade80)",
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
           }}>
-            Prenez soin de votre batterie, prolongez sa vie.
+            {t.title}
           </h1>
           <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--text-secondary)" }}>
-            BatLife suit la santé de votre batterie de vélo ou trottinette électrique, vous guide pour la charger au bon moment
-            et vous aide à préserver son autonomie année après année.
+            {t.intro}
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer"
               data-umami-event="app_click" data-umami-event-placement="home_web"
               className="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5"
               style={{ background: "linear-gradient(135deg,#38bdf8,#818cf8)", color: "#0a1830", boxShadow: "0 0 20px rgba(56,189,248,0.25)" }}>
-              🔋 Ouvrir l'app web
+              {t.webApp}
             </a>
             <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer"
               data-umami-event="app_click" data-umami-event-placement="home_play_store"
@@ -79,25 +124,25 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <BatteryHero />
+        <BatteryHero label={t.batteryLabel} />
       </section>
 
       {/* Stats */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {stats.map((s, i) => (
-          <div key={s.label} className="rounded-2xl p-4 text-center fade-up"
+        {STATS.map((s, i) => (
+          <div key={s.key} className="rounded-2xl p-4 text-center fade-up"
             style={{ background: "var(--bg-card)", border: "var(--border-card)", animationDelay: `${i * 60}ms` }}>
             <p className="text-2xl font-black" style={{ color: "var(--accent-cyan)" }}>{s.value}</p>
-            <p className="text-xs mt-1" style={{ color: "var(--text-label)" }}>{s.label}</p>
+            <p className="text-xs mt-1" style={{ color: "var(--text-label)" }}>{t.stats[s.key]}</p>
           </div>
         ))}
       </section>
 
       {/* Fonctionnalités */}
       <section>
-        <h2 className="text-lg font-bold mb-4 fade-up" style={{ color: "var(--text-primary)" }}>Ce que BatLife fait pour vous</h2>
+        <h2 className="text-lg font-bold mb-4 fade-up" style={{ color: "var(--text-primary)" }}>{t.featuresTitle}</h2>
         <div className="grid sm:grid-cols-2 gap-3">
-          {features.map((f, i) => (
+          {t.features.map((f, i) => (
             <div key={f.title} className="rounded-2xl p-4 fade-up"
               style={{ background: "var(--bg-card)", border: "var(--border-card)", borderTop: "var(--border-top)", animationDelay: `${i * 60}ms` }}>
               <div className="flex items-center gap-2 mb-2">
@@ -113,8 +158,8 @@ export default function Home() {
       {/* Derniers articles */}
       <section>
         <div className="flex items-center justify-between mb-4 fade-up">
-          <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Derniers articles</h2>
-          <Link to="/articles" className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>Tout le blog →</Link>
+          <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>{t.latest}</h2>
+          <Link to={t.allArticlesHref} className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {latest.map((a, i) => <ArticleCard key={a.slug} article={a} delay={i * 60} />)}
@@ -124,10 +169,9 @@ export default function Home() {
       {/* Confidentialité */}
       <section className="rounded-2xl p-5 fade-up"
         style={{ background: "rgba(74,222,128,0.05)", border: "0.5px solid rgba(74,222,128,0.2)" }}>
-        <h2 className="font-semibold text-sm mb-2" style={{ color: "var(--accent-green)" }}>🔒 Vos données restent chez vous</h2>
+        <h2 className="font-semibold text-sm mb-2" style={{ color: "var(--accent-green)" }}>{t.privacyTitle}</h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-          BatLife fonctionne entièrement en local sur votre appareil. Aucun compte, aucun tracking, aucun serveur.
-          Vous pouvez exporter une sauvegarde JSON ou CSV à tout moment pour changer d'appareil en toute sérénité.
+          {t.privacyText}
         </p>
       </section>
     </div>

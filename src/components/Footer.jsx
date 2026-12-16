@@ -1,4 +1,5 @@
-export default function Footer() {
+export default function Footer({ uiLang = "fr" }) {
+  const isEn = uiLang === "en";
   return (
     <footer className="mt-12 py-8 text-center" style={{ borderTop: "0.5px solid rgba(255,255,255,0.08)" }}>
       <div className="flex items-center justify-center gap-2 mb-5">
@@ -12,8 +13,10 @@ export default function Footer() {
       {/* Compatibilité appareils */}
       <div className="mx-auto mb-5 max-w-2xl rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-center">
         <p className="text-xs leading-relaxed text-slate-300">
-          📱 <span className="font-semibold text-sky-300">Compatible iPhone, Android & ordinateur</span>
-          {" "}— BatLife est une application web (PWA). Sur iPhone : Safari → « Ajouter à l'écran d'accueil ». Sur Android : Chrome → « Installer l'application ». Sur ordinateur : Chrome/Edge. Données 100 % locales, gratuit et sans pub.
+          📱 <span className="font-semibold text-sky-300">{isEn ? "Compatible with iPhone, Android & desktop" : "Compatible iPhone, Android & ordinateur"}</span>
+          {isEn
+            ? " — BatLife is a web app (PWA). On iPhone: Safari → “Add to Home Screen”. On Android: Chrome → “Install app”. On desktop: Chrome/Edge. 100% local data, free and ad-free."
+            : " — BatLife est une application web (PWA). Sur iPhone : Safari → « Ajouter à l'écran d'accueil ». Sur Android : Chrome → « Installer l'application ». Sur ordinateur : Chrome/Edge. Données 100 % locales, gratuit et sans pub."}
         </p>
       </div>
 
@@ -23,7 +26,7 @@ export default function Footer() {
         <a href="https://www.instagram.com/batlife.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-purple)" }}>Instagram</a>
         <a href="mailto:contact.batlife@gmail.com" style={{ color: "var(--text-secondary)" }}>Contact</a>
       </div>
-      <p className="text-xs" style={{ color: "var(--text-label)" }}>© 2026 Marc P. — Tous droits réservés</p>
+      <p className="text-xs" style={{ color: "var(--text-label)" }}>© 2026 Marc P. — {isEn ? "All rights reserved" : "Tous droits réservés"}</p>
     </footer>
   );
 }

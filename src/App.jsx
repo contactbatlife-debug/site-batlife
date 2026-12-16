@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Routes, Route, useLocation, Link } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -29,7 +29,29 @@ function NotFound() {
   );
 }
 
+const LANG_KEY = "batlife-blog-lang";
+
 export default function App() {
+  const [uiLang, setUiLang] = useState(() => {
+    if (typeof window === "undefined") return "fr";
+    try {
+      return localStorage.getItem(LANG_KEY) === "en" ? "en" : "fr";
+    } catch {
+      return "fr";
+    }
+  });
+  const toggleLang = useCallback(() => {
+    setUiLang((current) => {
+      const next = current === "en" ? "fr" : "en";
+      try {
+        localStorage.setItem(LANG_KEY, next);
+      } catch {
+        // Stockage indisponible (navigation privée) : le choix reste valable pour la page.
+      }
+      return next;
+    });
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col relative">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -42,16 +64,16 @@ export default function App() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold" style={{ background: "#0a1830", color: "var(--accent-cyan)", border: "1px solid var(--accent-cyan)" }}>
         Aller au contenu <span lang="en">/ Skip to content</span>
       </a>
-      <Navbar />
+      <Navbar uiLang={uiLang} onToggleLang={toggleLang} />
       <main id="contenu" tabIndex={-1} className="relative flex-1 w-full max-w-3xl mx-auto px-4 pt-8">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/articles" element={<Blog />} />
+          <Route path="/" element={<Home uiLang={uiLang} />} />
+          <Route path="/articles" element={<Blog uiLang={uiLang} />} />
           <Route path="/:slug" element={<Article />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      <Footer uiLang={uiLang} />
     </div>
   );
 }
