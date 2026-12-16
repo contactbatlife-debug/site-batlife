@@ -17,7 +17,7 @@ const LANGS = [
   { key: "en", label: "EN" },
 ];
 
-export default function Blog({ uiLang = "fr" }) {
+export default function Blog({ uiLang = "fr", onChangeLang }) {
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState(() => {
     if (typeof window === "undefined") return "all";
@@ -32,6 +32,17 @@ export default function Blog({ uiLang = "fr" }) {
   useEffect(() => {
     document.documentElement.lang = isEn ? "en" : "fr";
   }, [isEn]);
+
+  // Le choix de langue du blog pilote aussi la langue de l'accueil (lien BatLife).
+  useEffect(() => {
+    if (lang !== "all") onChangeLang?.(lang);
+  }, []);
+
+  const pickLang = (key) => {
+    setLang(key);
+    setCategory(null);
+    onChangeLang?.(key === "en" ? "en" : "fr");
+  };
   // Textes de la page : ils suivent la langue choisie.
   const t = isEn
     ? {
@@ -113,7 +124,7 @@ export default function Blog({ uiLang = "fr" }) {
             {t.language}
           </span>
           {LANGS.map(l => (
-            <button key={l.key} onClick={() => { setLang(l.key); setCategory(null); }}
+            <button key={l.key} onClick={() => pickLang(l.key)}
               className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
               style={lang === l.key ? chipActive : chipIdle}>
               {l.label}

@@ -53,12 +53,7 @@ const T = {
   },
 };
 
-const STATS = [
-  { value: "280+", key: 0 },
-  { value: "5", key: 1 },
-  { value: "0", key: 2 },
-  { value: "100 %", key: 3 },
-];
+const STAT_VALUES = ["280+", "5", "0", "100 %"];
 
 function BatteryHero({ label }) {
   return (
@@ -129,11 +124,11 @@ export default function Home({ uiLang = "fr" }) {
 
       {/* Stats */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {STATS.map((s, i) => (
-          <div key={s.key} className="rounded-2xl p-4 text-center fade-up"
+        {STAT_VALUES.map((value, i) => (
+          <div key={i} className="rounded-2xl p-4 text-center fade-up"
             style={{ background: "var(--bg-card)", border: "var(--border-card)", animationDelay: `${i * 60}ms` }}>
-            <p className="text-2xl font-black" style={{ color: "var(--accent-cyan)" }}>{s.value}</p>
-            <p className="text-xs mt-1" style={{ color: "var(--text-label)" }}>{t.stats[s.key]}</p>
+            <p className="text-2xl font-black" style={{ color: "var(--accent-cyan)" }}>{value}</p>
+            <p className="text-xs mt-1" style={{ color: "var(--text-label)" }}>{t.stats[i]}</p>
           </div>
         ))}
       </section>

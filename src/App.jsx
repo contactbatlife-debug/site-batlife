@@ -40,17 +40,16 @@ export default function App() {
       return "fr";
     }
   });
-  const toggleLang = useCallback(() => {
-    setUiLang((current) => {
-      const next = current === "en" ? "fr" : "en";
-      try {
-        localStorage.setItem(LANG_KEY, next);
-      } catch {
-        // Stockage indisponible (navigation privée) : le choix reste valable pour la page.
-      }
-      return next;
-    });
+  const changeLang = useCallback((next) => {
+    const value = next === "en" ? "en" : "fr";
+    setUiLang(value);
+    try {
+      localStorage.setItem(LANG_KEY, value);
+    } catch {
+      // Stockage indisponible (navigation privée) : le choix reste valable pour la page.
+    }
   }, []);
+  const toggleLang = useCallback(() => changeLang(uiLang === "en" ? "fr" : "en"), [uiLang, changeLang]);
 
   return (
     <div className="min-h-screen flex flex-col relative">
@@ -68,7 +67,7 @@ export default function App() {
       <main id="contenu" tabIndex={-1} className="relative flex-1 w-full max-w-3xl mx-auto px-4 pt-8">
         <Routes>
           <Route path="/" element={<Home uiLang={uiLang} />} />
-          <Route path="/articles" element={<Blog uiLang={uiLang} />} />
+          <Route path="/articles" element={<Blog uiLang={uiLang} onChangeLang={changeLang} />} />
           <Route path="/:slug" element={<Article />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
