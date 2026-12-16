@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 16 décembre 2026 : le lot accessibilité, contenu et images ci-dessous est fait, mais pas encore commité (voir « Mise à jour du 16 décembre 2026 »). La mesure Umami est en ligne.
+Mis à jour le 16 décembre 2026 : les lots accessibilité, contenu, images et sélecteur de langue sont commités et déployés. Seule la simplification finale de la synchronisation de langue (`src/pages/Blog.jsx`, `src/pages/Home.jsx`) reste à commiter. La mesure Umami est en ligne.
 
 ---
 
@@ -15,6 +15,8 @@ Mis à jour le 16 décembre 2026 : le lot accessibilité, contenu et images ci-d
 - **CTA par sujet** : texte adapté au thème de l'article, lien vers le guide d'installation, événement `app_click` enrichi de `topic`.
 - **Technique** : `slugTranslations` déduit du champ `pair` (plus de liste à recopier), lien d'évitement clavier « Aller au contenu », CSS intégré au HTML au build, ancien `public/sitemap.xml` supprimé.
 - **Relecture** : chiffres et conseils de sécurité des FAQ et des 2 nouveaux sujets corrigés (fourchette de prix élargie, tensions de coupure du BMS corrigées, conseils batterie gonflée et chargeur inadapté complétés).
+- **Sélecteur de langue FR/EN sur l'accueil** : bouton « 🌐 EN / 🌐 FR » dans le menu de l'accueil. Il traduit l'accueil, la barre de menu et le pied de page, et mémorise le choix dans le navigateur (`localStorage`). Le filtre de langue du blog pilote la même langue : choisir EN ou FR dans `/articles` met aussi l'accueil dans cette langue, et « FR + EN » remet l'accueil en français. Sur un article, le bouton mène toujours à la version traduite.
+- **Synchronisation simplifiée** : la langue de l'application (`src/App.jsx`) est la seule source. Le paramètre d'URL `?lang=en` et l'effet de synchronisation au montage ont été retirés ; le lien « All articles » pointe vers `/articles`.
 
 ---
 
@@ -82,7 +84,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ### Priorité haute
 
-3. **Committer et déployer le lot du 16 décembre.** Fichiers concernés : `index.html`, `public/og/`, `scripts/prerender.mjs`, `src/App.jsx`, `src/data/articles.js`, `src/lib/seo.js`, `src/pages/Article.jsx`, et la suppression de `public/sitemap.xml`.
+3. **Committer et déployer la simplification de la synchronisation de langue.** Fichiers concernés : `src/pages/Blog.jsx`, `src/pages/Home.jsx`.
 4. **Vérifier la mesure Umami en ligne.** Cliquer chaque bouton puis vérifier dans Umami les événements `app_click` avec `placement`, et `topic` pour le bouton de fin d'article.
 
 ### Priorité moyenne
@@ -104,8 +106,8 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram).
-- Changements non commités du 16 décembre : FAQ, 2 nouveaux sujets FR/EN, liens internes, images `public/og/`, CTA par sujet, lien d'évitement, CSS intégré, `slugTranslations` déduit de `pair`, suppression de `public/sitemap.xml`. Voir la section « Mise à jour du 16 décembre 2026 ».
+- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil).
+- Changements non commités : simplification de la synchronisation de langue dans `src/pages/Blog.jsx` et `src/pages/Home.jsx` (suppression de `?lang=en` et de l'effet au montage).
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
 - `dist/` est reconstruit avec ces changements (30 pages, 28 articles).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.

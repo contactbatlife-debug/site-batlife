@@ -19,12 +19,8 @@ const LANGS = [
 
 export default function Blog({ uiLang = "fr", onChangeLang }) {
   const [query, setQuery] = useState("");
-  const [lang, setLang] = useState(() => {
-    if (typeof window === "undefined") return "all";
-    const asked = new URLSearchParams(window.location.search).get("lang");
-    if (asked === "en" || asked === "fr") return asked;
-    return uiLang === "en" ? "en" : "all";
-  });
+  // Langue de départ : celle de l'application ; les filtres la mettent à jour.
+  const [lang, setLang] = useState(uiLang === "en" ? "en" : "all");
   const [category, setCategory] = useState(null); // null = tous les thèmes
 
   const isEn = lang === "en";
@@ -32,11 +28,6 @@ export default function Blog({ uiLang = "fr", onChangeLang }) {
   useEffect(() => {
     document.documentElement.lang = isEn ? "en" : "fr";
   }, [isEn]);
-
-  // Le choix de langue du blog pilote aussi la langue de l'accueil (lien BatLife).
-  useEffect(() => {
-    if (lang !== "all") onChangeLang?.(lang);
-  }, []);
 
   const pickLang = (key) => {
     setLang(key);

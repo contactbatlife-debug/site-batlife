@@ -6,7 +6,7 @@
 
 > Version corrigée le 15/12/2026. Les chiffres et les faits ont été vérifiés dans le code, dans les pages générées par le build, et sur le site en ligne.
 >
-> Mise à jour du 16/12/2026 : 14 paires d'articles (28 pages), FAQ avec données structurées, image de partage par article, CTA adapté au sujet, accessibilité Lighthouse à 100.
+> Mise à jour du 16/12/2026 : 14 paires d'articles (28 pages), FAQ avec données structurées, image de partage par article, CTA adapté au sujet, accessibilité Lighthouse à 100, sélecteur de langue FR/EN sur l'accueil synchronisé avec le blog.
 
 # 1. Stack technique
 
@@ -31,7 +31,7 @@
 # 3. Fonctionnalités de l'interface
 
 - **Recherche et filtres :** recherche en temps réel, filtre par **langue** (FR + EN / FR / EN) et filtre par **thème**. Les thèmes anglais sont regroupés sous le libellé français quand les deux langues sont affichées, pour éviter les doublons (Entretien / Maintenance, Tutoriels / Tutorials, Comprendre / Understanding).
-- **Textes qui suivent la langue :** titre de la page, sous-titre, champ de recherche, libellés, compteur d'articles et message « aucun résultat » passent en anglais quand on choisit EN. De même, les dates, « Lire / Read », « min de lecture / min read », le partage et « À lire aussi » suivent la langue de l'article.
+- **Textes qui suivent la langue :** l'accueil, la barre de menu et le pied de page existent en français et en anglais. Sur la liste, le titre, le sous-titre, le champ de recherche, les libellés, le compteur d'articles et le message « aucun résultat » passent en anglais quand on choisit EN. De même, les dates, « Lire / Read », « min de lecture / min read », le partage et « À lire aussi » suivent la langue de l'article.
 - **Confort de lecture :** barre de progression en haut de page, estimation du temps de lecture, texte à 15 px sur mobile et 16 px sur ordinateur.
 - **Partage :** boutons LinkedIn, copie du lien et partage natif mobile (Web Share API).
 - **Composants riches :** encadrés « Astuce » (vert) et « Attention » (orange), intégration YouTube via `VideoEmbed`, intégration Instagram via un bloc `{ type: "instagram" }`. Le script Instagram ne se charge que sur les pages qui en contiennent un ; un titre (« Publication Instagram » / « Instagram post ») est ajouté au cadre après son chargement.
@@ -39,7 +39,7 @@
 - **Appel à l'action :** bouton « Découvrir BatLife » en fin d'article, dont le texte s'adapte au thème (calibration, SoH, hivernage, prix…) et qui renvoie aussi vers le guide d'installation.
 - **Liens internes :** blocs « Lire aussi » choisis par thème et par langue en priorité, plus des liens dans le corps du texte avec la syntaxe `[texte](/slug)`.
 - **Accessibilité :** contrastes vérifiés (seuil 4,5:1), hiérarchie des titres correcte, lien clavier « Aller au contenu / Skip to content ». Lighthouse accessibilité : 100/100 sur l'accueil, la liste, les articles et les tutoriels Instagram.
-- **Sélecteur de langue :** pastille « 🌐 FR / 🌐 EN » sur les articles uniquement. Sur l'accueil et sur la liste, il est remplacé par le filtre de langue.
+- **Sélecteur de langue :** sur l'accueil, bouton « 🌐 EN / 🌐 FR » dans le menu. Il traduit l'accueil, la barre de menu et le pied de page, et le choix est mémorisé dans le navigateur (`localStorage`). Dans la liste `/articles`, le filtre de langue (FR + EN / FR / EN) tient aussi lieu de choix de langue : il met à jour la langue de l'accueil, et « FR + EN » remet l'accueil en français. Sur un article, la pastille « 🌐 FR / 🌐 EN » mène à la version traduite de l'article.
 - **Téléchargement de l'app :** bouton « ▶ Play Store » vers la fiche officielle (`play.google.com/store/apps/details?id=app.batlife.twa`) sur l'accueil et dans le pied de page.
 
 # 4. Contenu publié
@@ -126,6 +126,7 @@ Ce que le code envoie déjà :
 - CTA avec UTM adapté au thème, et `topic` envoyé à Umami.
 - Page 404 vérifiée : vrai code 404, titre « Page introuvable ».
 - **Accessibilité :** Lighthouse à 100/100 (contrastes, hiérarchie des titres, titres des cadres, lien d'évitement).
+- **Langues :** accueil, menu et pied de page traduits FR/EN, choix mémorisé ; la langue du blog et celle de l'accueil sont synchronisées. `src/App.jsx` est la seule source de la langue de l'interface.
 - **Mesure Umami :** script chargé avec l'identifiant public du site et événements `app_click` en place (vérifiés dans Umami en ligne).
 
 ## d) Historique
@@ -134,7 +135,7 @@ Ce que le code envoie déjà :
 - **Décembre 2026 :** traduction complète des 10 articles, sélecteur de langue, liens internes, CTA et UTM.
 - **14/12/2026 :** filtres langue + thème sur la liste ; textes et dates localisés ; paire `hreflang` du tutoriel complétée ; source unique pour les paires FR/EN ; barre de navigation et pied de page corrigés ; lien Play Store direct ; 12ᵉ article (autonomie en hiver).
 - **15/12/2026 :** préparation puis activation de la mesure Umami (identifiant public dans le code) et des événements `app_click` ; fichiers temporaires `.wrangler/` ignorés ; contrastes et niveaux de titres corrigés ; index des slugs ; skill React ajouté.
-- **16/12/2026 :** titre ajouté au cadre Instagram ; FAQ sur tous les articles et données `FAQPage` ; 2 nouveaux sujets FR/EN (prix, tension) ; liens internes dans le texte ; 14 images de partage JPEG en 1200×630 ; CTA par sujet ; lien d'évitement ; CSS intégré ; traductions de slugs déduites du champ `pair`.
+- **16/12/2026 :** titre ajouté au cadre Instagram ; FAQ sur tous les articles et données `FAQPage` ; 2 nouveaux sujets FR/EN (prix, tension) ; liens internes dans le texte ; 14 images de partage JPEG en 1200×630 ; CTA par sujet ; lien d'évitement ; CSS intégré ; traductions de slugs déduites du champ `pair` ; sélecteur de langue FR/EN sur l'accueil, synchronisé avec le filtre de langue du blog.
 
 # 9. Feuille de route
 

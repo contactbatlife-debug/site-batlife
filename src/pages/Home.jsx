@@ -25,7 +25,6 @@ const T = {
     ],
     latest: "Derniers articles",
     allArticles: "Tout le blog →",
-    allArticlesHref: "/articles",
     privacyTitle: "🔒 Vos données restent chez vous",
     privacyText: "BatLife fonctionne entièrement en local sur votre appareil. Aucun compte, aucun tracking, aucun serveur. Vous pouvez exporter une sauvegarde JSON ou CSV à tout moment pour changer d'appareil en toute sérénité.",
   },
@@ -47,7 +46,6 @@ const T = {
     ],
     latest: "Latest articles",
     allArticles: "All articles →",
-    allArticlesHref: "/articles?lang=en",
     privacyTitle: "🔒 Your data stays with you",
     privacyText: "BatLife runs entirely on your device. No account, no tracking, no server. You can export a JSON or CSV backup at any time to switch devices with peace of mind.",
   },
@@ -154,7 +152,7 @@ export default function Home({ uiLang = "fr" }) {
       <section>
         <div className="flex items-center justify-between mb-4 fade-up">
           <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>{t.latest}</h2>
-          <Link to={t.allArticlesHref} className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
+          <Link to="/articles" className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {latest.map((a, i) => <ArticleCard key={a.slug} article={a} delay={i * 60} />)}
