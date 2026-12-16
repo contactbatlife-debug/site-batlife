@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 16 décembre 2026 : les lots accessibilité, contenu, images et sélecteur de langue sont commités et déployés. Seule la simplification finale de la synchronisation de langue (`src/pages/Blog.jsx`, `src/pages/Home.jsx`) reste à commiter. La mesure Umami est en ligne.
+Mis à jour le 16 décembre 2026 : les lots accessibilité, contenu, images et sélecteur de langue sont commités et déployés. Seule la simplification finale de la synchronisation de langue (`src/pages/Blog.jsx`, `src/pages/Home.jsx`) reste à commiter. La mesure Umami est en ligne et vérifiée.
 
 ---
 
@@ -85,11 +85,10 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ### Priorité haute
 
 3. **Committer et déployer la simplification de la synchronisation de langue.** Fichiers concernés : `src/pages/Blog.jsx`, `src/pages/Home.jsx`.
-4. **Vérifier la mesure Umami en ligne.** Cliquer chaque bouton puis vérifier dans Umami les événements `app_click` avec `placement`, et `topic` pour le bouton de fin d'article.
 
 ### Priorité moyenne
 
-5. **Vérifications après mise en ligne :**
+4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
    - Google Search Console : renvoyez `sitemap.xml` et demandez l'indexation des deux pages du tutoriel (leurs balises `hreflang` ont changé).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
@@ -97,10 +96,10 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ### Priorité basse (confort de lecture, pas urgent)
 
-6. Une **date de mise à jour** par article (`dateModified`) quand vous modifiez un texte, plutôt que la date de publication seule.
-7. Un **encadré « à propos »** en bas d'article : qui écrit, pourquoi on peut faire confiance au contenu. Google et les lecteurs y sont sensibles pour un sujet santé/sécurité.
-8. Un **sommaire** cliquable sur les articles longs (hivernage, reset BMS, durée de vie).
-9. Un **README** court dans le dépôt : comment ajouter un article, comment lancer le build.
+5. Une **date de mise à jour** par article (`dateModified`) quand vous modifiez un texte, plutôt que la date de publication seule.
+6. Un **encadré « à propos »** en bas d'article : qui écrit, pourquoi on peut faire confiance au contenu. Google et les lecteurs y sont sensibles pour un sujet santé/sécurité.
+7. Un **sommaire** cliquable sur les articles longs (hivernage, reset BMS, durée de vie).
+8. Un **README** court dans le dépôt : comment ajouter un article, comment lancer le build.
 
 ---
 

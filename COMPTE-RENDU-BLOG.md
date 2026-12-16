@@ -20,10 +20,10 @@
 
 - **URLs courtes :** le préfixe `/blog/` a été supprimé. Les articles sont servis à la racine (exemple : `/duree-vie-batterie-vae`).
 - **Redirections 301 :** fichier `_redirects` dans `public/` (`/blog/*  /:splat  301`). Vérifié : une ancienne URL redirige bien en 301.
-- **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD (Article, BlogPosting, et FAQPage quand l'article a des questions fréquentes).
+- **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD : `Article` sur chaque article, `FAQPage` en plus quand l'article a des questions fréquentes, et `Blog` avec la liste des sujets sur la page `/articles`.
 - **Images de partage :** une image 1200×630 par sujet dans `public/og/` (14 JPEG de 15 à 38 Ko), reprise dans `og:image` et le JSON-LD. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`).
 - **CSS intégré :** au build, la feuille de style est insérée dans le HTML ; plus de fichier CSS qui bloque l'affichage.
-- **Fichiers automatiques :** `sitemap.xml` et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
+- **Fichiers automatiques :** `sitemap.xml` (30 URL : accueil, `/articles` et 28 articles) et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
 - **Search Console :** sitemap soumis et URLs inspectées pour accélérer la réindexation.
 - **Bilingue :** balises `hreflang` en place sur les **14 paires** d'articles (28 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
 - **Page 404 :** vérifié en ligne, une URL inexistante renvoie un vrai code 404 avec la page « Page introuvable » (pas une page vide en 200).
@@ -82,10 +82,7 @@ Ce que le code envoie déjà :
 
 **Compte et site :** le compte Umami Cloud est créé (plan Hobby, région UE) et le site `blog.batlife.app` est ajouté.
 
-**Pour vérifier la mesure après déploiement :**
-1. Pousser les commits et attendre la fin du déploiement Cloudflare Pages.
-2. Ouvrir le blog en ligne, cliquer sur chaque bouton mesuré.
-3. Vérifier dans Umami les pages vues et les événements `app_click` avec `placement`.
+**Mesure en ligne :** les pages vues et les événements `app_click` avec `placement` sont vérifiés dans Umami.
 
 **Limites à connaître :**
 - les bloqueurs de publicité peuvent empêcher le chargement du script et réduire les chiffres ;
@@ -145,7 +142,6 @@ Ce que le code envoie déjà :
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
 - Renvoyer `sitemap.xml` dans Search Console (30 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
 - Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
-- Vérifier après le déploiement que Umami enregistre les visites et les clics `app_click`.
 - Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
 
 **Moyen terme**
@@ -166,12 +162,13 @@ Ce que le code envoie déjà :
 - **Sous-domaine :** `blog.batlife.app` sépare l'autorité SEO du site principal. Compenser par des liens entre le site et le blog.
 - **Script maison :** `prerender.mjs` est un script personnalisé. Toute modification du format des articles doit être répercutée dans le script.
 - **Types de blocs limités :** un article accepte `p`, `h2`, `list`, `tip`, `warning`, `video` et `instagram`, plus un champ `faq` (liste de `{ q, a }`). Pas de gras en ligne ni de tableau, mais des liens internes dans le texte avec `[texte](/slug)`. Tout nouveau type de bloc doit être géré à la fois dans le pré-rendu et dans la page React.
+- **Nouveau thème :** ajouter aussi son texte de bouton et son `topic` dans `CTA_BY_PAIR` (`src/pages/Article.jsx`), sinon le bouton de fin d'article reprend le texte par défaut.
 - **Page 404 :** vérifiée le 14/12/2026, elle fonctionne.
 - **Régularité :** mieux vaut 2 articles par mois pendant un an que 10 articles en deux mois puis une pause.
 
 # 11. Ajouter un article
 
-1. Ajouter un objet dans `src/data/articles.js` (champs : `id`, `lang`, `slug`, `pair`, `title`, `description`, `date`, `readTime`, `category`, `icon`, `faq`, `content`). Les versions FR et EN d'un même sujet doivent porter le même `pair`. Pour une image de partage différente, déposer `public/og/<pair>.jpg` en 1200×630.
+1. Ajouter un objet dans `src/data/articles.js` (champs : `id`, `lang`, `slug`, `pair`, `title`, `description`, `date`, `readTime`, `category`, `icon`, `faq`, `content`). Les versions FR et EN d'un même sujet doivent porter le même `pair`. Pour une image de partage différente, déposer `public/og/<pair>.jpg` en 1200×630. Le `topic` envoyé à Umami par le bouton de fin d'article ne se saisit pas dans l'article : il vient du champ `pair` et de la table `CTA_BY_PAIR` de `src/pages/Article.jsx`.
 2. Lancer `npm run build`. Le sitemap, le flux RSS, les balises `hreflang`, le bouton de langue et le pré-rendu se mettent à jour automatiquement.
 
 **Catégories :** `Entretien`, `Tutoriels`, `Comprendre` en français ; `Maintenance`, `Tutorials`, `Understanding` en anglais.
