@@ -5,6 +5,8 @@
 **Objet :** faire connaître l'application BatLife et attirer un trafic organique durable, sans publicité payante.
 
 > Version corrigée le 15/12/2026. Les chiffres et les faits ont été vérifiés dans le code, dans les pages générées par le build, et sur le site en ligne.
+>
+> Mise à jour du 16/12/2026 : 14 paires d'articles (28 pages), FAQ avec données structurées, image de partage par article, CTA adapté au sujet, accessibilité Lighthouse à 100.
 
 # 1. Stack technique
 
@@ -18,10 +20,12 @@
 
 - **URLs courtes :** le préfixe `/blog/` a été supprimé. Les articles sont servis à la racine (exemple : `/duree-vie-batterie-vae`).
 - **Redirections 301 :** fichier `_redirects` dans `public/` (`/blog/*  /:splat  301`). Vérifié : une ancienne URL redirige bien en 301.
-- **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD (Article / BlogPosting).
+- **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD (Article, BlogPosting, et FAQPage quand l'article a des questions fréquentes).
+- **Images de partage :** une image 1200×630 par sujet dans `public/og/` (14 JPEG de 15 à 38 Ko), reprise dans `og:image` et le JSON-LD. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`).
+- **CSS intégré :** au build, la feuille de style est insérée dans le HTML ; plus de fichier CSS qui bloque l'affichage.
 - **Fichiers automatiques :** `sitemap.xml` et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
 - **Search Console :** sitemap soumis et URLs inspectées pour accélérer la réindexation.
-- **Bilingue :** balises `hreflang` en place sur les **12 paires** d'articles (24 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur les 24 pages du build : 3 balises partout, aucune page sans paire.
+- **Bilingue :** balises `hreflang` en place sur les **14 paires** d'articles (28 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
 - **Page 404 :** vérifié en ligne, une URL inexistante renvoie un vrai code 404 avec la page « Page introuvable » (pas une page vide en 200).
 
 # 3. Fonctionnalités de l'interface
@@ -30,15 +34,17 @@
 - **Textes qui suivent la langue :** titre de la page, sous-titre, champ de recherche, libellés, compteur d'articles et message « aucun résultat » passent en anglais quand on choisit EN. De même, les dates, « Lire / Read », « min de lecture / min read », le partage et « À lire aussi » suivent la langue de l'article.
 - **Confort de lecture :** barre de progression en haut de page, estimation du temps de lecture, texte à 15 px sur mobile et 16 px sur ordinateur.
 - **Partage :** boutons LinkedIn, copie du lien et partage natif mobile (Web Share API).
-- **Composants riches :** encadrés « Astuce » (vert) et « Attention » (orange), intégration YouTube via `VideoEmbed`, intégration Instagram via un composant `{ type: "instagram" }`. Le script Instagram ne se charge que sur les pages qui en contiennent un.
-- **Appel à l'action :** bouton « Découvrir BatLife » en fin d'article, en français et en anglais.
-- **Liens internes :** blocs « Lire aussi » entre les articles, choisis par thème et par langue en priorité.
+- **Composants riches :** encadrés « Astuce » (vert) et « Attention » (orange), intégration YouTube via `VideoEmbed`, intégration Instagram via un bloc `{ type: "instagram" }`. Le script Instagram ne se charge que sur les pages qui en contiennent un ; un titre (« Publication Instagram » / « Instagram post ») est ajouté au cadre après son chargement.
+- **Questions fréquentes :** 2 à 4 questions/réponses par article, affichées en fin d'article sous « Questions fréquentes » (titres `h3`), et déclarées en `FAQPage` pour Google.
+- **Appel à l'action :** bouton « Découvrir BatLife » en fin d'article, dont le texte s'adapte au thème (calibration, SoH, hivernage, prix…) et qui renvoie aussi vers le guide d'installation.
+- **Liens internes :** blocs « Lire aussi » choisis par thème et par langue en priorité, plus des liens dans le corps du texte avec la syntaxe `[texte](/slug)`.
+- **Accessibilité :** contrastes vérifiés (seuil 4,5:1), hiérarchie des titres correcte, lien clavier « Aller au contenu / Skip to content ». Lighthouse accessibilité : 100/100 sur l'accueil, la liste, les articles et les tutoriels Instagram.
 - **Sélecteur de langue :** pastille « 🌐 FR / 🌐 EN » sur les articles uniquement. Sur l'accueil et sur la liste, il est remplacé par le filtre de langue.
 - **Téléchargement de l'app :** bouton « ▶ Play Store » vers la fiche officielle (`play.google.com/store/apps/details?id=app.batlife.twa`) sur l'accueil et dans le pied de page.
 
 # 4. Contenu publié
 
-**12 paires**, toutes en français et en anglais, soit **24 pages** (26 pages générées avec l'accueil et la liste).
+**14 paires**, toutes en français et en anglais, soit **28 pages** (30 pages générées avec l'accueil et la liste).
 
 1. Batterie qui se décharge toute seule
 2. Durée de vie d'une batterie VAE
@@ -52,6 +58,8 @@
 10. Réinitialiser une batterie VAE : reset du BMS
 11. Configurer sa batterie dans BatLife (tutoriel) — *manquait dans la version précédente*
 12. Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer) — *publié le 14/12/2026*
+13. Combien coûte une batterie de vélo électrique de remplacement ? — *publié le 16/12/2026*
+14. Tension d'une batterie de vélo électrique : 36 V, 48 V ou 52 V ? — *publié le 16/12/2026*
 
 **Rythme visé :** 1 article par semaine.
 
@@ -69,7 +77,7 @@
 
 Ce que le code envoie déjà :
 
-- un événement `app_click`, avec l'emplacement dans `placement` : `navbar` (menu « Ouvrir l'app »), `home_web` (accueil « Ouvrir l'app web »), `home_play_store` (accueil « Play Store »), `article_cta` (bouton de fin d'article, avec le slug dans l'URL de la page) et `footer_play_store` (pied de page « Play Store ») ;
+- un événement `app_click`, avec l'emplacement dans `placement` : `navbar` (menu « Ouvrir l'app »), `home_web` (accueil « Ouvrir l'app web »), `home_play_store` (accueil « Play Store »), `article_cta` (bouton de fin d'article, avec le slug dans l'URL de la page et le thème dans `topic`) et `footer_play_store` (pied de page « Play Store ») ;
 - des UTM cohérents sur les liens vers l'app web : `utm_source=blog`, `utm_medium=nav` (menu), `utm_medium=hero` (accueil) ou `utm_medium=cta` (article), avec `utm_campaign=all_pages`, `home` ou `article_<slug>`.
 
 **Compte et site :** le compte Umami Cloud est créé (plan Hobby, région UE) et le site `blog.batlife.app` est ajouté.
@@ -111,18 +119,22 @@ Ce que le code envoie déjà :
 
 ## c) Blog et SEO
 
-- **12 paires d'articles** bilingues publiées (24 pages).
-- Balises `hreflang` vérifiées dans le code généré : 3 balises sur chacune des 24 pages.
-- CTA avec UTM en place.
+- **14 paires d'articles** bilingues publiées (28 pages).
+- Balises `hreflang` vérifiées dans le code généré : 3 balises sur chacun des 28 articles.
+- FAQ (2 à 4 questions/réponses par article) avec données structurées `FAQPage`.
+- Une image de partage 1200×630 par sujet dans `public/og/` (14 JPEG, 15 à 38 Ko).
+- CTA avec UTM adapté au thème, et `topic` envoyé à Umami.
 - Page 404 vérifiée : vrai code 404, titre « Page introuvable ».
-- **Mesure Umami :** script chargé avec l'identifiant public du site et événements `app_click` en place ; premiers événements à vérifier dans Umami après le déploiement (voir section 6).
+- **Accessibilité :** Lighthouse à 100/100 (contrastes, hiérarchie des titres, titres des cadres, lien d'évitement).
+- **Mesure Umami :** script chargé avec l'identifiant public du site et événements `app_click` en place (vérifiés dans Umami en ligne).
 
 ## d) Historique
 
 - **22/11/2026 :** correction du problème d'indexation et des doublons `/blog/` ; ajout des champs `id` et `lang` dans les données.
 - **Décembre 2026 :** traduction complète des 10 articles, sélecteur de langue, liens internes, CTA et UTM.
 - **14/12/2026 :** filtres langue + thème sur la liste ; textes et dates localisés ; paire `hreflang` du tutoriel complétée ; source unique pour les paires FR/EN ; barre de navigation et pied de page corrigés ; lien Play Store direct ; 12ᵉ article (autonomie en hiver).
-- **15/12/2026 :** préparation puis activation de la mesure Umami (identifiant public dans le code) et des événements `app_click` ; fichiers temporaires `.wrangler/` ignorés.
+- **15/12/2026 :** préparation puis activation de la mesure Umami (identifiant public dans le code) et des événements `app_click` ; fichiers temporaires `.wrangler/` ignorés ; contrastes et niveaux de titres corrigés ; index des slugs ; skill React ajouté.
+- **16/12/2026 :** titre ajouté au cadre Instagram ; FAQ sur tous les articles et données `FAQPage` ; 2 nouveaux sujets FR/EN (prix, tension) ; liens internes dans le texte ; 14 images de partage JPEG en 1200×630 ; CTA par sujet ; lien d'évitement ; CSS intégré ; traductions de slugs déduites du champ `pair`.
 
 # 9. Feuille de route
 
@@ -130,7 +142,7 @@ Ce que le code envoie déjà :
 
 - Publier la vidéo hivernale sur les réseaux sociaux.
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
-- Contrôler les rapports `hreflang` dans Search Console. Le code est bon sur les 24 pages ; Search Console peut encore signaler d'anciennes paires.
+- Renvoyer `sitemap.xml` dans Search Console (30 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
 - Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
 - Vérifier après le déploiement que Umami enregistre les visites et les clics `app_click`.
 - Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
@@ -140,7 +152,7 @@ Ce que le code envoie déjà :
 - Tenir le rythme d'un article par semaine.
 - Suivre chaque mois les clics sur le CTA et identifier les articles qui génèrent le plus d'intérêt.
 - Contacter un site, un blog ou une association VAE par mois pour obtenir un lien entrant (backlink).
-- Créer une image de partage (1200 × 630) par article. Aujourd'hui les 24 pages utilisent la même image `og-cover.png`.
+- Compléter les FAQ des articles quand de nouvelles questions reviennent souvent (elles servent aussi le `FAQPage` pour Google).
 
 **Long terme**
 
@@ -149,17 +161,16 @@ Ce que le code envoie déjà :
 
 # 10. Points de vigilance
 
-- **Deux langues, deux fois l'entretien :** toute mise à jour d'un article doit être faite dans les deux versions, sinon elles divergent. Même vigilance pour les paires de langues : `slugTranslations` dans `src/lib/seo.js` est la source unique, utilisée à la fois par les balises `hreflang` et par le bouton de langue. Ajouter un article sans y ajouter la paire désactive le bouton et les balises.
+- **Deux langues, deux fois l'entretien :** toute mise à jour d'un article doit être faite dans les deux versions, sinon elles divergent. Les versions FR et EN d'un même sujet partagent le même champ `pair` : c'est lui qui produit les balises `hreflang`, le bouton de langue et le chemin de l'image `/og/<pair>.jpg`. Un article sans `pair` perd ces trois éléments.
 - **Sous-domaine :** `blog.batlife.app` sépare l'autorité SEO du site principal. Compenser par des liens entre le site et le blog.
 - **Script maison :** `prerender.mjs` est un script personnalisé. Toute modification du format des articles doit être répercutée dans le script.
-- **Types de blocs limités :** un article accepte `p`, `h2`, `list`, `tip`, `warning`, `video` et `instagram`. Pas de gras en ligne, pas de lien dans le corps du texte, pas de tableau. Le pré-rendu et la page React doivent accepter un nouveau type de bloc tous les deux.
+- **Types de blocs limités :** un article accepte `p`, `h2`, `list`, `tip`, `warning`, `video` et `instagram`, plus un champ `faq` (liste de `{ q, a }`). Pas de gras en ligne ni de tableau, mais des liens internes dans le texte avec `[texte](/slug)`. Tout nouveau type de bloc doit être géré à la fois dans le pré-rendu et dans la page React.
 - **Page 404 :** vérifiée le 14/12/2026, elle fonctionne.
 - **Régularité :** mieux vaut 2 articles par mois pendant un an que 10 articles en deux mois puis une pause.
 
 # 11. Ajouter un article
 
-1. Ajouter un objet dans `src/data/articles.js` (champs : `id`, `lang`, `slug`, `title`, `description`, `date`, `readTime`, `category`, `icon`, `content`).
-2. Ajouter la paire FR ↔ EN dans `slugTranslations`, dans `src/lib/seo.js`.
-3. Lancer `npm run build`. Le sitemap, le flux RSS et le pré-rendu se mettent à jour automatiquement.
+1. Ajouter un objet dans `src/data/articles.js` (champs : `id`, `lang`, `slug`, `pair`, `title`, `description`, `date`, `readTime`, `category`, `icon`, `faq`, `content`). Les versions FR et EN d'un même sujet doivent porter le même `pair`. Pour une image de partage différente, déposer `public/og/<pair>.jpg` en 1200×630.
+2. Lancer `npm run build`. Le sitemap, le flux RSS, les balises `hreflang`, le bouton de langue et le pré-rendu se mettent à jour automatiquement.
 
 **Catégories :** `Entretien`, `Tutoriels`, `Comprendre` en français ; `Maintenance`, `Tutorials`, `Understanding` en anglais.

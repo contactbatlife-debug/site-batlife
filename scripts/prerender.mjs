@@ -10,7 +10,14 @@ import { SITE, headForRoute } from "../src/lib/seo.js";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dist = path.join(root, "dist");
-const template = fs.readFileSync(path.join(dist, "index.html"), "utf-8");
+// CSS intégré au HTML : supprime la requête de feuille de style qui bloque l'affichage.
+let template = fs.readFileSync(path.join(dist, "index.html"), "utf-8");
+template = template.replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (match, href) => {
+  const cssPath = path.join(dist, href.replace(/^\//, ""));
+  if (!fs.existsSync(cssPath)) return match;
+  const css = fs.readFileSync(cssPath, "utf-8").replace(/<\/style/gi, "<\\/style");
+  return `<style>${css}</style>`;
+});
 
 const escAttr = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

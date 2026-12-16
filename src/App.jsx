@@ -39,8 +39,11 @@ export default function App() {
 
       <ScrollToTop />
       <SEO />
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold" style={{ background: "#0a1830", color: "var(--accent-cyan)", border: "1px solid var(--accent-cyan)" }}>
+        Aller au contenu <span lang="en">/ Skip to content</span>
+      </a>
       <Navbar />
-      <main className="relative flex-1 w-full max-w-3xl mx-auto px-4 pt-8">
+      <main id="contenu" tabIndex={-1} className="relative flex-1 w-full max-w-3xl mx-auto px-4 pt-8">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/articles" element={<Blog />} />

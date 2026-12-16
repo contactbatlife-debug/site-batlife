@@ -4,18 +4,79 @@ import articles, { articlesBySlug } from "../data/articles";
 import ArticleCard, { formatDate } from "../components/ArticleCard";
 import VideoEmbed from "../components/VideoEmbed";
 
+// Transforme les liens internes au format [texte](/slug) en vrais liens.
+function renderText(text) {
+  if (typeof text !== "string") return text;
+  const linkRe = /\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+  const parts = [];
+  let last = 0;
+  let m;
+  while ((m = linkRe.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <Link key={m.index} to={m[2]} className="underline underline-offset-2" style={{ color: "var(--accent-cyan)" }}>
+        {m[1]}
+      </Link>
+    );
+    last = m.index + m[0].length;
+  }
+  if (!parts.length) return text;
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+// CTA adapté au sujet de l'article (par paire de langues).
+const CTA_BY_PAIR = {
+  calibration: {
+    fr: { title: "Recalibrez la jauge de votre batterie", text: "L'outil Calibration de BatLife convertit la tension au repos en charge réelle. Gratuit et sans compte." },
+    en: { title: "Recalibrate your battery gauge", text: "BatLife's Calibration tool converts resting voltage into actual charge. Free, no account required." },
+  },
+  soh: {
+    fr: { title: "Suivez votre SoH cycle après cycle", text: "Enregistrez vos charges, voyez la santé de votre batterie évoluer et exportez un certificat PDF pour la revente." },
+    en: { title: "Track your SoH cycle after cycle", text: "Record your charges, watch your battery's health change and export a PDF certificate for resale." },
+  },
+  "winter-storage": {
+    fr: { title: "Préparez l'hiver avec le mode Hivernage", text: "BatLife calcule la tension cible et le temps de charge pour stocker votre batterie au bon niveau." },
+    en: { title: "Get ready for winter with Winter Storage mode", text: "BatLife calculates the target voltage and charging time to store your battery at the right level." },
+  },
+  "winter-range": {
+    fr: { title: "Mesurez votre SoH plutôt que de deviner", text: "En hiver, BatLife distingue une baisse due au froid d'une vraie usure de la batterie." },
+    en: { title: "Measure your SoH instead of guessing", text: "In winter, BatLife tells a cold-related drop apart from real battery wear." },
+  },
+  "install-app": {
+    fr: { title: "Ouvrez BatLife et suivez votre batterie", text: "Aucun compte, gratuit, et vos données restent sur votre appareil." },
+    en: { title: "Open BatLife and track your battery", text: "No account, free, and your data stays on your device." },
+  },
+  "configure-app": {
+    fr: { title: "Configurez votre batterie en quelques secondes", text: "Ajoutez votre vélo et sa batterie, puis lancez votre premier suivi de charge." },
+    en: { title: "Set up your battery in seconds", text: "Add your bike and its battery, then start your first charge tracking." },
+  },
+  lifespan: {
+    fr: { title: "Suivez l'usure de votre batterie", text: "BatLife compte vos cycles et estime votre SoH après chaque charge enregistrée." },
+    en: { title: "Track your battery's wear", text: "BatLife counts your cycles and estimates your SoH after every recorded charge." },
+  },
+  "replacement-cost": {
+    fr: { title: "Sachez où en est votre batterie avant de la remplacer", text: "Le SoH BatLife et son certificat PDF vous aident à décider, et à valoriser votre vélo à la revente." },
+    en: { title: "Know where your battery stands before replacing it", text: "BatLife's SoH and PDF certificate help you decide, and support your resale price." },
+  },
+  "battery-voltage": {
+    fr: { title: "Configurez votre tension dans BatLife", text: "Entrez la tension et la capacité de votre batterie pour des estimations justes." },
+    en: { title: "Set your voltage in BatLife", text: "Enter your battery's voltage and capacity for accurate estimates." },
+  },
+};
+
 function Block({ block }) {
   switch (block.type) {
     case "h2":
       return <h2 className="text-lg font-bold mt-8 mb-3" style={{ color: "var(--text-primary)" }}>{block.text}</h2>;
     case "p":
-      return <p className="text-[15px] sm:text-base leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>{block.text}</p>;
+      return <p className="text-[15px] sm:text-base leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>{renderText(block.text)}</p>;
     case "list":
       return (
         <ul className="space-y-2 mb-4 pl-1">
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-2 text-[15px] sm:text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              <span style={{ color: "var(--accent-cyan)" }}>▸</span>{item}
+              <span style={{ color: "var(--accent-cyan)" }}>▸</span>{renderText(item)}
             </li>
           ))}
         </ul>
@@ -24,14 +85,14 @@ function Block({ block }) {
       return (
         <div className="rounded-xl p-4 mb-4 flex gap-3" style={{ background: "rgba(74,222,128,0.06)", border: "0.5px solid rgba(74,222,128,0.25)" }}>
           <span>💡</span>
-          <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "var(--accent-green)" }}>{block.text}</p>
+          <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "var(--accent-green)" }}>{renderText(block.text)}</p>
         </div>
       );
     case "warning":
       return (
         <div className="rounded-xl p-4 mb-4 flex gap-3" style={{ background: "rgba(245,158,11,0.08)", border: "0.5px solid rgba(245,158,11,0.3)" }}>
           <span>⚠️</span>
-          <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "#fbbf24" }}>{block.text}</p>
+          <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "#fbbf24" }}>{renderText(block.text)}</p>
         </div>
       );
     case "video":
@@ -132,6 +193,10 @@ export default function Article() {
 
   const url = typeof window !== "undefined" ? window.location.href : "";
 
+  const cta = CTA_BY_PAIR[article.pair]?.[article.lang] || (article.lang === "en"
+    ? { title: "Ready to take care of your battery?", text: "BatLife is free, no account required, and your data stays on your device." }
+    : { title: "Prêt à prendre soin de votre batterie ?", text: "BatLife est gratuit, sans compte, et vos données restent sur votre appareil." });
+
   const copyLink = () => {
     navigator.clipboard?.writeText(url).then(() => {
       setCopied(true);
@@ -168,6 +233,23 @@ export default function Article() {
         {article.content.map((block, i) => <Block key={i} block={block} />)}
       </div>
 
+      {/* Questions fréquentes */}
+      {article.faq?.length > 0 && (
+        <section className="mt-10 fade-up" aria-labelledby="faq-title">
+          <h2 id="faq-title" className="text-lg font-bold mb-4" style={{ color: "var(--text-primary)" }}>
+            {article.lang === "en" ? "Frequently asked questions" : "Questions fréquentes"}
+          </h2>
+          <div className="space-y-4">
+            {article.faq.map((item, i) => (
+              <div key={i}>
+                <h3 className="text-base font-semibold mb-1" style={{ color: "var(--text-primary)" }}>{item.q}</h3>
+                <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>{renderText(item.a)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* CTA de fin d'article */}
       <div className="rounded-2xl p-6 my-8 text-center fade-up" style={{
         background: "linear-gradient(135deg, rgba(56,189,248,0.1), rgba(99,102,241,0.1))",
@@ -175,18 +257,16 @@ export default function Article() {
         boxShadow: "0 0 24px rgba(56,189,248,0.08)"
       }}>
         <p className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>
-          {article.lang === "en" ? "Ready to take care of your battery?" : "Prêt à prendre soin de votre batterie ?"}
+          {cta.title}
         </p>
         <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
-          {article.lang === "en"
-            ? "BatLife is free, no account required, and your data stays on your device."
-            : "BatLife est gratuit, sans compte, et vos données restent sur votre appareil."}
+          {cta.text}
         </p>
         <a
           href={`https://batlife.app/?utm_source=blog&utm_medium=cta&utm_campaign=article_${article.slug}`}
           target="_blank"
           rel="noopener noreferrer"
-          data-umami-event="app_click" data-umami-event-placement="article_cta"
+          data-umami-event="app_click" data-umami-event-placement="article_cta" data-umami-event-topic={article.pair}
           className="inline-block px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
           style={{
             background: "linear-gradient(135deg, #38bdf8, #4ade80)",
@@ -196,6 +276,13 @@ export default function Article() {
         >
           {article.lang === "en" ? "🔋 Discover BatLife" : "🔋 Découvrir BatLife"}
         </a>
+        {article.pair !== "install-app" && (
+          <p className="text-xs mt-4">
+            <Link to={article.lang === "en" ? "/install-batlife-iphone-android" : "/installer-batlife-iphone-android"} style={{ color: "var(--accent-cyan)" }}>
+              {article.lang === "en" ? "📱 How to install BatLife?" : "📱 Comment installer BatLife ?"}
+            </Link>
+          </p>
+        )}
       </div>
 
       {/* Partage */}

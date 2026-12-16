@@ -6,6 +6,12 @@ const articles = [
     id: "laisser-batterie-branchee",
     lang: "fr",
     slug: "laisser-batterie-vae-branchee",
+    pair: "plugged-in",
+    faq: [
+      { q: "Peut-on laisser le chargeur branché toute la nuit ?", a: "En général oui, avec un chargeur d'origine en bon état : le chargeur et le BMS coupent le courant une fois le plein atteint. Débranchez tout de même dès que possible, et ne chargez jamais sur une surface inflammable." },
+      { q: "Recharger après 5 km abîme-t-il la batterie ?", a: "Non. Les batteries Li-Ion n'ont pas d'effet mémoire. Une petite recharge quotidienne use moins qu'un grand cycle complet." },
+      { q: "Quelle est la meilleure plage de charge au quotidien ?", a: "Restez entre 20 et 80 %. Gardez le plein complet pour les longues sorties et partez peu après la fin de la charge." },
+    ],
     title: "Faut-il laisser sa batterie de vélo électrique branchée ? Le vrai du faux",
     description: "Laisser le chargeur branché après la charge, charger tous les jours même après 5 km : ce qui est sans risque, ce qui use la batterie, et la routine simple à adopter.",
     date: "2026-12-05",
@@ -45,13 +51,19 @@ const articles = [
         "Stockage prolongé : autour de 45 % de charge, au frais et au sec (mode ❄️ Hivernage de BatLife).",
         "Toujours le chargeur d'origine, à température modérée, sur surface non inflammable."
       ]},
-      { type: "tip", text: "Le meilleur indicateur que votre routine est bonne : un SoH qui descend lentement, cycle après cycle. Suivez-le dans BatLife plutôt que de vous fier aux mythes — et si la jauge affiche n'importe quoi, pensez d'abord à la recalibrer." }
+      { type: "tip", text: "Le meilleur indicateur que votre routine est bonne : un SoH qui descend lentement, cycle après cycle. Suivez-le dans BatLife plutôt que de vous fier aux mythes — et si la jauge affiche n'importe quoi, pensez d'abord à la [recalibrer](/calibrer-sa-batterie-vae)." }
     ]
   },
   {
     id: "reinitialiser-batterie-vae",
     lang: "fr",
     slug: "reinitialiser-batterie-vae",
+    pair: "reset",
+    faq: [
+      { q: "Un reset du BMS peut-il réparer une batterie usée ?", a: "Non. Il réveille un BMS verrouillé en protection ou efface un défaut temporaire, mais ne restaure pas des cellules usées." },
+      { q: "Batterie à 0 V : faut-il insister ?", a: "Après 1 à 2 heures de charge surveillée avec le chargeur d'origine, sans changement, arrêtez et consultez un professionnel." },
+      { q: "Reset ou calibration, quelle différence ?", a: "Le reset réveille le BMS. La calibration recale la jauge quand le pourcentage affiché dérive alors que la batterie charge normalement." },
+    ],
     title: "Réinitialiser une batterie de vélo électrique : reset du BMS, mode d'emploi",
     description: "Batterie qui ne charge plus ou n'affiche plus rien ? Ce qu'un reset du BMS peut faire (et ne peut pas faire), la méthode douce pas à pas, et quand s'arrêter.",
     date: "2026-12-05",
@@ -92,7 +104,7 @@ const articles = [
         "Chargeur qui reste vert sans batterie connectée, ou rouge fixe anormal : testez d'abord le chargeur seul, il est peut-être lui-même en cause."
       ]},
       { type: "h2", text: "Reset ≠ calibration : ne pas confondre" },
-      { type: "p", text: "Si la batterie charge et fonctionne mais que le pourcentage affiché est incohérent (chute de 30 % à 5 % d'un coup, plein qui semble durer des heures), le BMS n'est pas en cause : c'est la jauge qui dérive. La solution est une calibration, pas un reset — notre guide de calibration détaille la méthode en 4 étapes." },
+      { type: "p", text: "Si la batterie charge et fonctionne mais que le pourcentage affiché est incohérent (chute de 30 % à 5 % d'un coup, plein qui semble durer des heures), le BMS n'est pas en cause : c'est la jauge qui dérive. La solution est une calibration, pas un reset — notre [guide de calibration](/calibrer-sa-batterie-vae) détaille la méthode en 4 étapes." },
       { type: "h2", text: "Quand s'arrêter et consulter" },
       { type: "list", items: [
         "La protection se déclenche à répétition après chaque reset : cellules ou BMS fatigués.",
@@ -107,6 +119,12 @@ const articles = [
     id: "leave-battery-plugged-in",
     lang: "en",
     slug: "leave-ebike-battery-plugged-in",
+    pair: "plugged-in",
+    faq: [
+      { q: "Can I leave the charger plugged in all night?", a: "Generally yes, with a good original charger: the charger and the BMS cut the current once full. Still unplug it as soon as you can, and never charge on a flammable surface." },
+      { q: "Does recharging after 5 km damage the battery?", a: "No. Li-Ion batteries have no memory effect. A small daily recharge causes less wear than one large full cycle." },
+      { q: "What is the best charge range for daily use?", a: "Stay between 20 and 80%. Keep the full charge for long rides and leave shortly after charging ends." },
+    ],
     title: "Should you leave your e-bike battery plugged in? Separating fact from fiction",
     description: "Leaving the charger plugged in after charging, charging every day even after 5 km: what is safe, what wears out the battery, and the simple routine to adopt.",
     date: "2026-12-05",
@@ -146,13 +164,19 @@ const articles = [
         "Long storage: around 45% charge, cool and dry (BatLife's ❄️ Winter Storage mode).",
         "Always the original charger, at moderate temperature, on a non-flammable surface."
       ]},
-      { type: "tip", text: "The best indicator that your routine is good: a SoH that drops slowly, cycle after cycle. Track it in BatLife rather than relying on myths — and if the gauge shows nonsense, think about recalibrating it first." }
+      { type: "tip", text: "The best indicator that your routine is good: a SoH that drops slowly, cycle after cycle. Track it in BatLife rather than relying on myths — and if the gauge shows nonsense, think about [recalibrating it](/calibrate-ebike-battery) first." }
     ]
   },
   {
     id: "reset-battery-ebike",
     lang: "en",
     slug: "reset-ebike-battery",
+    pair: "reset",
+    faq: [
+      { q: "Can a BMS reset repair a worn battery?", a: "No. It wakes up a BMS locked in protection or clears a temporary fault, but it does not restore worn cells." },
+      { q: "Battery at 0 V: should I keep trying?", a: "After 1 to 2 hours of supervised charging with the original charger, if nothing changes, stop and consult a professional." },
+      { q: "Reset or calibration: what is the difference?", a: "A reset wakes up the BMS. Calibration corrects the gauge when the displayed percentage drifts while the battery charges normally." },
+    ],
     title: "Resetting an e-bike battery: BMS reset guide",
     description: "Battery won't charge or shows nothing? What a BMS reset can do (and cannot do), the gentle step-by-step method, and when to stop.",
     date: "2026-12-05",
@@ -193,7 +217,7 @@ const articles = [
         "Charger stays green without a battery connected, or abnormal solid red: test the charger alone first, it may be the cause."
       ]},
       { type: "h2", text: "Reset ≠ calibration: do not confuse them" },
-      { type: "p", text: "If the battery charges and works but the displayed percentage is inconsistent (drops from 30% to 5% at once, full charge seems to last for hours), the BMS is not the cause: the gauge is drifting. The solution is a calibration, not a reset — our calibration guide details the 4-step method." },
+      { type: "p", text: "If the battery charges and works but the displayed percentage is inconsistent (drops from 30% to 5% at once, full charge seems to last for hours), the BMS is not the cause: the gauge is drifting. The solution is a calibration, not a reset — our [calibration guide](/calibrate-ebike-battery) details the 4-step method." },
       { type: "h2", text: "When to stop and consult" },
       { type: "list", items: [
         "Protection triggers repeatedly after each reset: tired cells or BMS.",
@@ -208,6 +232,12 @@ const articles = [
     id: "batterie-vae-occasion",
     lang: "fr",
     slug: "verifier-batterie-vae-occasion",
+    pair: "used-battery",
+    faq: [
+      { q: "Comment tester une batterie d'occasion sans multimètre ?", a: "Faites un essai de 10 à 15 minutes en côte ou en assistance élevée. Une chute brutale du pourcentage, par exemple de 80 % à 40 %, est un signe de cellules fatiguées." },
+      { q: "Combien de temps laisser reposer la batterie avant de mesurer ?", a: "Au moins 2 heures après une charge ou une sortie, pour que la tension au repos se stabilise." },
+      { q: "Une batterie qui gonfle peut-elle quand même s'acheter ?", a: "Non. Un boîtier gonflé ou déformé signale des cellules endommagées : il faut renoncer à l'achat." },
+    ],
     title: "Comment vérifier l'état d'une batterie VAE d'occasion avant d'acheter ?",
     description: "Acheter une batterie de vélo électrique d'occasion ? Voici les 4 tests indispensables pour vérifier son état et négocier le bon prix.",
     date: "2026-11-28",
@@ -244,7 +274,7 @@ const articles = [
         "S'il n'a pas de suivi : notez l'état qu'il déclare (par exemple « usagée à 80 % ») et faites un premier relevé vous-même avant l'achat, avec une application comme BatLife.",
         "Si, après quelques jours d'utilisation, la batterie se décharge beaucoup plus vite que prévu : vous avez un début de preuve objective pour renégocier le prix ou demander une garantie."
       ]},
-      { type: "tip", text: "Pour comprendre comment est calculé l'état de santé d'une batterie, consultez notre guide sur le SoH (State of Health)." },
+      { type: "tip", text: "Pour comprendre comment est calculé l'état de santé d'une batterie, consultez notre [guide sur le SoH (State of Health)](/comprendre-le-soh)." },
       { type: "tip", text: "Une batterie dont le vendeur peut prouver l'entretien via un suivi régulier est un gage de confiance majeur. À l'inverse, un vendeur qui refuse de laisser tester la batterie doit vous mettre la puce à l'oreille." },
       { type: "warning", text: "Si le vendeur vous presse de conclure la vente sans essai, ou refuse catégoriquement que vous testiez la batterie, c'est un signal d'alarme majeur. Passez votre chemin." }
     ]
@@ -253,6 +283,12 @@ const articles = [
     id: "used-ebike-battery-check-en",
     lang: "en",
     slug: "check-used-ebike-battery",
+    pair: "used-battery",
+    faq: [
+      { q: "How can I test a used battery without a multimeter?", a: "Take a 10 to 15-minute ride uphill or in high assist. A sudden drop in percentage, for example from 80% to 40%, suggests tired cells." },
+      { q: "How long should the battery rest before measuring?", a: "At least 2 hours after charging or riding, so the resting voltage settles." },
+      { q: "Should I buy a swollen battery?", a: "No. A swollen or deformed casing signals damaged cells: walk away from the purchase." },
+    ],
     title: "How to check a used e-bike battery before buying?",
     description: "Buying a used e-bike battery? Here are the 4 essential tests to check its health and negotiate the right price.",
     date: "2026-11-28",
@@ -289,7 +325,7 @@ const articles = [
         "If they have no tracking: note the condition they claim (e.g., 'used at 80%') and take a first reading yourself before buying, using an app like BatLife.",
         "If, after a few days of use, the battery drains much faster than expected: you have objective grounds to renegotiate the price or ask for a warranty."
       ]},
-      { type: "tip", text: "To understand how a battery's health is calculated, check out our guide on SoH (State of Health)." },
+      { type: "tip", text: "To understand how a battery's health is calculated, check out our [guide on SoH (State of Health)](/understand-ebike-battery-soh)." },
       { type: "tip", text: "A battery whose seller can prove maintenance via regular tracking is a major trust factor. Conversely, a seller who refuses to let you test the battery should raise a red flag." },
       { type: "warning", text: "If the seller pressures you to close the deal without a test, or flat out refuses to let you test the battery, it's a major warning sign. Walk away." }
     ]
@@ -298,6 +334,12 @@ const articles = [
     id: "wh-km-consumption-en",
     lang: "en",
     slug: "measure-reduce-ebike-wh-km-consumption",
+    pair: "wh-km",
+    faq: [
+      { q: "What consumption is normal for an e-bike?", a: "Expect 10 to 15 Wh/km for a well-tuned bike. Above 20 Wh/km, there is room for improvement." },
+      { q: "How do I calculate my Wh/km?", a: "Multiply the battery capacity in Wh by the percentage used, then divide by the distance in km." },
+      { q: "What is the first lever to reduce consumption?", a: "Tyre pressure. Soft tyres increase rolling resistance and can cost several kilometres." },
+    ],
     title: "Wh/km: how to measure and reduce your e-bike consumption?",
     description: "Learn to calculate and optimize your Wh/km consumption. Practical tips to extend your e-bike battery range and track it for free with BatLife.",
     date: "2026-11-28",
@@ -305,7 +347,7 @@ const articles = [
     category: "Understanding",
     icon: "⚡",
     content: [
-      { type: "p", text: "Knowing your actual consumption in Watt-hours per kilometer (Wh/km) is like knowing the liters per 100 km for a car. It's the key indicator to understand your battery's health and adapt your riding style. High consumption also accelerates battery wear (see our guide on lifespan)." },
+      { type: "p", text: "Knowing your actual consumption in Watt-hours per kilometer (Wh/km) is like knowing the liters per 100 km for a car. It's the key indicator to understand your battery's health and adapt your riding style. High consumption also accelerates battery wear (see our [guide on lifespan](/ebike-battery-lifespan))." },
       { type: "h2", text: "What is Wh/km and how to calculate it?" },
       { type: "p", text: "Wh/km measures the energy spent to travel one kilometer. An average consumption is between 10 and 15 Wh/km for a well-tuned e-bike. Above 20 Wh/km, there is room for optimization." },
       { type: "list", items: [
@@ -335,6 +377,12 @@ const articles = [
     id: "consommation-wh-km",
     lang: "fr",
     slug: "consommation-batterie-vae-wh-km",
+    pair: "wh-km",
+    faq: [
+      { q: "Quelle consommation est normale pour un VAE ?", a: "Comptez 10 à 15 Wh/km pour un vélo bien réglé. Au-delà de 20 Wh/km, il reste une marge d'optimisation." },
+      { q: "Comment calculer ses Wh/km ?", a: "Multipliez la capacité de la batterie en Wh par le pourcentage utilisé, puis divisez par la distance en km." },
+      { q: "Quel est le premier levier pour réduire sa consommation ?", a: "La pression des pneus. Des pneus sous-gonflés augmentent la résistance au roulement et peuvent coûter plusieurs kilomètres." },
+    ],
     title: "Wh/km : comment mesurer et réduire sa consommation sur un VAE  ?",
     description: "Apprenez à calculer et optimiser votre consommation en Wh/km. Conseils pratiques pour prolonger l'autonomie de votre batterie VAE et suivi gratuit avec BatLife.",
     date: "2026-11-28",
@@ -342,7 +390,7 @@ const articles = [
     category: "Comprendre",
     icon: "⚡",
     content: [
-      { type: "p", text: "Connaître sa consommation réelle en Watt-heure par kilomètre (Wh/km), c'est comme connaître la consommation en litres aux 100 km pour une voiture. C'est l'indicateur clé pour comprendre l'état de santé de votre batterie et adapter votre pilotage. Une consommation élevée accélère aussi l'usure de la batterie (voir notre guide sur la durée de vie)." },
+      { type: "p", text: "Connaître sa consommation réelle en Watt-heure par kilomètre (Wh/km), c'est comme connaître la consommation en litres aux 100 km pour une voiture. C'est l'indicateur clé pour comprendre l'état de santé de votre batterie et adapter votre pilotage. Une consommation élevée accélère aussi l'usure de la batterie (voir notre [guide sur la durée de vie](/duree-vie-batterie-vae))." },
       { type: "h2", text: "Qu'est-ce que le Wh/km et comment le calculer ?" },
       { type: "p", text: "Le Wh/km mesure l'énergie dépensée pour parcourir un kilomètre. Une consommation moyenne se situe entre 10 et 15 Wh/km pour un VAE bien réglé. Au-delà de 20 Wh/km, il y a une marge d'optimisation." },
       { type: "list", items: [
@@ -372,6 +420,12 @@ const articles = [
     id: "decharge-seule",
     lang: "fr", 
     slug: "batterie-vae-se-decharge-toute-seule",
+    pair: "drains-itself",
+    faq: [
+      { q: "Quelle perte de charge est normale au repos ?", a: "2 à 5 % par mois correspondent à l'auto-décharge naturelle. Une perte de 10 % ou plus en quelques jours est anormale." },
+      { q: "Comment savoir si c'est la batterie ou le vélo qui consomme ?", a: "Retirez la batterie et laissez-la 48 heures à température ambiante. Une perte de 1 à 2 % maximum signifie que le véhicule consommait." },
+      { q: "Une batterie froide affiche moins : est-elle déchargée ?", a: "Non. Le froid réduit temporairement la capacité disponible. La batterie retrouve sa charge dès qu'elle revient à température ambiante." },
+    ],
     title: "Batterie de vélo électrique qui se décharge toute seule : causes et solutions",
     description: "Votre batterie de VAE se vide à l'arrêt, entre deux sorties ? Voici les pertes normales, les causes anormales, et la méthode simple pour les distinguer.",
     date: "2026-11-17",
@@ -416,13 +470,19 @@ const articles = [
       { type: "warning", text: "Une batterie qui se vide très vite ET chauffe, sent le solvant ou gonfle présente un risque d'emballement thermique. Ne la rechargez pas, stockez-la à l'extérieur loin de tout matériau inflammable, et faites-la examiner rapidement." },
       { type: "h2", text: "Et le SoH dans tout ça ?" },
       { type: "p", text: "Une auto-décharge qui augmente au fil des mois peut être un signe de vieillissement : c'est une information précieuse sur l'état réel de votre batterie. En enregistrant régulièrement la tension au repos dans BatLife, vous voyez la tendance sur la durée — bien plus parlant qu'une mesure isolée — et le SoH se calcule cycle après cycle." },
-      { type: "tip", text: "Attention au faux diagnostic : si le pourcentage chute brutalement mais que la tension au repos reste bonne, c'est la jauge qui dérive, pas la batterie. Un recalibrage suffit souvent — voir notre guide de calibration." },
+      { type: "tip", text: "Attention au faux diagnostic : si le pourcentage chute brutalement mais que la tension au repos reste bonne, c'est la jauge qui dérive, pas la batterie. Un recalibrage suffit souvent — voir notre [guide de calibration](/calibrer-sa-batterie-vae)." },
     ],
   },
     {
     id: "battery-drains-itself",
     lang: "en",
     slug: "ebike-battery-drains-itself",
+    pair: "drains-itself",
+    faq: [
+      { q: "How much charge loss is normal when parked?", a: "2 to 5% per month is natural self-discharge. A loss of 10% or more in a few days is abnormal." },
+      { q: "How do I know if the battery or the bike is draining?", a: "Remove the battery and leave it for 48 hours at room temperature. A loss of 1 to 2% at most means the bike was drawing power." },
+      { q: "A cold battery shows less: is it discharged?", a: "No. Cold temporarily reduces available capacity. The battery recovers its charge once back at room temperature." },
+    ],
     title: "Electric bike battery draining on its own: causes and solutions",
     description: "Your e-bike battery loses charge when parked? Here's what's normal, what's not, and a simple 48-hour test to tell the difference.",
     date: "2026-11-17",
@@ -467,13 +527,19 @@ const articles = [
       { type: "warning", text: "A battery that drains very quickly AND heats up, smells of solvent or swells presents a risk of thermal runaway. Do not recharge it, store it outdoors away from any flammable material, and have it examined quickly." },
       { type: "h2", text: "And what about SoH in all this?" },
       { type: "p", text: "A self-discharge that increases over the months can be a sign of ageing: it's valuable information about the real state of your battery. By regularly recording the resting voltage in BatLife, you see the trend over time — far more telling than an isolated measurement — and the SoH is calculated cycle after cycle." },
-      { type: "tip", text: "Beware of false diagnoses: if the percentage drops suddenly but the resting voltage remains good, it's the gauge drifting, not the battery. A recalibration is often enough — see our calibration guide." }
+      { type: "tip", text: "Beware of false diagnoses: if the percentage drops suddenly but the resting voltage remains good, it's the gauge drifting, not the battery. A recalibration is often enough — see our [calibration guide](/calibrate-ebike-battery)." }
     ]
   },
   {
     id: "duree-vie",
     lang: "fr", 
     slug: "duree-vie-batterie-vae",
+    pair: "lifespan",
+    faq: [
+      { q: "Combien de cycles supporte une batterie de VAE ?", a: "En général 500 à 1 000 cycles complets avant de passer sous 80 % de sa capacité d'origine." },
+      { q: "Une batterie perd-elle sa capacité si l'on roule peu ?", a: "Oui. Le vieillissement calendaire agit aussi au repos : comptez 4 à 7 ans même avec un usage limité." },
+      { q: "Quand faut-il penser à la remplacer ?", a: "Sous 70 à 75 % de SoH, l'autonomie baisse nettement. Si elle ne couvre plus vos trajets quotidiens, le remplacement se discute." },
+    ],
     title: "Durée de vie d'une batterie de vélo électrique : ce qui l'use vraiment",
     description: "Combien d'années et de cycles espérer d'une batterie de VAE ? Ce qui l'use au quotidien, les signes d'usure, et comment repousser le remplacement.",
     date: "2026-11-16",
@@ -507,7 +573,7 @@ const articles = [
         "La charge semble plus rapide qu'avant : la capacité réelle a diminué, le « plein » arrive plus vite.",
         "Des coupures en côte ou à l'accélération : le BMS protège des cellules faibles.",
       ]},
-      { type: "p", text: "Avant de conclure que la batterie est usée, pensez à recalibrer la jauge : après des mois de charges partielles, l'indicateur peut afficher n'importe quoi alors que la batterie va bien. Notre guide de calibration explique la méthode en 4 étapes." },
+      { type: "p", text: "Avant de conclure que la batterie est usée, pensez à recalibrer la jauge : après des mois de charges partielles, l'indicateur peut afficher n'importe quoi alors que la batterie va bien. Notre [guide de calibration](/calibrer-sa-batterie-vae) explique la méthode en 4 étapes." },
       { type: "h2", text: "Comment prolonger sa durée de vie" },
       { type: "list", items: [
         "Au quotidien, visez la zone 20–80 % quand c'est possible ; faites le plein complet juste avant de partir, pas la veille.",
@@ -516,7 +582,7 @@ const articles = [
         "Chargez à température ambiante, jamais en plein soleil ni par grand froid.",
         "Utilisez toujours le chargeur d'origine ou un modèle strictement compatible.",
       ]},
-      { type: "tip", text: "Le mode ❄️ Hivernage de BatLife calcule pour vous la tension cible et le temps de charge nécessaire pour atteindre la zone de stockage idéale. Voir notre guide hivernage pour le pas-à-pas." },
+      { type: "tip", text: "Le mode ❄️ Hivernage de BatLife calcule pour vous la tension cible et le temps de charge nécessaire pour atteindre la zone de stockage idéale. Voir notre [guide hivernage](/hivernage-batterie-vae) pour le pas-à-pas." },
       { type: "h2", text: "Quand faut-il la remplacer ?" },
       { type: "p", text: "Il n'y a pas de date limite : tout dépend de votre usage. Sous 70–75 % de SoH, l'autonomie devient nettement réduite ; si elle ne couvre plus vos trajets quotidiens, le remplacement se discute. Comptez 400 à 900 € selon la capacité, ou moins avec le reconditionnement (remplacement des cellules par un spécialiste — qualité variable, choisissez un professionnel établi)." },
       { type: "p", text: "Et si vous revendez votre vélo, une batterie suivie se valorise : le certificat PDF de BatLife prouve l'historique d'entretien réel, ce qui rassure l'acheteur et défend votre prix." },
@@ -527,6 +593,12 @@ const articles = [
     id: "installation" ,
     lang: "fr",
     slug: "installer-batlife-iphone-android",
+    pair: "install-app",
+    faq: [
+      { q: "BatLife est-elle disponible sur l'App Store ?", a: "Non, BatLife s'installe comme une application web (PWA) depuis Safari sur iPhone, ou via le Play Store sur Android." },
+      { q: "Faut-il créer un compte ?", a: "Non. Aucun compte n'est demandé et vos données restent sur votre appareil." },
+      { q: "Comment garder ses données en changeant de téléphone ?", a: "Exportez le Passeport BatLife (JSON) avant le changement de téléphone pour conserver votre historique." },
+    ],
     title: "Installer BatLife sur iPhone et Android : le guide complet",
     description: "BatLife fonctionne sur iPhone, Android et ordinateur. Voici comment l'installer en moins d'une minute, sans passer par l'App Store.",
     date: "2026-11-15",
@@ -567,6 +639,12 @@ const articles = [
     id: "tuto-configurer-batterie",
     lang: "fr",
     slug: "tutoriel-configurer-batterie-batlife",
+    pair: "configure-app",
+    faq: [
+      { q: "Où trouver la tension et la capacité de ma batterie ?", a: "Sur l'étiquette de la batterie ou dans la notice du vélo : tension nominale en volts et capacité en Ah." },
+      { q: "Puis-je ajouter plusieurs vélos ou trottinettes ?", a: "Oui. Le mode multi-batterie permet d'ajouter chaque batterie séparément et de passer de l'une à l'autre en un clic." },
+      { q: "Faut-il configurer à nouveau la batterie plus tard ?", a: "Non. Une fois les informations saisies, elles restent enregistrées." },
+    ],
     title: "Tutoriel : Comment configurer votre batterie dans BatLife",
     description: "Apprenez à ajouter et configurer votre vélo ou trottinette en quelques clics. Suivez notre guide vidéo pour démarrer du bon pied.",
     date: "2026-12-03",
@@ -595,6 +673,12 @@ const articles = [
     id: "tuto-configure-battery",
     lang: "en",
     slug: "tutorial-configure-battery-batlife",
+    pair: "configure-app",
+    faq: [
+      { q: "Where do I find my battery's voltage and capacity?", a: "On the battery label or in the bike manual: nominal voltage in volts and capacity in Ah." },
+      { q: "Can I add several bikes or scooters?", a: "Yes. Multi-battery mode lets you add each battery separately and switch between them with one click." },
+      { q: "Will I need to set up the battery again later?", a: "No. Once the information is entered, it stays saved." },
+    ],
     title: "Tutorial: How to set up your battery in BatLife",
     description: "Learn how to add and configure your bike or scooter in a few clicks. Follow our video guide to get started on the right foot.",
     date: "2026-12-03",
@@ -623,6 +707,12 @@ const articles = [
     id: "calibration" ,
     lang: "fr" ,
     slug: "calibrer-sa-batterie-vae",
+    pair: "calibration",
+    faq: [
+      { q: "Pourquoi mon pourcentage chute-t-il de 30 % à 5 % d'un coup ?", a: "La jauge a dérivé après des charges partielles. Une calibration lui redonne deux repères fiables : le plein et le bas de la plage." },
+      { q: "À quelle fréquence calibrer ?", a: "Tous les 20 à 30 cycles suffisent, ou dès que le pourcentage paraît incohérent." },
+      { q: "Peut-on descendre jusqu'à 0 % pour calibrer ?", a: "Non. Arrêtez-vous vers 10 à 15 %, aux premiers signes de faiblesse : une décharge profonde use les cellules." },
+    ],
     title: "Calibrer sa batterie VAE : le guide complet",
     description: "Pourquoi votre indicateur de charge dérive, et comment le recalibrer simplement en 4 étapes.",
     date: "2026-11-10",
@@ -650,6 +740,12 @@ const articles = [
     id: "hivernage" ,
     lang: "fr" ,
     slug: "hivernage-batterie-vae",
+    pair: "winter-storage",
+    faq: [
+      { q: "À quel niveau de charge hiverner sa batterie ?", a: "Autour de 45 %, soit environ 47 V au repos pour une batterie 48 V. C'est la zone où la chimie Li-Ion est la plus stable." },
+      { q: "À quelle température stocker la batterie en hiver ?", a: "Entre 10 et 20 °C, au sec. Évitez le garage non isolé et le plein soleil." },
+      { q: "Faut-il vérifier la batterie pendant l'hiver ?", a: "Oui, toutes les 4 à 6 semaines : contrôlez la tension et redonnez un complément si elle descend sous la cible." },
+    ],
     title: "Hivernage : conserver sa batterie pendant l'hiver",
     description: "Niveau de charge, température, fréquence de vérification : les bons réflexes pour retrouver une batterie saine au printemps. Nouveau : BatLife calcule votre temps de charge d'hivernage.",
     date: "2026-11-14",
@@ -685,6 +781,12 @@ const articles = [
     id: "soh" ,
     lang: "fr" ,
     slug: "comprendre-le-soh",
+    pair: "soh",
+    faq: [
+      { q: "Que signifie un SoH de 90 % ?", a: "La batterie peut encore stocker environ 90 % de l'énergie de ses premiers jours." },
+      { q: "Quel SoH indique qu'il faut remplacer la batterie ?", a: "Sous 70 à 75 %, l'autonomie devient nettement réduite. Si elle ne couvre plus vos trajets quotidiens, le remplacement se discute." },
+      { q: "Le SoH de BatLife est-il un diagnostic de laboratoire ?", a: "Non. C'est une estimation indicative, avec un indice de confiance qui augmente avec le nombre de cycles enregistrés." },
+    ],
     title: "Comprendre le SoH : l'indice de santé de votre batterie",
     description: "Ce que mesure le SoH, comment BatLife l'estime, et pourquoi c'est utile pour la revente de votre vélo.",
     date: "2026-10-28",
@@ -715,6 +817,12 @@ const articles = [
     id: "lifespan-en",
     lang: "en",
     slug: "ebike-battery-lifespan",
+    pair: "lifespan",
+    faq: [
+      { q: "How many cycles does an e-bike battery last?", a: "Typically 500 to 1,000 full cycles before dropping below 80% of its original capacity." },
+      { q: "Does a battery lose capacity if you rarely ride?", a: "Yes. Calendar ageing also acts at rest: expect 4 to 7 years even with limited use." },
+      { q: "When should you consider replacing it?", a: "Below 70 to 75% SoH, range drops noticeably. If it no longer covers your daily trips, replacement is worth discussing." },
+    ],
     title: "E-bike battery lifespan: what really wears it out",
     description: "How many years and cycles can you expect from an e-bike battery? What wears it out daily, signs of wear, and how to delay replacement.",
     date: "2026-11-16",
@@ -748,7 +856,7 @@ const articles = [
         "Charging seems faster than before: actual capacity has decreased, so 'full' is reached quicker.",
         "Cut-outs on hills or during acceleration: the BMS is protecting weak cells."
       ]},
-      { type: "p", text: "Before concluding the battery is worn out, consider recalibrating the gauge: after months of partial charges, the indicator can display anything while the battery is actually fine. Our calibration guide explains the 4-step method." },
+      { type: "p", text: "Before concluding the battery is worn out, consider recalibrating the gauge: after months of partial charges, the indicator can display anything while the battery is actually fine. Our [calibration guide](/calibrate-ebike-battery) explains the 4-step method." },
       { type: "h2", text: "How to extend its lifespan" },
       { type: "list", items: [
         "Daily, aim for the 20–80% zone when possible; top up to full just before leaving, not the night before.",
@@ -757,7 +865,7 @@ const articles = [
         "Charge at room temperature, never in direct sunlight or in severe cold.",
         "Always use the original charger or a strictly compatible model."
       ]},
-      { type: "tip", text: "BatLife's ❄️ Winter Storage mode calculates the target voltage and charging time needed to reach the ideal storage zone for you. See our winter storage guide for the step-by-step." },
+      { type: "tip", text: "BatLife's ❄️ Winter Storage mode calculates the target voltage and charging time needed to reach the ideal storage zone for you. See our [winter storage guide](/ebike-battery-winter-storage) for the step-by-step." },
       { type: "h2", text: "When should you replace it?" },
       { type: "p", text: "There is no expiration date: it all depends on your usage. Below 70–75% SoH, range becomes noticeably reduced; if it no longer covers your daily trips, replacement is worth discussing. Count $400 to $900 depending on capacity, or less with repurposing (cell replacement by a specialist — variable quality, choose an established professional)." },
       { type: "p", text: "And if you resell your bike, a tracked battery holds its value: BatLife's PDF certificate proves the real maintenance history, which reassures the buyer and defends your price." },
@@ -768,6 +876,12 @@ const articles = [
     id: "installation-en",
     lang: "en",
     slug: "install-batlife-iphone-android",
+    pair: "install-app",
+    faq: [
+      { q: "Is BatLife available on the App Store?", a: "No, BatLife installs as a web app (PWA) from Safari on iPhone, or through the Play Store on Android." },
+      { q: "Do I need to create an account?", a: "No. No account is required and your data stays on your device." },
+      { q: "How do I keep my data when changing phones?", a: "Export your BatLife Passport (JSON) before changing phones to keep your history." },
+    ],
     title: "Installing BatLife on iPhone and Android: the complete guide",
     description: "BatLife works on iPhone, Android, and desktop. Here's how to install it in under a minute, without going through the App Store.",
     date: "2026-11-15",
@@ -808,6 +922,12 @@ const articles = [
     id: "calibration-en",
     lang: "en",
     slug: "calibrate-ebike-battery",
+    pair: "calibration",
+    faq: [
+      { q: "Why does my percentage drop from 30% to 5% at once?", a: "The gauge has drifted after partial charges. A calibration gives it two reliable reference points again: full and the bottom of the range." },
+      { q: "How often should I calibrate?", a: "Every 20 to 30 cycles is enough, or as soon as the percentage seems inconsistent." },
+      { q: "Can I go down to 0% to calibrate?", a: "No. Stop around 10 to 15%, at the first signs of weakness: a deep discharge wears out the cells." },
+    ],
     title: "Calibrating your e-bike battery: the complete guide",
     description: "Why your charge indicator drifts, and how to simply recalibrate it in 4 steps.",
     date: "2026-11-10",
@@ -835,6 +955,12 @@ const articles = [
     id: "winter-storage-en",
     lang: "en",
     slug: "ebike-battery-winter-storage",
+    pair: "winter-storage",
+    faq: [
+      { q: "At what charge level should I store a battery for winter?", a: "Around 45%, which is about 47 V at rest for a 48 V battery. This is the zone where Li-Ion chemistry is most stable." },
+      { q: "At what temperature should I store the battery in winter?", a: "Between 10 and 20 °C, in a dry place. Avoid an uninsulated garage and direct sunlight." },
+      { q: "Should I check the battery during winter?", a: "Yes, every 4 to 6 weeks: check the voltage and top up if it drops below the target." },
+    ],
     title: "Winter storage: how to keep your battery healthy during winter",
     description: "Charge level, temperature, check frequency: the right habits to find a healthy battery in spring. New: BatLife calculates your winter charging time.",
     date: "2026-11-14",
@@ -870,6 +996,12 @@ const articles = [
     id: "soh-en",
     lang: "en",
     slug: "understand-ebike-battery-soh",
+    pair: "soh",
+    faq: [
+      { q: "What does a SoH of 90% mean?", a: "The battery can still store about 90% of the energy it held on its first day." },
+      { q: "What SoH means the battery should be replaced?", a: "Below 70 to 75%, range is noticeably reduced. If it no longer covers your daily trips, replacement is worth discussing." },
+      { q: "Is BatLife's SoH a laboratory diagnosis?", a: "No. It is an indicative estimate, with a confidence index that rises with the number of recorded cycles." },
+    ],
     title: "Understanding SoH: your battery's health index",
     description: "What SoH measures, how BatLife estimates it, and why it's useful for reselling your bike.",
     date: "2026-10-28",
@@ -900,6 +1032,13 @@ const articles = [
     id: "autonomie-vae-hiver",
     lang: "fr",
     slug: "autonomie-vae-hiver",
+    pair: "winter-range",
+    faq: [
+      { q: "Pourquoi mon autonomie baisse-t-elle alors qu'il ne gèle pas ?", a: "La perte commence bien avant 0 °C. Dès 10 °C, une batterie donne déjà moins que dans sa zone de confort. Le vent et les pneus sous-gonflés font le reste." },
+      { q: "Peut-on rouler avec une batterie à -5 °C ?", a: "Oui. La batterie donnera beaucoup moins, et certains BMS limitent l'assistance pour la protéger. En revanche, ne la rechargez pas dans cet état." },
+      { q: "Faut-il charger la batterie dehors en hiver ?", a: "Non, si vous pouvez l'éviter. Chargez à l'intérieur, à température ambiante, et jamais dans un local en dessous de 0 °C." },
+      { q: "La perte d'autonomie est-elle définitive ?", a: "La perte due au froid, non : elle disparaît avec la température. La perte due à l'âge et à l'usage, oui, c'est l'usure normale. Le SoH permet de distinguer les deux." },
+    ],
     title: "Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)",
     description: "Votre autonomie de vélo électrique chute quand il fait froid ? C'est normal. Voici pourquoi, ce qui n'abîme pas la batterie, et 6 gestes pour regagner des kilomètres.",
     date: "2026-12-14",
@@ -941,7 +1080,7 @@ const articles = [
       { type: "h2", text: "Comment savoir si ma batterie est vraiment usée" },
       { type: "p", text: "Voilà le problème : en hiver, le froid masque l'état réel de la batterie. Une batterie presque neuve et une batterie fatiguée se comportent mal toutes les deux en janvier. Vous ne pouvez pas conclure d'une baisse d'autonomie que votre batterie est morte." },
       { type: "p", text: "La seule mesure fiable se fait à température normale, après une charge complète. C'est ce qu'on appelle le SoH (State of Health, ou état de santé). Il compare la capacité actuelle de la batterie à sa capacité d'origine. Un SoH de 100 % signifie une batterie neuve. Un SoH de 70 % signifie qu'elle ne contient plus que 70 % de ce qu'elle contenait au premier jour." },
-      { type: "p", text: "Pour aller plus loin sur ce chiffre et sur la façon dont il évolue, lisez notre article « Comprendre le SoH »." },
+      { type: "p", text: "Pour aller plus loin sur ce chiffre et sur la façon dont il évolue, lisez notre article [« Comprendre le SoH »](/comprendre-le-soh)." },
       { type: "p", text: "C'est exactement ce que fait BatLife : mesurer le SoH de votre batterie plutôt que de deviner au ressenti. En hiver, c'est la seule façon de savoir si vous avez un problème de froid ou un problème de batterie." },
       { type: "h2", text: "En résumé" },
       { type: "list", items: [
@@ -951,19 +1090,19 @@ const articles = [
         "La pression des pneus compte autant que la température.",
         "Une baisse d'autonomie en hiver ne prouve rien. Mesurez le SoH à température normale avant de vous inquiéter."
       ]},
-      { type: "h2", text: "Questions fréquentes" },
-      { type: "list", items: [
-        "Pourquoi mon autonomie baisse-t-elle alors qu'il ne gèle pas ? La perte commence bien avant 0 °C. Dès 10 °C, une batterie donne déjà moins que dans sa zone de confort. Le vent et les pneus sous-gonflés font le reste.",
-        "Peut-on rouler avec une batterie à -5 °C ? Oui. La batterie donnera beaucoup moins, et certains BMS limitent l'assistance pour la protéger. En revanche, ne la rechargez pas dans cet état.",
-        "Faut-il charger la batterie dehors en hiver ? Non, si vous pouvez l'éviter. Chargez à l'intérieur, à température ambiante, et jamais dans un local en dessous de 0 °C.",
-        "La perte d'autonomie est-elle définitive ? La perte due au froid, non : elle disparaît avec la température. La perte due à l'âge et à l'usage, oui, c'est l'usure normale. Le SoH permet de distinguer les deux."
-      ]}
     ]
   },
   {
     id: "winter-ebike-range",
     lang: "en",
     slug: "winter-ebike-range",
+    pair: "winter-range",
+    faq: [
+      { q: "Why does my range drop when it is not even freezing?", a: "The loss starts well before 0 °C. From 10 °C, a battery already gives less than in its comfort zone. Wind and soft tyres do the rest." },
+      { q: "Can I ride with a battery at -5 °C?", a: "Yes. The battery will give much less, and some BMS units limit assist to protect it. Do not charge it in that state." },
+      { q: "Should I charge the battery outside in winter?", a: "No, if you can avoid it. Charge indoors, at room temperature, and never in a room below 0 °C." },
+      { q: "Is the range loss permanent?", a: "The loss from cold is not: it goes away with the temperature. The loss from age and use is, and that is normal wear. SoH tells the two apart." },
+    ],
     title: "Why your e-bike range drops in winter (and how to get it back)",
     description: "Your e-bike range drops when it gets cold? That is normal. Here is why, what does not damage the battery, and 6 actions to win back kilometres.",
     date: "2026-12-14",
@@ -1005,7 +1144,7 @@ const articles = [
       { type: "h2", text: "How to tell if my battery is really worn" },
       { type: "p", text: "Here is the problem: in winter, cold hides the true state of the battery. A nearly new battery and a tired battery both behave badly in January. You cannot conclude from a drop in range that your battery is finished." },
       { type: "p", text: "The only reliable measurement is taken at normal temperature, after a full charge. This is what we call SoH (State of Health). It compares the current capacity of the battery with its original capacity. An SoH of 100 % means a new battery. An SoH of 70 % means it now holds only 70 % of what it held on day one." },
-      { type: "p", text: "To go further on this figure and how it changes, read our article about understanding SoH." },
+      { type: "p", text: "To go further on this figure and how it changes, read our [article about understanding SoH](/understand-ebike-battery-soh)." },
       { type: "p", text: "This is exactly what BatLife does: it measures the SoH of your battery instead of leaving you to guess. In winter, that is the only way to know whether you have a cold problem or a battery problem." },
       { type: "h2", text: "In short" },
       { type: "list", items: [
@@ -1015,15 +1154,212 @@ const articles = [
         "Tyre pressure matters as much as temperature.",
         "A drop in range in winter proves nothing. Measure SoH at normal temperature before you worry."
       ]},
-      { type: "h2", text: "Common questions" },
-      { type: "list", items: [
-        "Why does my range drop when it is not even freezing? The loss starts well before 0 °C. From 10 °C, a battery already gives less than in its comfort zone. Wind and soft tyres do the rest.",
-        "Can I ride with a battery at -5 °C? Yes. The battery will give much less, and some BMS units limit assist to protect it. Do not charge it in that state.",
-        "Should I charge the battery outside in winter? No, if you can avoid it. Charge indoors, at room temperature, and never in a room below 0 °C.",
-        "Is the range loss permanent? The loss from cold is not: it goes away with the temperature. The loss from age and use is, and that is normal wear. SoH tells the two apart."
-      ]}
     ]
-  }
+  },
+  {
+    id: "prix-batterie-vae",
+    lang: "fr",
+    slug: "prix-batterie-vae-remplacement",
+    pair: "replacement-cost",
+    title: "Combien coûte une batterie de vélo électrique de remplacement ?",
+    description: "Prix d'une batterie VAE neuve, reconditionnée ou adaptable : les fourchettes, ce qui fait varier la facture, et comment décider si le remplacement vaut le coup.",
+    date: "2026-12-16",
+    readTime: 5,
+    category: "Comprendre",
+    icon: "💶",
+    faq: [
+      { q: "Quel est le prix d'une batterie de VAE neuve ?", a: "Comptez généralement 400 à 900 € selon la capacité et la marque. Les modèles génériques se trouvent parfois sous 400 €, et certaines batteries intégrées de grande marque dépassent 900 €." },
+      { q: "Le reconditionnement vaut-il le coup ?", a: "Il coûte moins cher qu'une batterie neuve, souvent 30 à 50 % de moins, mais la qualité est variable. Choisissez un professionnel établi et demandez une garantie écrite." },
+      { q: "Batterie d'occasion ou adaptable : quels risques ?", a: "Une batterie sans historique peut être très usée, et un modèle non certifié peut être dangereux. Privilégiez un revendeur qui teste la batterie et fournit une garantie." },
+    ],
+    content: [
+      { type: "p", text: "Une batterie de vélo électrique de remplacement coûte généralement entre 400 et 900 €. Le marché va toutefois de moins de 300 € pour certains modèles génériques à plus de 1 000 € pour des batteries intégrées de grande marque. La facture varie surtout selon la capacité, la marque du vélo et le type de batterie. Voici comment comprendre ces prix, comparer les options et décider si le remplacement est vraiment nécessaire." },
+      { type: "h2", text: "Pourquoi une batterie coûte-t-elle si cher ?" },
+      { type: "p", text: "La batterie représente souvent 30 à 50 % du prix d'un vélo électrique neuf. Elle contient des cellules lithium-ion, un BMS, un boîtier étanche et, sur les vélos de marque, une électronique qui dialogue avec le moteur." },
+      { type: "list", items: [
+        "La capacité : une batterie de 600 Wh coûte plus cher qu'une 400 Wh, car elle contient plus de cellules.",
+        "La marque et l'intégration : Bosch, Shimano, Yamaha ou Brose imposent leur format et leur électronique, avec des prix plus élevés.",
+        "Le format : une batterie externe sur porte-bagages est généralement moins chère qu'une batterie intégrée au cadre.",
+        "La disponibilité : un modèle ancien ou importé peut être rare, donc plus cher."
+      ]},
+      { type: "h2", text: "Neuve, reconditionnée ou adaptable : les trois options" },
+      { type: "list", items: [
+        "Batterie neuve d'origine : de 400 à 900 € selon le modèle, avec une garantie du fabricant ou du revendeur.",
+        "Batterie reconditionnée : un professionnel remplace les cellules usées par des neuves. Le prix peut être inférieur de 30 à 50 % à celui du neuf, mais la qualité dépend du sérieux de l'atelier.",
+        "Batterie adaptable : moins chère, à condition qu'elle soit strictement compatible et certifiée. Méfiez-vous des modèles sans marque vendus sur les places de marché."
+      ]},
+      { type: "warning", text: "Une batterie sans marque, sans certification ni mode d'emploi clair peut être dangereuse. Un chargeur ou des cellules de mauvaise qualité augmentent le risque d'incendie : préférez un revendeur qui engage sa garantie, et n'utilisez qu'un chargeur compatible avec la tension de la batterie." },
+      { type: "h2", text: "Quand le remplacement est-il justifié ?" },
+      { type: "p", text: "Avant de commander une batterie neuve, vérifiez son état réel. Sous 70 à 75 % de SoH, l'autonomie baisse nettement ; si elle ne couvre plus vos trajets quotidiens, le remplacement se discute. Consultez notre [guide pour comprendre le SoH](/comprendre-le-soh)." },
+      { type: "list", items: [
+        "L'autonomie ne couvre plus vos trajets habituels, même au-dessus de 10 °C.",
+        "Le pourcentage chute brutalement alors que la batterie charge normalement : commencez par [calibrer la jauge](/calibrer-sa-batterie-vae).",
+        "Le boîtier gonfle, chauffe ou sent le solvant : ne la rechargez pas, éloignez-la de tout matériau inflammable et faites-la examiner."
+      ]},
+      { type: "tip", text: "Pour connaître l'état réel de votre batterie avant de dépenser, enregistrez vos charges dans BatLife : le SoH est estimé cycle après cycle, et le certificat PDF aide aussi à valoriser le vélo à la revente." },
+      { type: "h2", text: "Comment faire baisser la facture" },
+      { type: "list", items: [
+        "Entretenez la batterie dès le premier jour : découvrez [ce qui l'use vraiment](/duree-vie-batterie-vae).",
+        "Avant d'acheter d'occasion, faites les vérifications : notre [guide d'achat d'une batterie d'occasion](/verifier-batterie-vae-occasion).",
+        "Demandez plusieurs devis ; certains reconditionneurs proposent une reprise de l'ancienne batterie.",
+        "Si la batterie ne tient plus la charge, testez d'abord le chargeur : il est parfois le seul coupable."
+      ]},
+    ]
+  },
+  {
+    id: "replacement-cost-en",
+    lang: "en",
+    slug: "ebike-battery-replacement-cost",
+    pair: "replacement-cost",
+    title: "How much does a replacement e-bike battery cost?",
+    description: "Prices for a new, refurbished or compatible e-bike battery: the typical ranges, what drives the cost, and how to decide whether replacement is worth it.",
+    date: "2026-12-16",
+    readTime: 5,
+    category: "Understanding",
+    icon: "💶",
+    faq: [
+      { q: "What is the price of a new e-bike battery?", a: "Expect generally $400 to $900 depending on capacity and brand. Generic models sometimes sell below $400, and some integrated batteries from major brands cost more than $900." },
+      { q: "Is refurbishment worth it?", a: "It costs less than a new battery, often 30 to 50% less, but quality varies. Choose an established professional and ask for a written warranty." },
+      { q: "Used or compatible battery: what are the risks?", a: "A battery without history may be heavily worn, and an uncertified model can be dangerous. Prefer a dealer who tests the battery and provides a warranty." },
+    ],
+    content: [
+      { type: "p", text: "A replacement e-bike battery generally costs between $400 and $900. The market nevertheless ranges from under $300 for some generic models to more than $1,000 for integrated batteries from major brands. The bill depends mainly on capacity, bike brand and battery type. Here is how these prices are built, how to compare the options, and how to decide whether replacement is really needed." },
+      { type: "h2", text: "Why is a battery so expensive?" },
+      { type: "p", text: "The battery often accounts for 30 to 50% of the price of a new e-bike. It contains lithium-ion cells, a BMS, a waterproof casing and, on branded bikes, electronics that talk to the motor." },
+      { type: "list", items: [
+        "Capacity: a 600 Wh battery costs more than a 400 Wh one, because it holds more cells.",
+        "Brand and integration: Bosch, Shimano, Yamaha or Brose impose their format and electronics, at higher prices.",
+        "Format: an external rack battery is usually cheaper than a battery integrated into the frame.",
+        "Availability: an old or imported model can be rare, and therefore more expensive."
+      ]},
+      { type: "h2", text: "New, refurbished or compatible: the three options" },
+      { type: "list", items: [
+        "New original battery: $400 to $900 depending on the model, with a manufacturer or dealer warranty.",
+        "Refurbished battery: a professional replaces the worn cells with new ones. The price can be 30 to 50% lower than new, but quality depends on how serious the workshop is.",
+        "Compatible battery: cheaper, provided it is strictly compatible and certified. Be careful with unbranded models sold on marketplaces."
+      ]},
+      { type: "warning", text: "An unbranded battery with no certification or clear manual can be dangerous. A poor-quality charger or cells increase the fire risk: prefer a dealer who stands behind a warranty, and only use a charger compatible with the battery voltage." },
+      { type: "h2", text: "When is replacement justified?" },
+      { type: "p", text: "Before ordering a new battery, check its actual condition. Below 70 to 75% SoH, range drops noticeably; if it no longer covers your daily trips, replacement is worth discussing. Read our [guide to understanding SoH](/understand-ebike-battery-soh)." },
+      { type: "list", items: [
+        "Range no longer covers your usual trips, even above 10 °C.",
+        "The percentage drops suddenly while the battery charges normally: start by [calibrating the gauge](/calibrate-ebike-battery).",
+        "The casing swells, heats up or smells of solvent: do not recharge it, keep it away from anything flammable and have it examined."
+      ]},
+      { type: "tip", text: "To know your battery's real condition before spending, record your charges in BatLife: SoH is estimated cycle after cycle, and the PDF certificate also supports your resale price." },
+      { type: "h2", text: "How to keep the bill down" },
+      { type: "list", items: [
+        "Look after the battery from day one: find out [what really wears it out](/ebike-battery-lifespan).",
+        "Before buying used, run the checks: see our [used battery buying guide](/check-used-ebike-battery).",
+        "Get several quotes; some refurbishers offer a trade-in on the old battery.",
+        "If the battery no longer holds charge, test the charger first: it is sometimes the only culprit."
+      ]},
+    ]
+  },
+  {
+    id: "tension-batterie-vae",
+    lang: "fr",
+    slug: "tension-batterie-vae-36v-48v",
+    pair: "battery-voltage",
+    title: "Tension d'une batterie de vélo électrique : 36 V, 48 V ou 52 V ?",
+    description: "Comprendre la tension nominale et la tension maximale d'une batterie de VAE, lire la tension au repos pour estimer sa charge, et choisir le bon chargeur.",
+    date: "2026-12-16",
+    readTime: 5,
+    category: "Comprendre",
+    icon: "📊",
+    faq: [
+      { q: "Quelle tension pour une batterie 48 V chargée à 100 % ?", a: "54,6 V pour une batterie lithium-ion 48 V (13 cellules en série), contre 42 V pour une 36 V et 58,8 V pour une 52 V." },
+      { q: "Peut-on utiliser un chargeur 36 V sur une batterie 48 V ?", a: "Non. Le chargeur doit correspondre exactement à la tension du système. Un chargeur inadapté peut être dangereux." },
+      { q: "Plus de volts signifie-t-il plus d'autonomie ?", a: "Pas forcément. L'énergie stockée dépend des wattheures (Wh), soit tension × capacité : une 48 V 10 Ah (480 Wh) offre moins qu'une 36 V 15 Ah (540 Wh)." },
+    ],
+    content: [
+      { type: "p", text: "36 V, 48 V, 52 V : ces chiffres s'affichent sur presque toutes les batteries de vélo électrique. Ils ne disent pas directement l'autonomie, mais ils indiquent quel chargeur utiliser et comment lire la charge." },
+      { type: "h2", text: "Tension nominale et tension maximale : deux chiffres différents" },
+      { type: "p", text: "La tension nominale est la valeur moyenne de la batterie. La tension maximale est celle d'une batterie pleine. Une batterie lithium-ion dite 36 V contient le plus souvent 10 cellules en série, une 48 V en contient 13, une 52 V en contient 14." },
+      { type: "list", items: [
+        "36 V (10 cellules) : pleine charge à 42 V.",
+        "48 V (13 cellules) : pleine charge à 54,6 V.",
+        "52 V (14 cellules) : pleine charge à 58,8 V."
+      ]},
+      { type: "warning", text: "Un chargeur 36 V (42 V en sortie) ne recharge pas une batterie 48 V, et inversement. Utilisez toujours le chargeur marqué pour la tension de votre batterie : un chargeur inadapté peut surchauffer, endommager les cellules, voire présenter un risque d'incendie." },
+      { type: "h2", text: "Comment estimer sa charge à partir de la tension au repos" },
+      { type: "p", text: "Après au moins deux heures de repos à température ambiante, la tension au repos donne une bonne estimation du pourcentage. Les valeurs ci-dessous sont indicatives : chaque cellule et chaque BMS se comportent un peu différemment." },
+      { type: "list", items: [
+        "36 V : environ 42 V à plein, 36 à 37 V à moitié, arrêt automatique du BMS autour de 28 à 30 V.",
+        "48 V : environ 54,6 V à plein, 48 à 49 V à moitié, arrêt automatique du BMS autour de 36 à 39 V.",
+        "52 V : environ 58,8 V à plein, 52 V à moitié, arrêt automatique du BMS autour de 39 à 42 V."
+      ]},
+      { type: "p", text: "Si les valeurs mesurées ne correspondent plus au pourcentage affiché, la jauge a probablement dérivé : suivez notre [guide de calibration](/calibrer-sa-batterie-vae)." },
+      { type: "tip", text: "Dans BatLife, le mode expert convertit la tension au repos en pourcentage réel. Chaque mesure enregistrée construit l'historique de santé de votre batterie." },
+      { type: "h2", text: "Plus de volts veut-il dire plus d'autonomie ?" },
+      { type: "p", text: "Pas forcément. L'énergie stockée se mesure en wattheures (Wh), soit la tension nominale multipliée par la capacité en Ah. Exemples :" },
+      { type: "list", items: [
+        "36 V × 15 Ah = 540 Wh.",
+        "48 V × 10 Ah = 480 Wh.",
+        "52 V × 12 Ah = 624 Wh."
+      ]},
+      { type: "p", text: "Une batterie 36 V de 540 Wh contient donc plus d'énergie qu'une 48 V de 480 Wh. Une tension plus élevée ne garantit pas plus de kilomètres : elle correspond souvent à un moteur plus puissant." },
+      { type: "h2", text: "Où trouver ces informations sur sa batterie" },
+      { type: "list", items: [
+        "Sur l'étiquette de la batterie : tension nominale en volts (V) et capacité en ampères-heures (Ah).",
+        "Sur le chargeur d'origine : la tension de sortie (42 V, 54,6 V ou 58,8 V) confirme la tension de la batterie.",
+        "Dans la notice du vélo ou l'application de la marque."
+      ]},
+      { type: "tip", text: "Une fois ces valeurs en main, configurez votre batterie dans BatLife avec notre [tutoriel de configuration](/tutoriel-configurer-batterie-batlife)." },
+    ]
+  },
+  {
+    id: "battery-voltage-en",
+    lang: "en",
+    slug: "ebike-battery-voltage-36v-48v",
+    pair: "battery-voltage",
+    title: "E-bike battery voltage: 36 V, 48 V or 52 V?",
+    description: "Understand nominal and maximum voltage on an e-bike battery, read resting voltage to estimate charge, and pick the right charger.",
+    date: "2026-12-16",
+    readTime: 5,
+    category: "Understanding",
+    icon: "📊",
+    faq: [
+      { q: "What voltage is a 48 V battery at 100% charge?", a: "54.6 V for a 48 V lithium-ion battery (13 cells in series), against 42 V for 36 V and 58.8 V for 52 V." },
+      { q: "Can I use a 36 V charger on a 48 V battery?", a: "No. The charger must exactly match the system voltage. An unsuitable charger can be dangerous." },
+      { q: "Does more volts mean more range?", a: "Not necessarily. Stored energy depends on watt-hours (Wh), i.e. voltage × capacity: a 48 V 10 Ah (480 Wh) pack holds less than a 36 V 15 Ah (540 Wh) pack." },
+    ],
+    content: [
+      { type: "p", text: "36 V, 48 V, 52 V: these figures appear on almost every e-bike battery. They do not directly tell you the range, but they tell you which charger to use and how to read the charge." },
+      { type: "h2", text: "Nominal and maximum voltage: two different figures" },
+      { type: "p", text: "Nominal voltage is the average value of the battery. Maximum voltage is the value when full. A lithium-ion battery labelled 36 V usually has 10 cells in series, a 48 V has 13, and a 52 V has 14." },
+      { type: "list", items: [
+        "36 V (10 cells): full charge at 42 V.",
+        "48 V (13 cells): full charge at 54.6 V.",
+        "52 V (14 cells): full charge at 58.8 V."
+      ]},
+      { type: "warning", text: "A 36 V charger (42 V output) will not charge a 48 V battery, and vice versa. Always use the charger marked for your battery's voltage: an unsuitable charger can overheat, damage the cells or even pose a fire risk." },
+      { type: "h2", text: "How to estimate charge from resting voltage" },
+      { type: "p", text: "After at least two hours at rest at room temperature, the resting voltage gives a good estimate of the percentage. The values below are indicative: every cell and every BMS behaves a little differently." },
+      { type: "list", items: [
+        "36 V: around 42 V full, 36 to 37 V at half, BMS automatic cutoff around 28 to 30 V.",
+        "48 V: around 54.6 V full, 48 to 49 V at half, BMS automatic cutoff around 36 to 39 V.",
+        "52 V: around 58.8 V full, 52 V at half, BMS automatic cutoff around 39 to 42 V."
+      ]},
+      { type: "p", text: "If the measured values no longer match the displayed percentage, the gauge has probably drifted: follow our [calibration guide](/calibrate-ebike-battery)." },
+      { type: "tip", text: "In BatLife, expert mode converts resting voltage into actual percentage. Each recorded measurement builds your battery's health history." },
+      { type: "h2", text: "Does more volts mean more range?" },
+      { type: "p", text: "Not necessarily. Stored energy is measured in watt-hours (Wh), which is nominal voltage multiplied by capacity in Ah. Examples:" },
+      { type: "list", items: [
+        "36 V × 15 Ah = 540 Wh.",
+        "48 V × 10 Ah = 480 Wh.",
+        "52 V × 12 Ah = 624 Wh."
+      ]},
+      { type: "p", text: "A 36 V battery of 540 Wh therefore holds more energy than a 48 V battery of 480 Wh. Higher voltage does not guarantee more kilometres: it often goes with a more powerful motor." },
+      { type: "h2", text: "Where to find this information on your battery" },
+      { type: "list", items: [
+        "On the battery label: nominal voltage in volts (V) and capacity in amp-hours (Ah).",
+        "On the original charger: the output voltage (42 V, 54.6 V or 58.8 V) confirms the battery voltage.",
+        "In the bike manual or the brand's app."
+      ]},
+      { type: "tip", text: "Once you have these values, set up your battery in BatLife with our [setup tutorial](/tutorial-configure-battery-batlife)." },
+    ]
+  },
 ];
 
 // Index par slug construit une seule fois : recherche en O(1) au lieu de .find() à chaque rendu.

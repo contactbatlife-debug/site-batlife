@@ -19,33 +19,24 @@ export const SITE = {
 
 const abs = (p) => new URL(p, SITE.url).href;
 
-// ➕ NOUVEAU : Correspondance entre les slugs FR et EN (utilisée ici et par LanguageSwitcher)
-export const slugTranslations = {
-  "batterie-vae-se-decharge-toute-seule": "ebike-battery-drains-itself",
-  "ebike-battery-drains-itself": "batterie-vae-se-decharge-toute-seule",
-  "verifier-batterie-vae-occasion": "check-used-ebike-battery",
-  "check-used-ebike-battery": "verifier-batterie-vae-occasion",
-  "consommation-batterie-vae-wh-km": "measure-reduce-ebike-wh-km-consumption",
-  "measure-reduce-ebike-wh-km-consumption": "consommation-batterie-vae-wh-km",
-  "duree-vie-batterie-vae": "ebike-battery-lifespan",
-  "ebike-battery-lifespan": "duree-vie-batterie-vae",
-  "installer-batlife-iphone-android": "install-batlife-iphone-android",
-  "install-batlife-iphone-android": "installer-batlife-iphone-android",
-  "calibrer-sa-batterie-vae": "calibrate-ebike-battery",
-  "calibrate-ebike-battery": "calibrer-sa-batterie-vae",
-  "hivernage-batterie-vae": "ebike-battery-winter-storage",
-  "ebike-battery-winter-storage": "hivernage-batterie-vae",
-  "comprendre-le-soh": "understand-ebike-battery-soh",
-  "understand-ebike-battery-soh": "comprendre-le-soh",
-  "laisser-batterie-vae-branchee": "leave-ebike-battery-plugged-in",
-  "leave-ebike-battery-plugged-in": "laisser-batterie-vae-branchee",
-  "reinitialiser-batterie-vae": "reset-ebike-battery",
-  "reset-ebike-battery": "reinitialiser-batterie-vae",
-  "autonomie-vae-hiver": "winter-ebike-range",
-  "winter-ebike-range": "autonomie-vae-hiver",
-  "tutoriel-configurer-batterie-batlife": "tutorial-configure-battery-batlife",
-  "tutorial-configure-battery-batlife": "tutoriel-configurer-batterie-batlife",
-};
+// Correspondance entre les slugs des langues d'un même article, déduite du champ `pair`.
+// Utilisée ici (hreflang) et par LanguageSwitcher : rien à maintenir à la main.
+export const slugTranslations = (() => {
+  const byPair = new Map();
+  for (const article of articles) {
+    if (!article.pair) continue;
+    if (!byPair.has(article.pair)) byPair.set(article.pair, {});
+    byPair.get(article.pair)[article.lang] = article.slug;
+  }
+  const map = {};
+  for (const langs of byPair.values()) {
+    for (const [fromLang, slug] of Object.entries(langs)) {
+      const other = Object.entries(langs).find(([lang]) => lang !== fromLang);
+      if (other) map[slug] = other[1];
+    }
+  }
+  return map;
+})();
 
 /**
  * Retourne les métadonnées complètes d'une route (chemin sans origine).
@@ -132,6 +123,35 @@ export function headForRoute(pathname) {
       });
     }
 
+    // Image de partage : déduite du sujet (`pair`), avec possibilité de la surcharger par `image`.
+    const image = article.image || (article.pair ? `/og/${article.pair}.jpg` : SITE.defaultImage);
+    const articleNode = {
+      "@type": "Article",
+      headline: article.title,
+      description: article.description,
+      datePublished: article.date,
+      dateModified: article.date,
+      image: abs(image),
+      inLanguage: isFr ? "fr-FR" : "en-US",
+      author: { "@type": "Organization", name: SITE.name, url: abs("/") },
+      publisher: {
+        "@type": "Organization",
+        name: SITE.name,
+        logo: { "@type": "ImageObject", url: abs("/favicon.svg") },
+      },
+      mainEntityOfPage: canonical,
+    };
+    const faqNode = article.faq?.length
+      ? {
+          "@type": "FAQPage",
+          mainEntity: article.faq.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      : null;
+
     return {
       ...base,
       title: `${article.title} | ${SITE.name}`,
@@ -140,24 +160,11 @@ export function headForRoute(pathname) {
       publishedTime: article.date,
       lang: isFr ? "fr" : "en",
       ogLocale: isFr ? "fr_FR" : "en_US",
-      alternates, // ➕ NOUVEAU : on retourne le tableau
-      jsonld: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: article.title,
-        description: article.description,
-        datePublished: article.date,
-        dateModified: article.date,
-        image: abs(SITE.defaultImage),
-        inLanguage: isFr ? "fr-FR" : "en-US", // ✅ CORRECTION : Langue dynamique selon l'article
-        author: { "@type": "Organization", name: SITE.name, url: abs("/") },
-        publisher: {
-          "@type": "Organization",
-          name: SITE.name,
-          logo: { "@type": "ImageObject", url: abs("/favicon.svg") },
-        },
-        mainEntityOfPage: canonical,
-      },
+      image: abs(image),
+      alternates,
+      jsonld: faqNode
+        ? { "@context": "https://schema.org", "@graph": [articleNode, faqNode] }
+        : { "@context": "https://schema.org", ...articleNode },
     };
   }
 

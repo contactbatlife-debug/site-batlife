@@ -1,7 +1,20 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 15 décembre 2026 : les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`). La mesure Umami est activée dans le code avec l'identifiant public du site ; elle sera effective après le déploiement du commit correspondant.
+Mis à jour le 16 décembre 2026 : le lot accessibilité, contenu et images ci-dessous est fait, mais pas encore commité (voir « Mise à jour du 16 décembre 2026 »). La mesure Umami est en ligne.
+
+---
+
+## Mise à jour du 16 décembre 2026
+
+- **Accessibilité (déployée)** : contrastes corrigés (`--text-secondary`, `--text-label`, `--accent-purple`), niveau de titre des cartes d'articles (`h2` sur `/articles`), titre ajouté au cadre Instagram. Lighthouse accessibilité : 100/100 sur l'accueil, `/articles`, un article FR, un article EN et les deux tutoriels Instagram.
+- **FAQ** : 2 à 4 questions/réponses par article, affichées en fin d'article (titres `h3`) et déclarées aux moteurs dans les données structurées `FAQPage`.
+- **Nouveaux articles** : 2 paires FR/EN (prix d'une batterie de remplacement ; tension 36 V, 48 V, 52 V). Total : 14 paires, 28 articles, 30 pages générées.
+- **Images de partage** : une image par sujet dans `public/og/` (14 JPEG 1200×630, 15 à 38 Ko chacun, 320 Ko au total), utilisée dans `og:image`. Le champ `image` par article est supprimé : le chemin est déduit du champ `pair`.
+- **Liens internes dans le texte** : syntaxe `[texte](/slug)` rendue en vrais liens.
+- **CTA par sujet** : texte adapté au thème de l'article, lien vers le guide d'installation, événement `app_click` enrichi de `topic`.
+- **Technique** : `slugTranslations` déduit du champ `pair` (plus de liste à recopier), lien d'évitement clavier « Aller au contenu », CSS intégré au HTML au build, ancien `public/sitemap.xml` supprimé.
+- **Relecture** : chiffres et conseils de sécurité des FAQ et des 2 nouveaux sujets corrigés (fourchette de prix élargie, tensions de coupure du BMS corrigées, conseils batterie gonflée et chargeur inadapté complétés).
 
 ---
 
@@ -69,15 +82,12 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ### Priorité haute
 
-3. **Vérifier la mesure Umami en ligne.** Pousser le commit, attendre le déploiement Cloudflare Pages, puis cliquer chaque bouton et vérifier les événements `app_click` dans Umami.
-4. **Une image par article.** Les 24 articles n'ont aucune image et partagent `og-cover.png`. Cela pèse sur le taux de clic dans Google et sur les aperçus de partage.
-   - Il faut créer les visuels (1200 × 630), ajouter un champ `image` dans `src/data/articles.js`, puis utiliser ce champ dans `src/lib/seo.js` (Open Graph + JSON-LD).
-   - Je peux générer les visuels et brancher le champ si vous voulez.
+3. **Committer et déployer le lot du 16 décembre.** Fichiers concernés : `index.html`, `public/og/`, `scripts/prerender.mjs`, `src/App.jsx`, `src/data/articles.js`, `src/lib/seo.js`, `src/pages/Article.jsx`, et la suppression de `public/sitemap.xml`.
+4. **Vérifier la mesure Umami en ligne.** Cliquer chaque bouton puis vérifier dans Umami les événements `app_click` avec `placement`, et `topic` pour le bouton de fin d'article.
 
 ### Priorité moyenne
 
 5. **Vérifications après mise en ligne :**
-   - Vérifier que les visites et les clics `app_click` apparaissent dans Umami (après déploiement).
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
    - Google Search Console : renvoyez `sitemap.xml` et demandez l'indexation des deux pages du tutoriel (leurs balises `hreflang` ont changé).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
@@ -94,7 +104,8 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- Les corrections du 14 décembre sont commitées (`2e3e70f`, `72832bd`), ainsi que la préparation Umami (`8ffa087`). Le lot « mesure Umami » est commité avec l'identifiant public.
+- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram).
+- Changements non commités du 16 décembre : FAQ, 2 nouveaux sujets FR/EN, liens internes, images `public/og/`, CTA par sujet, lien d'évitement, CSS intégré, `slugTranslations` déduit de `pair`, suppression de `public/sitemap.xml`. Voir la section « Mise à jour du 16 décembre 2026 ».
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec le lot « mesure Umami ».
+- `dist/` est reconstruit avec ces changements (30 pages, 28 articles).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
