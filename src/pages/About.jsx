@@ -18,7 +18,7 @@ const T = {
       "Le blog et l'application sont gratuits. Aucune publicité, aucun compte, aucune donnée personnelle collectée : l'application fonctionne sur votre appareil.",
     contactTitle: "Écrire",
     contact:
-      "Une question, une erreur à signaler, un sujet à proposer : écrivez à contact.batlife@gmail.com. Je lis tous les messages.",
+      "Une question, une erreur à signaler, un sujet à proposer ? Écrivez-moi à l'adresse ci-dessous. Je lis tous les messages.",
     guide: "Ouvrir le guide complet →",
     articles: "Tous les articles →",
     web: "🔋 Ouvrir l'app web",
@@ -37,7 +37,7 @@ const T = {
       "The blog and the app are free. No ads, no account, no personal data collected: the app runs on your device.",
     contactTitle: "Contact",
     contact:
-      "A question, an error to report, a topic to suggest: write to contact.batlife@gmail.com. I read every message.",
+      "A question, an error to report, a topic to suggest? Write to me at the address below. I read every message.",
     guide: "Open the complete guide →",
     articles: "All articles →",
     web: "🔋 Open the web app",

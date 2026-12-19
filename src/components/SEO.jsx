@@ -74,6 +74,11 @@ export default function SEO() {
     } else {
       removeMeta("property", "article:published_time");
     }
+    if (head.modifiedTime) {
+      upsertMeta("property", "article:modified_time", head.modifiedTime);
+    } else {
+      removeMeta("property", "article:modified_time");
+    }
 
     const ld = document.getElementById("seo-jsonld");
     if (ld) ld.textContent = head.jsonld ? JSON.stringify(head.jsonld) : "";

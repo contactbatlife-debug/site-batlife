@@ -114,7 +114,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ### Priorité basse (confort de lecture, pas urgent)
 
-5. Une **date de mise à jour** par article (`dateModified`) quand vous modifiez un texte, plutôt que la date de publication seule.
+5. ~~Date de mise à jour (`dateModified`)~~ : faite le 19/12. Champ `updated` dans `src/data/articles.js` ; sans ce champ, la date de publication est reprise pour `dateModified` et `article:modified_time`.
 6. ~~Page « À propos »~~ : faite le 19/12 (`/a-propos`).
 7. ~~Page « Guide complet »~~ : faite le 19/12 (`/guide`).
 8. ~~Liens dans le texte~~ : remplacés par un encadré « Pour aller plus loin » de 3 liens par article (19/12). Si vous voulez en plus des liens dans les phrases, c'est du travail de rédaction article par article.

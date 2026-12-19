@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 
@@ -25,7 +25,9 @@ export default function Blog({ uiLang = "fr", onChangeLang }) {
   const { search } = useLocation();
   const langParam = new URLSearchParams(search).get("lang");
   const startLang = langParam === "en" || langParam === "fr" ? langParam : null;
-  const [lang, setLang] = useState(startLang || (uiLang === "en" ? "en" : "all"));
+  const navigate = useNavigate();
+  // Interface française : on démarre sur les articles FR (pas de doublons FR + EN).
+  const [lang, setLang] = useState(startLang || (uiLang === "en" ? "en" : "fr"));
   const [category, setCategory] = useState(null); // null = tous les thèmes
 
   const isEn = lang === "en";
@@ -34,17 +36,12 @@ export default function Blog({ uiLang = "fr", onChangeLang }) {
     document.documentElement.lang = isEn ? "en" : "fr";
   }, [isEn]);
 
-  // Arrivée par un lien /articles?lang=en|fr : l'interface (menu, pied de page) prend aussi cette langue.
-  useEffect(() => {
-    if (startLang) onChangeLang?.(startLang);
-    // une seule fois, au montage
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const pickLang = (key) => {
     setLang(key);
     setCategory(null);
     onChangeLang?.(key === "en" ? "en" : "fr");
+    // L'adresse suit le filtre choisi : /articles?lang=en ou /articles pour FR + EN.
+    navigate(key === "all" ? "/articles" : `/articles?lang=${key}`, { replace: true });
   };
   // Textes de la page : ils suivent la langue choisie.
   const t = isEn

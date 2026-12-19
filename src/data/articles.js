@@ -1,5 +1,8 @@
 // Pour ajouter une vidéo dans un article, insère ce bloc dans "content" :
 // { type: "video", videoId: "ID_YOUTUBE", title: "Titre de la vidéo" }
+//
+// Date de mise à jour : quand tu modifies le texte d'un article, ajoute (ou change)
+// le champ `updated: "AAAA-MM-JJ"`. Sans ce champ, Google reçoit la date de publication (`date`).
 
 const articles = [
     {
@@ -383,7 +386,7 @@ const articles = [
       { q: "Comment calculer ses Wh/km ?", a: "Multipliez la capacité de la batterie en Wh par le pourcentage utilisé, puis divisez par la distance en km." },
       { q: "Quel est le premier levier pour réduire sa consommation ?", a: "La pression des pneus. Des pneus sous-gonflés augmentent la résistance au roulement et peuvent coûter plusieurs kilomètres." },
     ],
-    title: "Wh/km : comment mesurer et réduire sa consommation sur un VAE  ?",
+    title: "Wh/km : comment mesurer et réduire sa consommation sur un VAE ?",
     description: "Apprenez à calculer et optimiser votre consommation en Wh/km. Conseils pratiques pour prolonger l'autonomie de votre batterie VAE et suivi gratuit avec BatLife.",
     date: "2026-11-28",
     readTime: 5,
@@ -1042,6 +1045,7 @@ const articles = [
     title: "Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)",
     description: "Votre autonomie de vélo électrique chute quand il fait froid ? C'est normal. Voici pourquoi, ce qui n'abîme pas la batterie, et 6 gestes pour regagner des kilomètres.",
     date: "2026-12-14",
+    updated: "2026-12-19",
     readTime: 6,
     category: "Comprendre",
     icon: "❄️",
@@ -1054,7 +1058,7 @@ const articles = [
       { type: "p", text: "Sous 10 °C, la réaction chimique interne ralentit. Les ions circulent moins facilement, la résistance interne augmente, et la batterie rend moins d'énergie pour la même charge. Le BMS, l'électronique qui surveille la batterie, en tient compte : il protège la batterie et réduit ce qu'il autorise en sortie." },
       { type: "p", text: "En pratique, comptez environ 10 à 20 % d'autonomie en moins autour de 5 °C, et jusqu'à 30 %, parfois plus, autour de 0 °C et en dessous." },
       { type: "tip", text: "Cette capacité n'est pas perdue. Elle est indisponible, pas détruite. Une batterie froide qui rentre au chaud retrouve ses performances normales en une à deux heures. Si votre autonomie est bonne en été et faible en hiver, votre batterie va bien." },
-      { type: "p", text: "Le froid n'explique pas tout. Le vent de face, les pneus sous-gonflés, les vêtements lourds, la boue et les chemins gras ajoutent leur part. Un pneu qui perd de la pression quand la température baisse peut coûter à lui seul plusieurs kilomètres." },
+      { type: "p", text: "Le froid n'explique pas tout. Le vent de face, les pneus sous-gonflés, les vêtements lourds, la boue et les chemins gras ajoutent leur part. Un pneu qui perd de la pression quand la température baisse peut coûter à lui seul plusieurs kilomètres. Pour chiffrer chaque cause, mesurez votre [consommation en Wh/km](/consommation-batterie-vae-wh-km) : vous verrez ce que chaque geste vous fait gagner." },
       { type: "h2", text: "Le froid abîme-t-il ma batterie ?" },
       { type: "p", text: "C'est la vraie question, et la réponse a deux parties." },
       { type: "p", text: "Rouler par temps froid ne pose pas de problème à la batterie. Elle donne moins, mais elle ne s'use pas plus vite. Un trajet à -2 °C n'enlève pas de durée de vie." },
@@ -1075,7 +1079,7 @@ const articles = [
       { type: "h2", text: "5. Allégez le vélo" },
       { type: "p", text: "Sacs, porte-bagages chargés, pneus à crampons, garde-boue épais : tout pèse. Vous n'allez pas changer de pneus pour l'hiver, mais vous pouvez vider ce qui ne sert pas." },
       { type: "h2", text: "6. Chargez à 100 % avant un long trajet froid" },
-      { type: "p", text: "Le conseil habituel est de rester entre 20 et 80 % pour préserver la batterie. C'est valable au quotidien. Mais avant une longue sortie par temps froid, une charge complète est la bonne décision : vous compensez la perte du froid par de l'énergie disponible." },
+      { type: "p", text: "Le conseil habituel est de [rester entre 20 et 80 % au quotidien](/laisser-batterie-vae-branchee) pour préserver la batterie. C'est valable au quotidien. Mais avant une longue sortie par temps froid, une charge complète est la bonne décision : vous compensez la perte du froid par de l'énergie disponible." },
       { type: "tip", text: "Ne laissez pas la batterie à 100 % plusieurs jours d'affilée. Chargez la veille du trajet, pas une semaine avant." },
       { type: "h2", text: "Comment savoir si ma batterie est vraiment usée" },
       { type: "p", text: "Voilà le problème : en hiver, le froid masque l'état réel de la batterie. Une batterie presque neuve et une batterie fatiguée se comportent mal toutes les deux en janvier. Vous ne pouvez pas conclure d'une baisse d'autonomie que votre batterie est morte." },
@@ -1106,6 +1110,7 @@ const articles = [
     title: "Why your e-bike range drops in winter (and how to get it back)",
     description: "Your e-bike range drops when it gets cold? That is normal. Here is why, what does not damage the battery, and 6 actions to win back kilometres.",
     date: "2026-12-14",
+    updated: "2026-12-19",
     readTime: 6,
     category: "Understanding",
     icon: "❄️",
@@ -1118,7 +1123,7 @@ const articles = [
       { type: "p", text: "Below 10 °C (50 °F), the chemical reaction inside slows down. Ions move less easily, internal resistance rises, and the battery gives less energy from the same charge. The BMS, the electronics that watches over the battery, takes this into account. It protects the battery and limits what it allows out." },
       { type: "p", text: "In practice, expect about 10 to 20 % less range around 5 °C (41 °F), and up to 30 %, sometimes more, around 0 °C (32 °F) and below." },
       { type: "tip", text: "This capacity is not lost. It is unavailable, not destroyed. A cold battery brought back indoors returns to normal performance in one to two hours. If your range is good in summer and low in winter, your battery is fine." },
-      { type: "p", text: "Cold is not the only cause. Headwind, soft tyres, heavy clothing, mud and wet tracks all play a part. A tyre that loses pressure as the temperature falls can cost several kilometres on its own." },
+      { type: "p", text: "Cold is not the only cause. Headwind, soft tyres, heavy clothing, mud and wet tracks all play a part. A tyre that loses pressure as the temperature falls can cost several kilometres on its own. To put a number on each cause, measure your [consumption in Wh/km](/measure-reduce-ebike-wh-km-consumption): you will see what each action gives back." },
       { type: "h2", text: "Does cold weather damage my battery?" },
       { type: "p", text: "This is the real question, and the answer has two parts." },
       { type: "p", text: "Riding in cold weather does not harm the battery. It gives less, but it does not wear out faster. A ride at -2 °C does not shorten its life." },
@@ -1139,7 +1144,7 @@ const articles = [
       { type: "h2", text: "5. Lighten the bike" },
       { type: "p", text: "Bags, loaded racks, studded tyres, thick mudguards: it all weighs. You will not change tyres for winter, but you can empty what you do not need." },
       { type: "h2", text: "6. Charge to 100 % before a long cold ride" },
-      { type: "p", text: "The usual advice is to stay between 20 and 80 % to protect the battery. That holds for daily use. But before a long ride in cold weather, a full charge is the right call. You make up for the cold loss with available energy." },
+      { type: "p", text: "The usual advice is to [stay between 20 and 80 % for daily charging](/leave-ebike-battery-plugged-in) to protect the battery. That holds for daily use. But before a long ride in cold weather, a full charge is the right call. You make up for the cold loss with available energy." },
       { type: "tip", text: "Do not leave the battery at 100 % for several days in a row. Charge it the day before the ride, not a week before." },
       { type: "h2", text: "How to tell if my battery is really worn" },
       { type: "p", text: "Here is the problem: in winter, cold hides the true state of the battery. A nearly new battery and a tired battery both behave badly in January. You cannot conclude from a drop in range that your battery is finished." },

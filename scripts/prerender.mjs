@@ -71,6 +71,9 @@ function fillTemplate(html, head, markup) {
   if (head.publishedTime) {
     extraHead += `  <meta property="article:published_time" content="${head.publishedTime}" />\n`;
   }
+  if (head.modifiedTime) {
+    extraHead += `  <meta property="article:modified_time" content="${head.modifiedTime}" />\n`;
+  }
   if (extraHead) sub("</head>", `${extraHead}  </head>`);
 
   sub('<div id="root"></div>', `<div id="root">${markup}</div>`);

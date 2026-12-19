@@ -23,6 +23,10 @@ const abs = (p) => new URL(p, SITE.url).href;
 export const coverFor = (article) =>
   article?.image || (article?.pair ? `/og/${article.pair}.jpg` : null);
 
+// Date de mise à jour d'un article : champ `updated` (AAAA-MM-JJ) si le texte a changé,
+// sinon la date de publication `date`. Aucune date n'est inventée.
+export const modifiedFor = (article) => article?.updated || article?.date || null;
+
 // Correspondance entre les slugs des langues d'un même article, déduite du champ `pair`.
 // Utilisée ici (hreflang) et par LanguageSwitcher : rien à maintenir à la main.
 export const slugTranslations = (() => {
@@ -44,7 +48,7 @@ export const slugTranslations = (() => {
 
 /**
  * Retourne les métadonnées complètes d'une route (chemin sans origine).
- * { title, description, canonical, robots, ogType, image, publishedTime, alternates, jsonld }
+ * { title, description, canonical, robots, ogType, image, publishedTime, modifiedTime, alternates, jsonld }
  */
 export function headForRoute(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -58,6 +62,7 @@ export function headForRoute(pathname) {
     ogType: "website",
     image: abs(SITE.defaultImage),
     publishedTime: null,
+    modifiedTime: null,
     lang: "fr",
     ogLocale: "fr_FR",
     alternates: [], // ➕ NOUVEAU
@@ -97,6 +102,7 @@ export function headForRoute(pathname) {
             headline: a.title,
             url: abs(`/${a.slug}`),
             datePublished: a.date,
+            dateModified: modifiedFor(a),
           })),
       },
     };
@@ -175,7 +181,7 @@ export function headForRoute(pathname) {
       headline: article.title,
       description: article.description,
       datePublished: article.date,
-      dateModified: article.date,
+      dateModified: modifiedFor(article),
       image: abs(image),
       inLanguage: isFr ? "fr-FR" : "en-US",
       author: { "@type": "Organization", name: SITE.name, url: abs("/") },
@@ -203,6 +209,7 @@ export function headForRoute(pathname) {
       description: article.description,
       ogType: "article",
       publishedTime: article.date,
+      modifiedTime: modifiedFor(article),
       lang: isFr ? "fr" : "en",
       ogLocale: isFr ? "fr_FR" : "en_US",
       image: abs(image),
