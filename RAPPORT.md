@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 16 décembre 2026 : les lots accessibilité, contenu, images et sélecteur de langue sont commités et déployés. Seule la simplification finale de la synchronisation de langue (`src/pages/Blog.jsx`, `src/pages/Home.jsx`) reste à commiter. La mesure Umami est en ligne et vérifiée.
+Mis à jour le 19 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue et le nettoyage des images sont commités, poussés et en ligne.
 
 ---
 
@@ -16,7 +16,19 @@ Mis à jour le 16 décembre 2026 : les lots accessibilité, contenu, images et s
 - **Technique** : `slugTranslations` déduit du champ `pair` (plus de liste à recopier), lien d'évitement clavier « Aller au contenu », CSS intégré au HTML au build, ancien `public/sitemap.xml` supprimé.
 - **Relecture** : chiffres et conseils de sécurité des FAQ et des 2 nouveaux sujets corrigés (fourchette de prix élargie, tensions de coupure du BMS corrigées, conseils batterie gonflée et chargeur inadapté complétés).
 - **Sélecteur de langue FR/EN sur l'accueil** : bouton « 🌐 EN / 🌐 FR » dans le menu de l'accueil. Il traduit l'accueil, la barre de menu et le pied de page, et mémorise le choix dans le navigateur (`localStorage`). Le filtre de langue du blog pilote la même langue : choisir EN ou FR dans `/articles` met aussi l'accueil dans cette langue, et « FR + EN » remet l'accueil en français. Sur un article, le bouton mène toujours à la version traduite.
-- **Synchronisation simplifiée** : la langue de l'application (`src/App.jsx`) est la seule source. Le paramètre d'URL `?lang=en` et l'effet de synchronisation au montage ont été retirés ; le lien « All articles » pointe vers `/articles`.
+- **Synchronisation simplifiée** : la langue de l'application (`src/App.jsx`) est la seule source. L'effet de synchronisation au montage a été retiré ; le lien « Tout le blog » pointe vers `/articles`.
+- **Paramètre `?lang=` (précision du 19/12/2026)** : il avait été retiré le 16/12, puis remis le 19/12 pour le lien « English articles → » de l'accueil. État réel du code : `src/pages/Home.jsx` envoie vers `/articles?lang=en` (ou `?lang=fr` en anglais) ; `src/pages/Blog.jsx` lit `?lang=` au premier affichage (`useLocation`, `URLSearchParams`) et prend cette langue comme filtre de départ. Ensuite, les boutons de filtre de la liste restent maîtres et mettent à jour la langue de l'application (`onChangeLang`).
+
+---
+
+## Mise à jour du 19 décembre 2026
+
+- **Images affichées** : les 14 images `public/og/<pair>.jpg` servaient seulement au partage (`og:image`). Elles s'affichent maintenant en haut de chaque article (1200×630) et sur les cartes de l'accueil, de la liste et des articles liés. Le champ `image` n'est pas nécessaire : le chemin vient du champ `pair`.
+- **Filigrane retiré** : les 14 images portaient « I am Sorry !!!!! » dans le coin bas gauche. Zone x 0-165, y 572-626 remplie par interpolation verticale du fond (le coin est uni). Format 1200×630 conservé. Vérifié : plus aucun pixel de texte dans le coin, et l'image en ligne est identique à la version corrigée.
+- **Sommaire** : encadré cliquable avant le texte dès que l'article a 3 titres de section (`h2`) ou plus. Construit automatiquement (ancres `#section-…`). 11 entrées sur l'article hiver.
+- **Signature** : « Écrit par Marc P., créateur de BatLife. » en bas de chaque article (version anglaise : « Written by Marc P., creator of BatLife. »).
+- **Accueil par langue** : les 3 « Derniers articles » sont ceux de la langue du visiteur. Un lien « English articles → » (ou « Articles en français → ») mène à `/articles?lang=en` (ou `?lang=fr`), que la liste lit au premier affichage.
+- **Vérifié en ligne** le 19/12/2026 : article hiver avec sommaire et image, accueil avec lien « English articles → », liste avec les 14 images, sitemap à 30 URL.
 
 ---
 
@@ -84,29 +96,29 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ### Priorité haute
 
-3. **Committer et déployer la simplification de la synchronisation de langue.** Fichiers concernés : `src/pages/Blog.jsx`, `src/pages/Home.jsx`.
+3. Rien d'urgent. Les deux commits en attente (`9c8b67a` et `508fdfe`) sont poussés et déployés.
 
 ### Priorité moyenne
 
 4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
-   - Google Search Console : renvoyez `sitemap.xml` et demandez l'indexation des deux pages du tutoriel (leurs balises `hreflang` ont changé).
+   - Google Search Console : renvoyez `sitemap.xml` (30 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
 ### Priorité basse (confort de lecture, pas urgent)
 
 5. Une **date de mise à jour** par article (`dateModified`) quand vous modifiez un texte, plutôt que la date de publication seule.
-6. Un **encadré « à propos »** en bas d'article : qui écrit, pourquoi on peut faire confiance au contenu. Google et les lecteurs y sont sensibles pour un sujet santé/sécurité.
-7. Un **sommaire** cliquable sur les articles longs (hivernage, reset BMS, durée de vie).
+6. Une **page « À propos »** (qui écrit, pourquoi faire confiance au contenu). La ligne de signature en bas d'article est faite ; la page courte reste à écrire et à ajouter au pré-rendu.
+7. Une **page « Guide complet »** qui range les sujets dans l'ordre (comprendre le SoH → hivernage → calibration → achat).
 8. Un **README** court dans le dépôt : comment ajouter un article, comment lancer le build.
 
 ---
 
 ## 3. État actuel du dossier
 
-- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil).
-- Changements non commités : simplification de la synchronisation de langue dans `src/pages/Blog.jsx` et `src/pages/Home.jsx` (suppression de `?lang=en` et de l'effet au montage).
+- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images).
+- Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
 - `dist/` est reconstruit avec ces changements (30 pages, 28 articles).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
