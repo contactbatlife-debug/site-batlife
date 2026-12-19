@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 
@@ -19,8 +20,12 @@ const LANGS = [
 
 export default function Blog({ uiLang = "fr", onChangeLang }) {
   const [query, setQuery] = useState("");
-  // Langue de départ : celle de l'application ; les filtres la mettent à jour.
-  const [lang, setLang] = useState(uiLang === "en" ? "en" : "all");
+  // Langue de départ : le paramètre ?lang=fr|en (lien depuis l'accueil), sinon celle de l'application.
+  // Les filtres la mettent ensuite à jour.
+  const { search } = useLocation();
+  const langParam = new URLSearchParams(search).get("lang");
+  const startLang = langParam === "en" || langParam === "fr" ? langParam : null;
+  const [lang, setLang] = useState(startLang || (uiLang === "en" ? "en" : "all"));
   const [category, setCategory] = useState(null); // null = tous les thèmes
 
   const isEn = lang === "en";

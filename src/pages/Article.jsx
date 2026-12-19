@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import articles, { articlesBySlug } from "../data/articles";
 import ArticleCard, { formatDate } from "../components/ArticleCard";
 import VideoEmbed from "../components/VideoEmbed";
+import { coverFor } from "../lib/seo";
 
 // Transforme les liens internes au format [texte](/slug) en vrais liens.
 function renderText(text) {
@@ -65,10 +66,10 @@ const CTA_BY_PAIR = {
   },
 };
 
-function Block({ block }) {
+function Block({ block, id }) {
   switch (block.type) {
     case "h2":
-      return <h2 className="text-lg font-bold mt-8 mb-3" style={{ color: "var(--text-primary)" }}>{block.text}</h2>;
+      return <h2 id={id} className="text-lg font-bold mt-8 mb-3 scroll-mt-24" style={{ color: "var(--text-primary)" }}>{block.text}</h2>;
     case "p":
       return <p className="text-[15px] sm:text-base leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>{renderText(block.text)}</p>;
     case "list":
@@ -193,6 +194,13 @@ export default function Article() {
 
   const url = typeof window !== "undefined" ? window.location.href : "";
 
+  // Sommaire : construit à partir des titres de section (h2) de l'article.
+  const sections = article.content
+    .map((block, i) => ({ block, id: `section-${i}` }))
+    .filter(({ block }) => block.type === "h2")
+    .map(({ block, id }) => ({ id, text: block.text }));
+  const cover = coverFor(article);
+
   const cta = CTA_BY_PAIR[article.pair]?.[article.lang] || (article.lang === "en"
     ? { title: "Ready to take care of your battery?", text: "BatLife is free, no account required, and your data stays on your device." }
     : { title: "Prêt à prendre soin de votre batterie ?", text: "BatLife est gratuit, sans compte, et vos données restent sur votre appareil." });
@@ -229,8 +237,29 @@ export default function Article() {
         </p>
       </header>
 
+      {cover && (
+        <img src={cover} alt={article.title} width="1200" height="630" decoding="async"
+          className="w-full rounded-2xl mb-8 object-cover fade-up" style={{ aspectRatio: "1200 / 630", animationDelay: "90ms" }} />
+      )}
+
+      {sections.length >= 3 && (
+        <nav aria-label={article.lang === "en" ? "Table of contents" : "Sommaire"}
+          className="rounded-2xl p-4 mb-8 fade-up" style={{ background: "var(--bg-card)", border: "var(--border-card)", animationDelay: "110ms" }}>
+          <p className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: "var(--text-label)" }}>
+            {article.lang === "en" ? "Contents" : "Sommaire"}
+          </p>
+          <ol className="space-y-1">
+            {sections.map((s) => (
+              <li key={s.id} className="text-sm leading-snug">
+                <a href={`#${s.id}`} className="hover:underline" style={{ color: "var(--accent-cyan)" }}>{s.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
       <div className="fade-up" style={{ animationDelay: "120ms" }}>
-        {article.content.map((block, i) => <Block key={i} block={block} />)}
+        {article.content.map((block, i) => <Block key={i} block={block} id={block.type === "h2" ? `section-${i}` : undefined} />)}
       </div>
 
       {/* Questions fréquentes */}
@@ -308,6 +337,13 @@ export default function Article() {
           </button>
         )}
       </div>
+
+      {/* Signature */}
+      <p className="text-sm mt-6" style={{ color: "var(--text-label)" }}>
+        {article.lang === "en"
+          ? <>Written by <strong style={{ color: "var(--text-secondary)" }}>Marc P.</strong>, creator of BatLife.</>
+          : <>Écrit par <strong style={{ color: "var(--text-secondary)" }}>Marc P.</strong>, créateur de BatLife.</>}
+      </p>
 
       {/* Articles liés */}
       {related.length > 0 && (

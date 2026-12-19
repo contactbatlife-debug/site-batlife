@@ -25,6 +25,8 @@ const T = {
     ],
     latest: "Derniers articles",
     allArticles: "Tout le blog →",
+    otherLang: "English articles →",
+    otherLangTo: "/articles?lang=en",
     privacyTitle: "🔒 Vos données restent chez vous",
     privacyText: "BatLife fonctionne entièrement en local sur votre appareil. Aucun compte, aucun tracking, aucun serveur. Vous pouvez exporter une sauvegarde JSON ou CSV à tout moment pour changer d'appareil en toute sérénité.",
   },
@@ -46,6 +48,8 @@ const T = {
     ],
     latest: "Latest articles",
     allArticles: "All articles →",
+    otherLang: "Articles en français →",
+    otherLangTo: "/articles?lang=fr",
     privacyTitle: "🔒 Your data stays with you",
     privacyText: "BatLife runs entirely on your device. No account, no tracking, no server. You can export a JSON or CSV backup at any time to switch devices with peace of mind.",
   },
@@ -77,7 +81,11 @@ function BatteryHero({ label }) {
 export default function Home({ uiLang = "fr" }) {
   const isEn = uiLang === "en";
   const t = T[isEn ? "en" : "fr"];
-  const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  // Derniers articles dans la langue du visiteur : pas de doublon FR/EN sur l'accueil.
+  const latest = articles
+    .filter(a => a.lang === (isEn ? "en" : "fr"))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
 
   // La page d'accueil existe en une seule URL : la langue choisie s'applique au document.
   useEffect(() => {
@@ -152,7 +160,10 @@ export default function Home({ uiLang = "fr" }) {
       <section>
         <div className="flex items-center justify-between mb-4 fade-up">
           <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>{t.latest}</h2>
-          <Link to="/articles" className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
+          <div className="flex items-center gap-4 text-sm font-semibold">
+            <Link to={t.otherLangTo} className="hover:underline" style={{ color: "var(--text-label)" }}>{t.otherLang}</Link>
+            <Link to="/articles" style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
+          </div>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {latest.map((a, i) => <ArticleCard key={a.slug} article={a} delay={i * 60} />)}

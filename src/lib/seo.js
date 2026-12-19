@@ -19,6 +19,10 @@ export const SITE = {
 
 const abs = (p) => new URL(p, SITE.url).href;
 
+// Image de couverture d'un article : champ `image` sinon image du sujet (`pair`).
+export const coverFor = (article) =>
+  article?.image || (article?.pair ? `/og/${article.pair}.jpg` : null);
+
 // Correspondance entre les slugs des langues d'un même article, déduite du champ `pair`.
 // Utilisée ici (hreflang) et par LanguageSwitcher : rien à maintenir à la main.
 export const slugTranslations = (() => {
@@ -124,7 +128,7 @@ export function headForRoute(pathname) {
     }
 
     // Image de partage : déduite du sujet (`pair`), avec possibilité de la surcharger par `image`.
-    const image = article.image || (article.pair ? `/og/${article.pair}.jpg` : SITE.defaultImage);
+    const image = coverFor(article) || SITE.defaultImage;
     const articleNode = {
       "@type": "Article",
       headline: article.title,
