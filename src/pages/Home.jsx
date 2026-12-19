@@ -25,6 +25,9 @@ const T = {
     ],
     latest: "Derniers articles",
     allArticles: "Tout le blog →",
+    guideTitle: "Vous débutez ?",
+    guideText: "Le guide complet range les 14 sujets dans l'ordre : comprendre, entretenir, acheter, utiliser l'app.",
+    guideLink: "Ouvrir le guide complet →",
     otherLang: "English articles →",
     otherLangTo: "/articles?lang=en",
     privacyTitle: "🔒 Vos données restent chez vous",
@@ -48,6 +51,9 @@ const T = {
     ],
     latest: "Latest articles",
     allArticles: "All articles →",
+    guideTitle: "New here?",
+    guideText: "The complete guide puts the 14 topics in order: understand, care, buy, use the app.",
+    guideLink: "Open the complete guide →",
     otherLang: "Articles en français →",
     otherLangTo: "/articles?lang=fr",
     privacyTitle: "🔒 Your data stays with you",
@@ -137,6 +143,13 @@ export default function Home({ uiLang = "fr" }) {
             <p className="text-xs mt-1" style={{ color: "var(--text-label)" }}>{t.stats[i]}</p>
           </div>
         ))}
+      </section>
+
+      {/* Lien vers le guide complet */}
+      <section className="rounded-2xl p-5 fade-up" style={{ background: "rgba(56,189,248,0.08)", border: "0.5px solid rgba(56,189,248,0.3)" }}>
+        <h2 className="text-base font-bold mb-1" style={{ color: "var(--text-primary)" }}>{t.guideTitle}</h2>
+        <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--text-secondary)" }}>{t.guideText}</p>
+        <Link to="/guide" className="text-sm font-semibold underline underline-offset-2" style={{ color: "var(--accent-cyan)" }}>{t.guideLink}</Link>
       </section>
 
       {/* Fonctionnalités */}
