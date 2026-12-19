@@ -3,9 +3,12 @@ import { Routes, Route, useLocation, Link } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SEO from "./components/SEO";
+import { articlesBySlug } from "./data/articles";
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import Article from "./pages/Article";
+import Guide from "./pages/Guide";
+import About from "./pages/About";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -51,6 +54,12 @@ export default function App() {
   }, []);
   const toggleLang = useCallback(() => changeLang(uiLang === "en" ? "fr" : "en"), [uiLang, changeLang]);
 
+  // Langue de l'interface pour le menu et le pied de page :
+  // un article anglais affiche un menu et un pied de page en anglais, même si l'interface est en français.
+  const { pathname } = useLocation();
+  const currentArticle = articlesBySlug.get(pathname.replace(/^\/+/, ""));
+  const viewLang = currentArticle?.lang === "en" || currentArticle?.lang === "fr" ? currentArticle.lang : uiLang;
+
   return (
     <div className="min-h-screen flex flex-col relative">
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -63,16 +72,18 @@ export default function App() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold" style={{ background: "#0a1830", color: "var(--accent-cyan)", border: "1px solid var(--accent-cyan)" }}>
         Aller au contenu <span lang="en">/ Skip to content</span>
       </a>
-      <Navbar uiLang={uiLang} onToggleLang={toggleLang} />
+      <Navbar uiLang={viewLang} onToggleLang={toggleLang} />
       <main id="contenu" tabIndex={-1} className="relative flex-1 w-full max-w-3xl mx-auto px-4 pt-8">
         <Routes>
           <Route path="/" element={<Home uiLang={uiLang} />} />
           <Route path="/articles" element={<Blog uiLang={uiLang} onChangeLang={changeLang} />} />
+          <Route path="/guide" element={<Guide uiLang={viewLang} />} />
+          <Route path="/a-propos" element={<About uiLang={viewLang} />} />
           <Route path="/:slug" element={<Article />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer uiLang={uiLang} />
+      <Footer uiLang={viewLang} />
     </div>
   );
 }

@@ -34,6 +34,13 @@ export default function Blog({ uiLang = "fr", onChangeLang }) {
     document.documentElement.lang = isEn ? "en" : "fr";
   }, [isEn]);
 
+  // Arrivée par un lien /articles?lang=en|fr : l'interface (menu, pied de page) prend aussi cette langue.
+  useEffect(() => {
+    if (startLang) onChangeLang?.(startLang);
+    // une seule fois, au montage
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const pickLang = (key) => {
     setLang(key);
     setCategory(null);

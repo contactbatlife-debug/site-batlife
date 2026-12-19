@@ -4,8 +4,9 @@ import LanguageSwitcher from "./LanguageSwitcher";
 export default function Navbar({ uiLang = "fr", onToggleLang }) {
   const { pathname } = useLocation();
   const isEn = uiLang === "en";
-  // Sur l'accueil, le bouton change la langue de l'interface. Sur un article, LanguageSwitcher mène à la version traduite.
-  const showUiToggle = pathname === "/";
+  // Sur l'accueil, le guide et la page À propos, le bouton change la langue de l'interface.
+  // Sur un article, LanguageSwitcher mène à la version traduite.
+  const showUiToggle = ["/", "/guide", "/a-propos"].includes(pathname);
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md"

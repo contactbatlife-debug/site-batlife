@@ -102,6 +102,47 @@ export function headForRoute(pathname) {
     };
   }
 
+  // 2b. Page « Guide complet »
+  if (path === "/guide") {
+    const title = `Guide complet de la batterie VAE | ${SITE.name}`;
+    const description =
+      "Le guide complet : comprendre le SoH, l'hivernage, la calibration, vérifier une batterie d'occasion, utiliser BatLife. Tous les articles dans l'ordre.";
+    return {
+      ...base,
+      title,
+      description,
+      jsonld: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Guide complet de la batterie VAE",
+        url: canonical,
+        description,
+        inLanguage: "fr-FR",
+      },
+    };
+  }
+
+  // 2c. Page « À propos »
+  if (path === "/a-propos") {
+    const title = `À propos | ${SITE.name}`;
+    const description =
+      "Qui écrit sur le blog BatLife : Marc P., créateur de l'application. Un blog gratuit, sans publicité et sans collecte de données.";
+    return {
+      ...base,
+      title,
+      description,
+      jsonld: {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        name: title,
+        url: canonical,
+        description,
+        inLanguage: "fr-FR",
+        mainEntity: { "@type": "Organization", name: SITE.name, url: abs("/") },
+      },
+    };
+  }
+
   // 3. Page d'article individuel
   const slug = path.startsWith("/") ? path.substring(1) : path;
   const article = articlesBySlug.get(slug);

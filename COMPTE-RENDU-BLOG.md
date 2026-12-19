@@ -8,7 +8,7 @@
 >
 > Mise à jour du 16/12/2026 : 14 paires d'articles (28 pages), FAQ avec données structurées, image de partage par article, CTA adapté au sujet, accessibilité Lighthouse à 100, sélecteur de langue FR/EN sur l'accueil synchronisé avec le blog.
 >
-> Mise à jour du 19/12/2026 : images de couverture affichées dans les articles et sur les cartes, filigrane retiré des 14 images, sommaire cliquable dans les articles longs, signature de l'auteur en fin d'article, accueil qui montre les 3 derniers articles dans la langue du visiteur avec un lien vers l'autre langue.
+> Mise à jour du 19/12/2026 : images de couverture affichées dans les articles et sur les cartes, filigrane retiré des 14 images, sommaire cliquable dans les articles longs, signature de l'auteur en fin d'article, accueil qui montre les 3 derniers articles dans la langue du visiteur avec un lien vers l'autre langue, page « Guide complet » (`/guide`), page « À propos » (`/a-propos`), liens « Pour aller plus loin » en fin d'article, menu et pied de page en anglais sur les pages anglaises, texte alternatif sur toutes les images.
 
 # 1. Stack technique
 
@@ -25,7 +25,7 @@
 - **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD : `Article` sur chaque article, `FAQPage` en plus quand l'article a des questions fréquentes, et `Blog` avec la liste des sujets sur la page `/articles`.
 - **Images de partage et de couverture :** une image 1200×630 par sujet dans `public/og/` (14 JPEG), reprise dans `og:image` et le JSON-LD. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`). La même image s'affiche désormais **dans la page** : en tête de chaque article et sur les cartes de l'accueil, de la liste et des articles liés. Le filigrane « I am Sorry !!!!! » qui se trouvait dans le coin bas gauche des 14 images a été retiré (zone x 0-165, y 572-626 remplie par interpolation verticale du fond ; format 1200×630 conservé).
 - **CSS intégré :** au build, la feuille de style est insérée dans le HTML ; plus de fichier CSS qui bloque l'affichage.
-- **Fichiers automatiques :** `sitemap.xml` (30 URL : accueil, `/articles` et 28 articles) et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
+- **Fichiers automatiques :** `sitemap.xml` (32 URL : accueil, `/articles`, `/guide`, `/a-propos` et 28 articles) et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
 - **Search Console :** sitemap soumis et URLs inspectées pour accélérer la réindexation.
 - **Bilingue :** balises `hreflang` en place sur les **14 paires** d'articles (28 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
 - **Page 404 :** vérifié en ligne, une URL inexistante renvoie un vrai code 404 avec la page « Page introuvable » (pas une page vide en 200).
@@ -37,6 +37,10 @@
 - **Confort de lecture :** barre de progression en haut de page, estimation du temps de lecture, texte à 15 px sur mobile et 16 px sur ordinateur.
 - **Sommaire :** dans tout article qui a au moins 3 titres de section (`h2`), un encadré « Sommaire » cliquable (ou « Contents » en anglais) s'affiche avant le texte. Chaque entrée mène à son titre (ancres `#section-…`). Il est construit automatiquement à partir des titres : rien à saisir dans l'article.
 - **Signature :** chaque article se termine par « Écrit par Marc P., créateur de BatLife. » (en anglais : « Written by Marc P., creator of BatLife. »).
+- **Pages « Guide complet » et « À propos » :** `/guide` range les 14 sujets dans l'ordre de lecture (comprendre, entretenir, acheter, utiliser l'app) ; `/a-propos` présente l'auteur, ce que le blog n'est pas, la gratuité et l'adresse de contact. Les deux pages existent en FR et en EN, avec le bouton 🌐 du menu (même langue mémorisée que l'accueil).
+- **Liens entre articles :** un encadré « Pour aller plus loin » (ou « Go further ») en fin de texte, avant la FAQ, donne 3 liens vers les sujets voisins, dans la langue de l'article. Choix des voisins dans `src/data/guide.js` (`RELATED_PAIRS`).
+- **Texte alternatif des images :** une phrase par sujet et par langue dans `src/data/imageAlts.js`, utilisée en tête d'article et sur les cartes. Les lecteurs d'écran et Google Images disposent donc d'une description.
+- **Menu et pied de page sur les pages anglaises :** la langue du menu, du bouton « Ouvrir l'app » / « Open app » et du pied de page suit celle de l'article affiché (`src/App.jsx`, `viewLang`). Un article anglais est en anglais de haut en bas, même si l'interface est en français.
 - **Partage :** boutons LinkedIn, copie du lien et partage natif mobile (Web Share API).
 - **Composants riches :** encadrés « Astuce » (vert) et « Attention » (orange), intégration YouTube via `VideoEmbed`, intégration Instagram via un bloc `{ type: "instagram" }`. Le script Instagram ne se charge que sur les pages qui en contiennent un ; un titre (« Publication Instagram » / « Instagram post ») est ajouté au cadre après son chargement.
 - **Questions fréquentes :** 2 à 4 questions/réponses par article, affichées en fin d'article sous « Questions fréquentes » (titres `h3`), et déclarées en `FAQPage` pour Google.
@@ -49,7 +53,7 @@
 
 # 4. Contenu publié
 
-**14 paires**, toutes en français et en anglais, soit **28 pages** (30 pages générées avec l'accueil et la liste).
+**14 paires**, toutes en français et en anglais, soit **28 pages** (32 pages générées avec l'accueil, la liste, le guide et la page À propos).
 
 1. Batterie qui se décharge toute seule
 2. Durée de vie d'une batterie VAE
@@ -141,6 +145,7 @@ Ce que le code envoie déjà :
 - **15/12/2026 :** préparation puis activation de la mesure Umami (identifiant public dans le code) et des événements `app_click` ; fichiers temporaires `.wrangler/` ignorés ; contrastes et niveaux de titres corrigés ; index des slugs ; skill React ajouté.
 - **16/12/2026 :** titre ajouté au cadre Instagram ; FAQ sur tous les articles et données `FAQPage` ; 2 nouveaux sujets FR/EN (prix, tension) ; liens internes dans le texte ; 14 images de partage JPEG en 1200×630 ; CTA par sujet ; lien d'évitement ; CSS intégré ; traductions de slugs déduites du champ `pair` ; sélecteur de langue FR/EN sur l'accueil, synchronisé avec le filtre de langue du blog.
 - **19/12/2026 :** images de couverture affichées dans les articles et les cartes ; filigrane retiré des 14 images `/og` ; sommaire cliquable dans les articles de 3 sections ou plus ; signature « Écrit par Marc P., créateur de BatLife » ; accueil en français par défaut avec lien « English articles → » et filtre `?lang=` ; mise en ligne vérifiée sur blog.batlife.app (sommaire, image, lien).
+- **19/12/2026 (suite) :** menu et pied de page en anglais sur les articles et les listes anglaises ; texte alternatif sur les 14 images ; page `/guide` ; page `/a-propos` ; encadré « Pour aller plus loin » avec 3 liens par article ; liens Guide / À propos / Articles dans le pied de page ; 32 pages + sitemap à 32 URL.
 
 # 9. Feuille de route
 

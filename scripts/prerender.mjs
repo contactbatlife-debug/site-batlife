@@ -92,7 +92,7 @@ const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
 // ✅ Correction : /articles et /:slug (plus de /blog/)
 // ✅ Routes avec le préfixe /fr/
 // ✅ Retour à la normale : routes à la racine
-const routes = ["/", "/articles", ...articles.map((a) => `/${a.slug}`)];
+const routes = ["/", "/articles", "/guide", "/a-propos", ...articles.map((a) => `/${a.slug}`)];
 for (const route of routes) {
   const head = headForRoute(route);
   const html = fillTemplate(template, head, render(route));
@@ -144,6 +144,8 @@ const lastmod = sorted[0].date;
 const urls = [
   { loc: `${SITE.url}/`, lastmod, priority: "1.0" },
   { loc: `${SITE.url}/articles`, lastmod, priority: "0.9" },
+  { loc: `${SITE.url}/guide`, lastmod, priority: "0.9" },
+  { loc: `${SITE.url}/a-propos`, lastmod, priority: "0.5" },
   ...sorted.map((a) => ({ loc: `${SITE.url}/${a.slug}`, lastmod: a.date, priority: "0.8" })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

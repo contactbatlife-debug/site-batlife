@@ -4,6 +4,8 @@ import articles, { articlesBySlug } from "../data/articles";
 import ArticleCard, { formatDate } from "../components/ArticleCard";
 import VideoEmbed from "../components/VideoEmbed";
 import { coverFor } from "../lib/seo";
+import { imageAlt } from "../data/imageAlts";
+import { relatedFor } from "../data/guide";
 
 // Transforme les liens internes au format [texte](/slug) en vrais liens.
 function renderText(text) {
@@ -238,7 +240,7 @@ export default function Article() {
       </header>
 
       {cover && (
-        <img src={cover} alt={article.title} width="1200" height="630" decoding="async"
+        <img src={cover} alt={imageAlt(article)} width="1200" height="630" decoding="async"
           className="w-full rounded-2xl mb-8 object-cover fade-up" style={{ aspectRatio: "1200 / 630", animationDelay: "90ms" }} />
       )}
 
@@ -261,6 +263,24 @@ export default function Article() {
       <div className="fade-up" style={{ animationDelay: "120ms" }}>
         {article.content.map((block, i) => <Block key={i} block={block} id={block.type === "h2" ? `section-${i}` : undefined} />)}
       </div>
+
+      {/* Liens vers les guides voisins */}
+      {relatedFor(article).length > 0 && (
+        <aside className="rounded-xl p-4 mb-8 fade-up" style={{ background: "rgba(56,189,248,0.06)", border: "0.5px solid rgba(56,189,248,0.25)" }}>
+          <p className="text-sm font-bold mb-2" style={{ color: "var(--text-primary)" }}>
+            {article.lang === "en" ? "Go further" : "Pour aller plus loin"}
+          </p>
+          <ul className="space-y-1.5">
+            {relatedFor(article).map((a) => (
+              <li key={a.slug} className="text-[15px] leading-snug">
+                <Link to={`/${a.slug}`} className="underline underline-offset-2" style={{ color: "var(--accent-cyan)" }}>
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       {/* Questions fréquentes */}
       {article.faq?.length > 0 && (

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Footer({ uiLang = "fr" }) {
   const isEn = uiLang === "en";
   return (
@@ -20,7 +22,13 @@ export default function Footer({ uiLang = "fr" }) {
         </p>
       </div>
 
-      <div className="flex items-center justify-center gap-5 mb-4 text-sm">
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-2 text-sm">
+        <Link to="/guide" style={{ color: "var(--accent-cyan)" }}>{isEn ? "Guide" : "Guide"}</Link>
+        <Link to="/a-propos" style={{ color: "var(--accent-cyan)" }}>{isEn ? "About" : "À propos"}</Link>
+        <Link to="/articles" style={{ color: "var(--accent-cyan)" }}>{isEn ? "Articles" : "Articles"}</Link>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4 text-sm">
         <a href="https://play.google.com/store/apps/details?id=app.batlife.twa" target="_blank" rel="noopener noreferrer" data-umami-event="app_click" data-umami-event-placement="footer_play_store" style={{ color: "var(--accent-cyan)" }}>Play Store</a>
         <a href="https://linktr.ee/batlife.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-green)" }}>Linktree</a>
         <a href="https://www.instagram.com/batlife.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-purple)" }}>Instagram</a>

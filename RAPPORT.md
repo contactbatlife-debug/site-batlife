@@ -9,7 +9,7 @@ Mis à jour le 19 décembre 2026 : les lots accessibilité, contenu, images, som
 
 - **Accessibilité (déployée)** : contrastes corrigés (`--text-secondary`, `--text-label`, `--accent-purple`), niveau de titre des cartes d'articles (`h2` sur `/articles`), titre ajouté au cadre Instagram. Lighthouse accessibilité : 100/100 sur l'accueil, `/articles`, un article FR, un article EN et les deux tutoriels Instagram.
 - **FAQ** : 2 à 4 questions/réponses par article, affichées en fin d'article (titres `h3`) et déclarées aux moteurs dans les données structurées `FAQPage`.
-- **Nouveaux articles** : 2 paires FR/EN (prix d'une batterie de remplacement ; tension 36 V, 48 V, 52 V). Total : 14 paires, 28 articles, 30 pages générées.
+- **Nouveaux articles** : 2 paires FR/EN (prix d'une batterie de remplacement ; tension 36 V, 48 V, 52 V). Total : 14 paires, 28 articles (32 pages générées avec l'accueil, la liste, le guide et la page À propos).
 - **Images de partage** : une image par sujet dans `public/og/` (14 JPEG 1200×630, 15 à 38 Ko chacun, 320 Ko au total), utilisée dans `og:image`. Le champ `image` par article est supprimé : le chemin est déduit du champ `pair`.
 - **Liens internes dans le texte** : syntaxe `[texte](/slug)` rendue en vrais liens.
 - **CTA par sujet** : texte adapté au thème de l'article, lien vers le guide d'installation, événement `app_click` enrichi de `topic`.
@@ -29,6 +29,12 @@ Mis à jour le 19 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Signature** : « Écrit par Marc P., créateur de BatLife. » en bas de chaque article (version anglaise : « Written by Marc P., creator of BatLife. »).
 - **Accueil par langue** : les 3 « Derniers articles » sont ceux de la langue du visiteur. Un lien « English articles → » (ou « Articles en français → ») mène à `/articles?lang=en` (ou `?lang=fr`), que la liste lit au premier affichage.
 - **Vérifié en ligne** le 19/12/2026 : article hiver avec sommaire et image, accueil avec lien « English articles → », liste avec les 14 images, sitemap à 30 URL.
+- **Menu et pied de page en anglais** : la langue du menu (bouton « Open app »), du pied de page et de la phrase de compatibilité suit celle de l'article affiché (`viewLang` dans `src/App.jsx`). Sur `/articles?lang=en`, la liste transmet aussi la langue à l'interface (`onChangeLang`). Un article anglais est en anglais de haut en bas, même si l'interface est en français.
+- **Texte alternatif des images** : `src/data/imageAlts.js` donne une phrase par sujet et par langue (14 × 2), utilisée par la carte et par l'en-tête d'article. Plus aucun `alt=""` dans les pages.
+- **Page « Guide complet »** (`/guide`) : les 14 sujets rangés en 4 sections (comprendre, entretenir, acheter, utiliser l'app), en FR et EN. Plan dans `src/data/guide.js` (`GUIDE_SECTIONS`).
+- **Page « À propos »** (`/a-propos`) : qui écrit (Marc P., créateur de BatLife), ce que le blog n'est pas, gratuité et absence de collecte, adresse de contact. En FR et EN.
+- **Liens entre articles** : encadré « Pour aller plus loin » / « Go further » avant la FAQ, 3 liens vers des sujets voisins dans la langue de l'article (`RELATED_PAIRS` dans `src/data/guide.js`).
+- **Liens dans le pied de page** : Guide, À propos, Articles. **SEO** : `/guide` et `/a-propos` pré-rendues, titre et description propres, JSON-LD `CollectionPage` et `AboutPage` ; sitemap à 32 URL. Build : 32 pages.
 
 ---
 
@@ -109,9 +115,10 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ### Priorité basse (confort de lecture, pas urgent)
 
 5. Une **date de mise à jour** par article (`dateModified`) quand vous modifiez un texte, plutôt que la date de publication seule.
-6. Une **page « À propos »** (qui écrit, pourquoi faire confiance au contenu). La ligne de signature en bas d'article est faite ; la page courte reste à écrire et à ajouter au pré-rendu.
-7. Une **page « Guide complet »** qui range les sujets dans l'ordre (comprendre le SoH → hivernage → calibration → achat).
-8. Un **README** court dans le dépôt : comment ajouter un article, comment lancer le build.
+6. ~~Page « À propos »~~ : faite le 19/12 (`/a-propos`).
+7. ~~Page « Guide complet »~~ : faite le 19/12 (`/guide`).
+8. ~~Liens dans le texte~~ : remplacés par un encadré « Pour aller plus loin » de 3 liens par article (19/12). Si vous voulez en plus des liens dans les phrases, c'est du travail de rédaction article par article.
+9. Un **README** court dans le dépôt : comment ajouter un article, comment lancer le build.
 
 ---
 
@@ -120,5 +127,5 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 - Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images).
 - Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec ces changements (30 pages, 28 articles).
+- `dist/` est reconstruit avec ces changements (32 pages, 28 articles, `/guide`, `/a-propos`).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
