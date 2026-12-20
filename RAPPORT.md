@@ -28,13 +28,13 @@ Mis à jour le 20 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Sommaire** : encadré cliquable avant le texte dès que l'article a 3 titres de section (`h2`) ou plus. Construit automatiquement (ancres `#section-…`). 11 entrées sur l'article hiver.
 - **Signature** : « Écrit par Marc P., créateur de BatLife. » en bas de chaque article (version anglaise : « Written by Marc P., creator of BatLife. »).
 - **Accueil par langue** : les 3 « Derniers articles » sont ceux de la langue du visiteur. Un lien « English articles → » (ou « Articles en français → ») mène à `/articles?lang=en` (ou `?lang=fr`), que la liste lit au premier affichage.
-- **Vérifié en ligne** le 19/12/2026 : article hiver avec sommaire et image, accueil avec lien « English articles → », liste avec les 14 images. Sitemap : 32 URL (28 articles, accueil, `/articles`, `/guide`, `/a-propos`).
+- **Vérifié en ligne** le 19/12/2026 : article hiver avec sommaire et image, accueil avec lien « English articles → », liste avec les 14 images. Sitemap : 34 URL (28 articles, accueil, `/articles`, `/guide` et `/a-propos` en FR et EN).
 - **Menu et pied de page en anglais** : la langue du menu (bouton « Open app »), du pied de page et de la phrase de compatibilité suit celle de l'article affiché (`viewLang` dans `src/App.jsx`). Un article anglais est en anglais de haut en bas, même si l'interface est en français. Sur `/articles`, `/guide` et `/a-propos`, la langue suit l'adresse (voir la mise à jour du 20 décembre 2026).
 - **Texte alternatif des images** : `src/data/imageAlts.js` donne une phrase par sujet et par langue (14 × 2), utilisée par la carte et par l'en-tête d'article. Plus aucun `alt=""` dans les pages.
 - **Page « Guide complet »** (`/guide`) : les 14 sujets rangés en 4 sections (comprendre, entretenir, acheter, utiliser l'app), en FR et EN. Plan dans `src/data/guide.js` (`GUIDE_SECTIONS`).
 - **Page « À propos »** (`/a-propos`) : qui écrit (Marc P., créateur de BatLife), ce que le blog n'est pas, gratuité et absence de collecte, adresse de contact. En FR et EN.
 - **Liens entre articles** : encadré « Pour aller plus loin » / « Go further » avant la FAQ, 3 liens vers des sujets voisins dans la langue de l'article (`RELATED_PAIRS` dans `src/data/guide.js`).
-- **Liens dans le pied de page** : Guide, À propos, Articles. **SEO** : `/guide` et `/a-propos` pré-rendues, titre et description propres, JSON-LD `CollectionPage` et `AboutPage` ; sitemap à 32 URL. Build : 32 pages.
+- **Liens dans le pied de page** : Guide, À propos, Articles. **SEO** : `/guide` et `/a-propos` pré-rendues, titre et description propres, JSON-LD `CollectionPage` et `AboutPage` ; sitemap à 34 URL. Build : 32 pages.
 
 ---
 
@@ -47,7 +47,8 @@ Mis à jour le 20 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Limite** : le HTML statique de `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` reste celui du français. Le titre et la langue basculent par JavaScript. Google exécute le JavaScript, mais les robots de partage lisent le titre français pour ces liens.
 - **Images OG sans filigrane** : les 14 images `public/og/*.jpg` ont été refaites dans Photoshop par vous (texte « I am Sorry !!!!! » du coin bas gauche retiré). Mêmes noms, format 1200 × 630, poids plus lourd qu'avant (réglage de qualité Photoshop). Commit `d78786f`.
 - **Commits** : `d78786f` (images) et `a885845` (langue), poussés sur `main` et déployés.
-- **Vérifié en ligne** le 20/12/2026 : `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` en anglais (titre, `lang`, `og:locale`, canonique, liens) ; `/articles`, `/guide`, `/a-propos` en français avec `hreflang` sur les deux dernières ; clic 🌐 sur `/articles?lang=en` → `/articles` en français, sans `localStorage` ; images `/og/` en ligne identiques aux images du PC ; sitemap à 32 URL.
+- **Vérifié en ligne** le 20/12/2026 : `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` en anglais (titre, `lang`, `og:locale`, canonique, liens) ; `/articles`, `/guide`, `/a-propos` en français avec `hreflang` sur les deux dernières ; clic 🌐 sur `/articles?lang=en` → `/articles` en français, sans `localStorage` ; images `/og/` en ligne identiques aux images du PC.
+- **Sitemap bilingue** : `scripts/prerender.mjs` ajoute `/guide?lang=en` et `/a-propos?lang=en`. Les quatre pages bilingues (`/guide` et `/a-propos`, en FR et EN) portent les trois balises `xhtml:link hreflang` (fr, en, x-default). Sitemap à 34 URL (32 + 2). Vérifié après build : XML valide, 34 `<url>`, 12 balises `xhtml:link`.
 
 ---
 
@@ -121,7 +122,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
-   - Google Search Console : renvoyez `sitemap.xml` (32 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
+   - Google Search Console : renvoyez `sitemap.xml` (34 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
@@ -140,5 +141,5 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 - Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images par interpolation), `33fc07c` (encadré « Vous débutez ? » sur l'accueil), `2f58301` (liste FR par défaut, date de mise à jour, liens dans l'article hiver), `436ec49` (images remplacées, filigrane revenu), `56b4d96`, `a5e2bb3` (corrections du 19/12), `5d757e2` (README court), `d78786f` (filigrane retiré des 14 images dans Photoshop), `a885845` (langue de `/articles`, `/guide` et `/a-propos` pilotée par l'adresse).
 - Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec ces changements (32 pages, 28 articles, `/guide`, `/a-propos`, sitemap à 32 URL).
+- `dist/` est reconstruit avec ces changements (32 pages, 28 articles, `/guide`, `/a-propos`, sitemap à 34 URL).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.

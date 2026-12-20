@@ -144,16 +144,40 @@ console.log("  ✔ flux RSS                                   → dist/rss.xml")
 
 // --- Sitemap --------------------------------------------------
 const lastmod = sorted[0].date;
+// Pages bilingues par l'adresse : FR sans paramètre, EN avec ?lang=en.
+// Chaque version porte les trois balises hreflang (fr, en, x-default).
+const langPages = [
+  { path: "/guide", priority: "0.9" },
+  { path: "/a-propos", priority: "0.5" },
+];
 const urls = [
   { loc: `${SITE.url}/`, lastmod, priority: "1.0" },
   { loc: `${SITE.url}/articles`, lastmod, priority: "0.9" },
-  { loc: `${SITE.url}/guide`, lastmod, priority: "0.9" },
-  { loc: `${SITE.url}/a-propos`, lastmod, priority: "0.5" },
+  ...langPages.flatMap((p) => {
+    const fr = `${SITE.url}${p.path}`;
+    const en = `${fr}?lang=en`;
+    const alternates = [
+      { hreflang: "fr", href: fr },
+      { hreflang: "en", href: en },
+      { hreflang: "x-default", href: fr },
+    ];
+    return [
+      { loc: fr, lastmod, priority: p.priority, alternates },
+      { loc: en, lastmod, priority: p.priority, alternates },
+    ];
+  }),
   ...sorted.map((a) => ({ loc: `${SITE.url}/${a.slug}`, lastmod: a.date, priority: "0.8" })),
 ];
+const urlXml = (u) => {
+  const links = (u.alternates || [])
+    .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`)
+    .join("");
+  if (!links) return `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`;
+  return `  <url>\n    <loc>${u.loc}</loc>${links}\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`;
+};
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(urlXml).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);

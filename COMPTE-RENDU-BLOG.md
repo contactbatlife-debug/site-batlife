@@ -25,7 +25,7 @@
 - **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD : `Article` sur chaque article, `FAQPage` en plus quand l'article a des questions fréquentes, et `Blog` avec la liste des sujets sur la page `/articles`.
 - **Images de partage et de couverture :** une image 1200×630 par sujet dans `public/og/` (14 JPEG), reprise dans `og:image` et le JSON-LD. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`). La même image s'affiche désormais **dans la page** : en tête de chaque article et sur les cartes de l'accueil, de la liste et des articles liés. Le filigrane « I am Sorry !!!!! » qui se trouvait dans le coin bas gauche des 14 images a été retiré (zone x 0-165, y 572-626 remplie par interpolation verticale du fond ; format 1200×630 conservé).
 - **CSS intégré :** au build, la feuille de style est insérée dans le HTML ; plus de fichier CSS qui bloque l'affichage.
-- **Fichiers automatiques :** `sitemap.xml` (32 URL : accueil, `/articles`, `/guide`, `/a-propos` et 28 articles) et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
+- **Fichiers automatiques :** `sitemap.xml` (34 URL : accueil, `/articles`, `/guide` et `/a-propos` en FR et EN, et 28 articles) et `rss.xml` sont générés à chaque build depuis `src/data/articles.js`.
 - **Search Console :** sitemap soumis et URLs inspectées pour accélérer la réindexation.
 - **Bilingue :** balises `hreflang` en place sur les **14 paires** d'articles (28 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
 - **Page 404 :** vérifié en ligne, une URL inexistante renvoie un vrai code 404 avec la page « Page introuvable » (pas une page vide en 200).
@@ -145,8 +145,8 @@ Ce que le code envoie déjà :
 - **15/12/2026 :** préparation puis activation de la mesure Umami (identifiant public dans le code) et des événements `app_click` ; fichiers temporaires `.wrangler/` ignorés ; contrastes et niveaux de titres corrigés ; index des slugs ; skill React ajouté.
 - **16/12/2026 :** titre ajouté au cadre Instagram ; FAQ sur tous les articles et données `FAQPage` ; 2 nouveaux sujets FR/EN (prix, tension) ; liens internes dans le texte ; 14 images de partage JPEG en 1200×630 ; CTA par sujet ; lien d'évitement ; CSS intégré ; traductions de slugs déduites du champ `pair` ; sélecteur de langue FR/EN sur l'accueil, synchronisé avec le filtre de langue du blog.
 - **19/12/2026 :** images de couverture affichées dans les articles et les cartes ; filigrane retiré des 14 images `/og` ; sommaire cliquable dans les articles de 3 sections ou plus ; signature « Écrit par Marc P., créateur de BatLife » ; accueil en français par défaut avec lien « English articles → » et filtre `?lang=` ; mise en ligne vérifiée sur blog.batlife.app (sommaire, image, lien).
-- **19/12/2026 (suite) :** menu et pied de page en anglais sur les articles et les listes anglaises ; texte alternatif sur les 14 images ; page `/guide` ; page `/a-propos` ; encadré « Pour aller plus loin » avec 3 liens par article ; liens Guide / À propos / Articles dans le pied de page ; 32 pages + sitemap à 32 URL.
-- **20/12/2026 :** images `/og` refaites sans filigrane dans Photoshop ; `/articles`, `/guide` et `/a-propos` suivent l'adresse (FR sans paramètre, EN avec `?lang=en`) : titre, description, `lang`, `og:locale`, JSON-LD et liens ; canonique de `/articles` inchangé ; bouton 🌐 sans `localStorage` sur ces pages ; mise en ligne vérifiée.
+- **19/12/2026 (suite) :** menu et pied de page en anglais sur les articles et les listes anglaises ; texte alternatif sur les 14 images ; page `/guide` ; page `/a-propos` ; encadré « Pour aller plus loin » avec 3 liens par article ; liens Guide / À propos / Articles dans le pied de page ; 32 pages + sitemap à 34 URL.
+- **20/12/2026 :** images `/og` refaites sans filigrane dans Photoshop ; `/articles`, `/guide` et `/a-propos` suivent l'adresse (FR sans paramètre, EN avec `?lang=en`) : titre, description, `lang`, `og:locale`, JSON-LD et liens ; canonique de `/articles` inchangé ; bouton 🌐 sans `localStorage` sur ces pages ; mise en ligne vérifiée ; sitemap : ajout de `/guide?lang=en` et `/a-propos?lang=en` avec les balises `hreflang` fr, en et x-default (34 URL).
 
 # 9. Feuille de route
 
@@ -154,7 +154,7 @@ Ce que le code envoie déjà :
 
 - Publier la vidéo hivernale sur les réseaux sociaux.
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
-- Renvoyer `sitemap.xml` dans Search Console (32 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
+- Renvoyer `sitemap.xml` dans Search Console (34 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
 - Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
 - Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
 
