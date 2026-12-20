@@ -6,6 +6,7 @@
 // Toute nouvelle page/route doit être décrite ici.
 // ============================================================
 import articles, { articlesBySlug } from "../data/articles.js";
+import { langParam } from "./lang.js";
 
 export const SITE = {
   name: "BatLife",
@@ -50,9 +51,16 @@ export const slugTranslations = (() => {
  * Retourne les métadonnées complètes d'une route (chemin sans origine).
  * { title, description, canonical, robots, ogType, image, publishedTime, modifiedTime, alternates, jsonld }
  */
-export function headForRoute(pathname) {
+export function headForRoute(pathname, search = "") {
   const path = pathname.replace(/\/+$/, "") || "/";
+  // Langue lue dans l'adresse (?lang=en) pour /articles, /guide et /a-propos.
+  const queryLang = langParam(search);
   const canonical = abs(path);
+  const alternatesFor = (frUrl, enUrl) => [
+    { hreflang: "fr", href: frUrl },
+    { hreflang: "en", href: enUrl },
+    { hreflang: "x-default", href: frUrl },
+  ];
 
   const base = {
     title: SITE.defaultTitle,
@@ -79,22 +87,29 @@ export function headForRoute(pathname) {
   // 1. Page d'accueil
   if (path === "/") return base;
 
-  // 2. Page de liste des articles
+  // 2. Page de liste des articles — texte FR par défaut, EN avec ?lang=en.
+  // Le canonique reste /articles dans les deux cas : ?lang= n'est qu'un filtre.
   if (path === "/articles") {
-    const title = `Blog : guides batterie VAE & trottinette | ${SITE.name}`;
-    const description =
-      "Tutoriels et conseils d'entretien pour prolonger la durée de vie de votre batterie : hivernage, calibration, SoH, installation de l'app.";
+    const isEn = queryLang === "en";
+    const title = isEn
+      ? `The BatLife blog: e-bike & scooter battery guides | ${SITE.name}`
+      : `Blog : guides batterie VAE & trottinette | ${SITE.name}`;
+    const description = isEn
+      ? "Tutorials and care tips to make your e-bike or scooter battery last longer: winter storage, calibration, SoH, installing the app."
+      : "Tutoriels et conseils d'entretien pour prolonger la durée de vie de votre batterie : hivernage, calibration, SoH, installation de l'app.";
     return {
       ...base,
       title,
       description,
+      lang: isEn ? "en" : "fr",
+      ogLocale: isEn ? "en_US" : "fr_FR",
       jsonld: {
         "@context": "https://schema.org",
         "@type": "Blog",
-        name: `Le blog ${SITE.name}`,
+        name: isEn ? `The ${SITE.name} blog` : `Le blog ${SITE.name}`,
         url: canonical,
         description,
-        inLanguage: "fr-FR",
+        inLanguage: isEn ? "en-US" : "fr-FR",
         blogPost: [...articles]
           .sort((a, b) => b.date.localeCompare(a.date))
           .map((a) => ({
@@ -108,42 +123,58 @@ export function headForRoute(pathname) {
     };
   }
 
-  // 2b. Page « Guide complet »
+  // 2b. Page « Guide complet » — texte FR par défaut, EN avec ?lang=en
   if (path === "/guide") {
-    const title = `Guide complet de la batterie VAE | ${SITE.name}`;
-    const description =
-      "Le guide complet : comprendre le SoH, l'hivernage, la calibration, vérifier une batterie d'occasion, utiliser BatLife. Tous les articles dans l'ordre.";
+    const isEn = queryLang === "en";
+    const title = isEn
+      ? `The complete e-bike battery guide | ${SITE.name}`
+      : `Guide complet de la batterie VAE | ${SITE.name}`;
+    const description = isEn
+      ? "The complete guide: understanding SoH, winter storage, calibration, checking a used battery, using BatLife. Every article in order."
+      : "Le guide complet : comprendre le SoH, l'hivernage, la calibration, vérifier une batterie d'occasion, utiliser BatLife. Tous les articles dans l'ordre.";
+    const enUrl = abs("/guide?lang=en");
     return {
       ...base,
       title,
       description,
+      canonical: isEn ? enUrl : canonical,
+      lang: isEn ? "en" : "fr",
+      ogLocale: isEn ? "en_US" : "fr_FR",
+      alternates: alternatesFor(canonical, enUrl),
       jsonld: {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        name: "Guide complet de la batterie VAE",
-        url: canonical,
+        name: isEn ? "The complete e-bike battery guide" : "Guide complet de la batterie VAE",
+        url: isEn ? enUrl : canonical,
         description,
-        inLanguage: "fr-FR",
+        inLanguage: isEn ? "en-US" : "fr-FR",
       },
     };
   }
 
-  // 2c. Page « À propos »
+  // 2c. Page « À propos » — texte FR par défaut, EN avec ?lang=en
   if (path === "/a-propos") {
-    const title = `À propos | ${SITE.name}`;
-    const description =
-      "Qui écrit sur le blog BatLife : Marc P., créateur de l'application. Un blog gratuit, sans publicité et sans collecte de données.";
+    const isEn = queryLang === "en";
+    const title = isEn ? `About BatLife | ${SITE.name}` : `À propos | ${SITE.name}`;
+    const description = isEn
+      ? "Who writes the BatLife blog: Marc P., creator of the app. A free blog, with no ads and no data collection."
+      : "Qui écrit sur le blog BatLife : Marc P., créateur de l'application. Un blog gratuit, sans publicité et sans collecte de données.";
+    const enUrl = abs("/a-propos?lang=en");
     return {
       ...base,
       title,
       description,
+      canonical: isEn ? enUrl : canonical,
+      lang: isEn ? "en" : "fr",
+      ogLocale: isEn ? "en_US" : "fr_FR",
+      alternates: alternatesFor(canonical, enUrl),
       jsonld: {
         "@context": "https://schema.org",
         "@type": "AboutPage",
         name: title,
-        url: canonical,
+        url: isEn ? enUrl : canonical,
         description,
-        inLanguage: "fr-FR",
+        inLanguage: isEn ? "en-US" : "fr-FR",
         mainEntity: { "@type": "Organization", name: SITE.name, url: abs("/") },
       },
     };

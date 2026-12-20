@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { withLang } from "../lib/lang";
 
 export default function Footer({ uiLang = "fr" }) {
   const isEn = uiLang === "en";
@@ -23,9 +24,9 @@ export default function Footer({ uiLang = "fr" }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-2 text-sm">
-        <Link to="/guide" style={{ color: "var(--accent-cyan)" }}>{isEn ? "Guide" : "Guide"}</Link>
-        <Link to="/a-propos" style={{ color: "var(--accent-cyan)" }}>{isEn ? "About" : "À propos"}</Link>
-        <Link to="/articles" style={{ color: "var(--accent-cyan)" }}>{isEn ? "Articles" : "Articles"}</Link>
+        <Link to={withLang("/guide", isEn)} style={{ color: "var(--accent-cyan)" }}>Guide</Link>
+        <Link to={withLang("/a-propos", isEn)} style={{ color: "var(--accent-cyan)" }}>{isEn ? "About" : "À propos"}</Link>
+        <Link to={withLang("/articles", isEn)} style={{ color: "var(--accent-cyan)" }}>Articles</Link>
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4 text-sm">

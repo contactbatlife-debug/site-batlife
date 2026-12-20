@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
@@ -18,32 +18,26 @@ const LANGS = [
   { key: "en", label: "EN" },
 ];
 
-export default function Blog({ uiLang = "fr", onChangeLang }) {
+export default function Blog() {
   const [query, setQuery] = useState("");
-  // Langue de départ : le paramètre ?lang=fr|en (lien depuis l'accueil), sinon celle de l'application.
-  // Les filtres la mettent ensuite à jour.
+  // La langue du filtre ET de la page suit uniquement l'adresse :
+  // /articles (FR), /articles?lang=fr (FR), /articles?lang=en (EN), /articles?lang=all (FR + EN).
+  // Pas d'état local : le menu, le titre de l'onglet et la liste restent toujours d'accord.
   const { search } = useLocation();
-  const langParam = new URLSearchParams(search).get("lang");
-  const startLang = langParam === "en" || langParam === "fr" ? langParam : null;
   const navigate = useNavigate();
-  // Interface française : on démarre sur les articles FR (pas de doublons FR + EN).
-  const [lang, setLang] = useState(startLang || (uiLang === "en" ? "en" : "fr"));
+  const urlLang = new URLSearchParams(search).get("lang");
+  const lang = urlLang === "en" || urlLang === "fr" || urlLang === "all" ? urlLang : "fr";
   const [category, setCategory] = useState(null); // null = tous les thèmes
 
   const isEn = lang === "en";
 
-  useEffect(() => {
-    document.documentElement.lang = isEn ? "en" : "fr";
-  }, [isEn]);
-
   const pickLang = (key) => {
-    setLang(key);
     setCategory(null);
-    onChangeLang?.(key === "en" ? "en" : "fr");
-    // L'adresse suit le filtre choisi : /articles?lang=en ou /articles pour FR + EN.
-    navigate(key === "all" ? "/articles" : `/articles?lang=${key}`, { replace: true });
+    // L'adresse porte le filtre choisi.
+    const to = key === "all" ? "/articles?lang=all" : key === "en" ? "/articles?lang=en" : "/articles";
+    navigate(to, { replace: true });
   };
-  // Textes de la page : ils suivent la langue choisie.
+  // Textes de la page : ils suivent la langue de l'adresse.
   const t = isEn
     ? {
       title: "The BatLife blog",

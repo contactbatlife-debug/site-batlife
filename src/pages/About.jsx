@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { withLang } from "../lib/lang";
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=app.batlife.twa";
 const WEB_APP_URL = "https://batlife.app/?utm_source=blog&utm_medium=about&utm_campaign=about";
@@ -99,8 +100,8 @@ export default function About({ uiLang = "fr" }) {
       </div>
 
       <p className="flex flex-wrap gap-4 text-sm fade-up">
-        <Link to="/guide" className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.guide}</Link>
-        <Link to="/articles" className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.articles}</Link>
+        <Link to={withLang("/guide", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.guide}</Link>
+        <Link to={withLang("/articles", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.articles}</Link>
       </p>
     </div>
   );

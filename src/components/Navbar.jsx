@@ -1,12 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { withLang } from "../lib/lang";
 
 export default function Navbar({ uiLang = "fr", onToggleLang }) {
   const { pathname } = useLocation();
   const isEn = uiLang === "en";
-  // Sur l'accueil, le guide et la page À propos, le bouton change la langue de l'interface.
+  // Sur l'accueil, la liste, le guide et la page À propos, le bouton change la langue de l'interface.
   // Sur un article, LanguageSwitcher mène à la version traduite.
-  const showUiToggle = ["/", "/guide", "/a-propos"].includes(pathname);
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const showUiToggle = ["/", "/articles", "/guide", "/a-propos"].includes(cleanPath);
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md"
@@ -22,7 +24,7 @@ export default function Navbar({ uiLang = "fr", onToggleLang }) {
         <nav className="flex min-w-0 items-center gap-3 sm:gap-4 text-sm">
           {/* Sur mobile, le logo ramène déjà à l'accueil : on garde la place pour le reste */}
           <Link to="/" className="hidden sm:inline whitespace-nowrap" style={{ color: "var(--text-secondary)" }}>{isEn ? "Home" : "Accueil"}</Link>
-          <Link to="/articles" className="whitespace-nowrap" style={{ color: "var(--text-secondary)" }}>Blog</Link>
+          <Link to={withLang("/articles", isEn)} className="whitespace-nowrap" style={{ color: "var(--text-secondary)" }}>Blog</Link>
 
           {showUiToggle ? (
             <button type="button" onClick={onToggleLang}

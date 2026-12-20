@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { GUIDE_SECTIONS, articleForPair } from "../data/guide";
+import { withLang } from "../lib/lang";
 
 const T = {
   fr: {
@@ -75,7 +76,7 @@ export default function Guide({ uiLang = "fr" }) {
       ))}
 
       <p className="text-sm fade-up">
-        <Link to="/articles" className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.all}</Link>
+        <Link to={withLang("/articles", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.all}</Link>
       </p>
     </div>
   );
