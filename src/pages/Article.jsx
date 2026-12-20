@@ -252,6 +252,21 @@ export default function Article() {
           className="w-full rounded-2xl mb-8 object-cover fade-up" style={{ aspectRatio: "1200 / 630", animationDelay: "90ms" }} />
       )}
 
+      {/* À retenir : 3 points clés, dans la langue de l'article (champ keyPoints). */}
+      {article.keyPoints?.length > 0 && (
+        <aside aria-label={article.lang === "en" ? "Key takeaways" : "À retenir"}
+          className="rounded-2xl p-4 mb-8 fade-up" style={{ background: "rgba(74,222,128,0.06)", border: "0.5px solid rgba(74,222,128,0.25)", animationDelay: "100ms" }}>
+          <p className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: "var(--text-label)" }}>
+            {article.lang === "en" ? "Key takeaways" : "À retenir"}
+          </p>
+          <ul className="space-y-1.5 list-disc pl-5">
+            {article.keyPoints.map((point, i) => (
+              <li key={i} className="text-[15px] leading-snug" style={{ color: "var(--text-primary)" }}>{point}</li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
       {sections.length >= 3 && (
         <nav aria-label={article.lang === "en" ? "Table of contents" : "Sommaire"}
           className="rounded-2xl p-4 mb-8 fade-up" style={{ background: "var(--bg-card)", border: "var(--border-card)", animationDelay: "110ms" }}>
