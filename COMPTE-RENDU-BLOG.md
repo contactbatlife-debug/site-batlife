@@ -146,6 +146,7 @@ Ce que le code envoie déjà :
 - **16/12/2026 :** titre ajouté au cadre Instagram ; FAQ sur tous les articles et données `FAQPage` ; 2 nouveaux sujets FR/EN (prix, tension) ; liens internes dans le texte ; 14 images de partage JPEG en 1200×630 ; CTA par sujet ; lien d'évitement ; CSS intégré ; traductions de slugs déduites du champ `pair` ; sélecteur de langue FR/EN sur l'accueil, synchronisé avec le filtre de langue du blog.
 - **19/12/2026 :** images de couverture affichées dans les articles et les cartes ; filigrane retiré des 14 images `/og` ; sommaire cliquable dans les articles de 3 sections ou plus ; signature « Écrit par Marc P., créateur de BatLife » ; accueil en français par défaut avec lien « English articles → » et filtre `?lang=` ; mise en ligne vérifiée sur blog.batlife.app (sommaire, image, lien).
 - **19/12/2026 (suite) :** menu et pied de page en anglais sur les articles et les listes anglaises ; texte alternatif sur les 14 images ; page `/guide` ; page `/a-propos` ; encadré « Pour aller plus loin » avec 3 liens par article ; liens Guide / À propos / Articles dans le pied de page ; 32 pages + sitemap à 32 URL.
+- **20/12/2026 :** images `/og` refaites sans filigrane dans Photoshop ; `/articles`, `/guide` et `/a-propos` suivent l'adresse (FR sans paramètre, EN avec `?lang=en`) : titre, description, `lang`, `og:locale`, JSON-LD et liens ; canonique de `/articles` inchangé ; bouton 🌐 sans `localStorage` sur ces pages ; mise en ligne vérifiée.
 
 # 9. Feuille de route
 
@@ -153,7 +154,7 @@ Ce que le code envoie déjà :
 
 - Publier la vidéo hivernale sur les réseaux sociaux.
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
-- Renvoyer `sitemap.xml` dans Search Console (30 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
+- Renvoyer `sitemap.xml` dans Search Console (32 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
 - Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
 - Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
 

@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 19 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue et le nettoyage des images sont commités, poussés et en ligne.
+Mis à jour le 20 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images et la langue pilotée par l'adresse sont commités, poussés et en ligne.
 
 ---
 
@@ -17,7 +17,7 @@ Mis à jour le 19 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Relecture** : chiffres et conseils de sécurité des FAQ et des 2 nouveaux sujets corrigés (fourchette de prix élargie, tensions de coupure du BMS corrigées, conseils batterie gonflée et chargeur inadapté complétés).
 - **Sélecteur de langue FR/EN sur l'accueil** : bouton « 🌐 EN / 🌐 FR » dans le menu de l'accueil. Il traduit l'accueil, la barre de menu et le pied de page, et mémorise le choix dans le navigateur (`localStorage`). Le filtre de langue du blog pilote la même langue : choisir EN ou FR dans `/articles` met aussi l'accueil dans cette langue, et « FR + EN » remet l'accueil en français. Sur un article, le bouton mène toujours à la version traduite.
 - **Synchronisation simplifiée** : la langue de l'application (`src/App.jsx`) est la seule source. L'effet de synchronisation au montage a été retiré ; le lien « Tout le blog » pointe vers `/articles`.
-- **Paramètre `?lang=` (précision du 19/12/2026)** : il avait été retiré le 16/12, puis remis le 19/12 pour le lien « English articles → » de l'accueil. État réel du code : `src/pages/Home.jsx` envoie vers `/articles?lang=en` (ou `?lang=fr` en anglais) ; `src/pages/Blog.jsx` lit `?lang=` au premier affichage (`useLocation`, `URLSearchParams`) et prend cette langue comme filtre de départ. Ensuite, les boutons de filtre de la liste restent maîtres et mettent à jour la langue de l'application (`onChangeLang`).
+- **Paramètre `?lang=` (précision du 19/12/2026)** : il avait été retiré le 16/12, puis remis le 19/12 pour le lien « English articles → » de l'accueil. Voir la mise à jour du 20 décembre 2026 : `?lang=` pilote maintenant la langue de `/articles`, `/guide` et `/a-propos` par l'adresse.
 
 ---
 
@@ -28,13 +28,26 @@ Mis à jour le 19 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Sommaire** : encadré cliquable avant le texte dès que l'article a 3 titres de section (`h2`) ou plus. Construit automatiquement (ancres `#section-…`). 11 entrées sur l'article hiver.
 - **Signature** : « Écrit par Marc P., créateur de BatLife. » en bas de chaque article (version anglaise : « Written by Marc P., creator of BatLife. »).
 - **Accueil par langue** : les 3 « Derniers articles » sont ceux de la langue du visiteur. Un lien « English articles → » (ou « Articles en français → ») mène à `/articles?lang=en` (ou `?lang=fr`), que la liste lit au premier affichage.
-- **Vérifié en ligne** le 19/12/2026 : article hiver avec sommaire et image, accueil avec lien « English articles → », liste avec les 14 images, sitemap à 30 URL.
-- **Menu et pied de page en anglais** : la langue du menu (bouton « Open app »), du pied de page et de la phrase de compatibilité suit celle de l'article affiché (`viewLang` dans `src/App.jsx`). Sur `/articles?lang=en`, la liste transmet aussi la langue à l'interface (`onChangeLang`). Un article anglais est en anglais de haut en bas, même si l'interface est en français.
+- **Vérifié en ligne** le 19/12/2026 : article hiver avec sommaire et image, accueil avec lien « English articles → », liste avec les 14 images. Sitemap : 32 URL (28 articles, accueil, `/articles`, `/guide`, `/a-propos`).
+- **Menu et pied de page en anglais** : la langue du menu (bouton « Open app »), du pied de page et de la phrase de compatibilité suit celle de l'article affiché (`viewLang` dans `src/App.jsx`). Un article anglais est en anglais de haut en bas, même si l'interface est en français. Sur `/articles`, `/guide` et `/a-propos`, la langue suit l'adresse (voir la mise à jour du 20 décembre 2026).
 - **Texte alternatif des images** : `src/data/imageAlts.js` donne une phrase par sujet et par langue (14 × 2), utilisée par la carte et par l'en-tête d'article. Plus aucun `alt=""` dans les pages.
 - **Page « Guide complet »** (`/guide`) : les 14 sujets rangés en 4 sections (comprendre, entretenir, acheter, utiliser l'app), en FR et EN. Plan dans `src/data/guide.js` (`GUIDE_SECTIONS`).
 - **Page « À propos »** (`/a-propos`) : qui écrit (Marc P., créateur de BatLife), ce que le blog n'est pas, gratuité et absence de collecte, adresse de contact. En FR et EN.
 - **Liens entre articles** : encadré « Pour aller plus loin » / « Go further » avant la FAQ, 3 liens vers des sujets voisins dans la langue de l'article (`RELATED_PAIRS` dans `src/data/guide.js`).
 - **Liens dans le pied de page** : Guide, À propos, Articles. **SEO** : `/guide` et `/a-propos` pré-rendues, titre et description propres, JSON-LD `CollectionPage` et `AboutPage` ; sitemap à 32 URL. Build : 32 pages.
+
+---
+
+## Mise à jour du 20 décembre 2026
+
+- **Langue pilotée par l'adresse sur `/articles`, `/guide` et `/a-propos`** : ces trois pages suivent uniquement le paramètre `?lang=`. Sans paramètre : français. Avec `?lang=en` : anglais. Le titre de l'onglet, la description, `lang`, `og:locale`, le JSON-LD et les liens internes (menu et pied de page) passent en anglais avec `?lang=en`. Un visiteur qui arrive avec `?lang=en` voit donc la page en anglais, même sans choix mémorisé. Le choix n'est plus écrit dans `localStorage` sur ces pages.
+- **Bouton 🌐** : sur ces trois pages, il change seulement l'adresse (`?lang=en` ou retour sans paramètre). Il n'y a plus d'état local de langue dans `src/pages/Blog.jsx` : la liste, le menu et le titre de l'onglet restent toujours d'accord. Un seul endroit lit et écrit `?lang=` : `src/lib/lang.js` (`langParam`, `URL_LANG_PAGES`, `withLang`).
+- **Filtre de langue de `/articles`** : `/articles` → articles FR, `?lang=fr` → articles FR, `?lang=en` → articles EN, `?lang=all` → FR + EN. Le filtre met à jour l'adresse, et la page suit l'adresse.
+- **Canonique de `/articles`** : il reste `https://blog.batlife.app/articles` avec ou sans `?lang=en`, car `?lang=` n'est qu'un filtre. Pas de balise `hreflang` sur `/articles`. Pour `/guide` et `/a-propos`, le canonique est `?lang=en` en anglais, et les balises `hreflang` fr / en / x-default sont présentes.
+- **Limite** : le HTML statique de `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` reste celui du français. Le titre et la langue basculent par JavaScript. Google exécute le JavaScript, mais les robots de partage lisent le titre français pour ces liens.
+- **Images OG sans filigrane** : les 14 images `public/og/*.jpg` ont été refaites dans Photoshop par vous (texte « I am Sorry !!!!! » du coin bas gauche retiré). Mêmes noms, format 1200 × 630, poids plus lourd qu'avant (réglage de qualité Photoshop). Commit `d78786f`.
+- **Commits** : `d78786f` (images) et `a885845` (langue), poussés sur `main` et déployés.
+- **Vérifié en ligne** le 20/12/2026 : `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` en anglais (titre, `lang`, `og:locale`, canonique, liens) ; `/articles`, `/guide`, `/a-propos` en français avec `hreflang` sur les deux dernières ; clic 🌐 sur `/articles?lang=en` → `/articles` en français, sans `localStorage` ; images `/og/` en ligne identiques aux images du PC ; sitemap à 32 URL.
 
 ---
 
@@ -108,7 +121,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
-   - Google Search Console : renvoyez `sitemap.xml` (30 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
+   - Google Search Console : renvoyez `sitemap.xml` (32 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
@@ -124,8 +137,8 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images).
+- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images par interpolation), `33fc07c` (encadré « Vous débutez ? » sur l'accueil), `2f58301` (liste FR par défaut, date de mise à jour, liens dans l'article hiver), `436ec49` (images remplacées, filigrane revenu), `56b4d96`, `a5e2bb3` (corrections du 19/12), `5d757e2` (README court), `d78786f` (filigrane retiré des 14 images dans Photoshop), `a885845` (langue de `/articles`, `/guide` et `/a-propos` pilotée par l'adresse).
 - Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec ces changements (32 pages, 28 articles, `/guide`, `/a-propos`).
+- `dist/` est reconstruit avec ces changements (32 pages, 28 articles, `/guide`, `/a-propos`, sitemap à 32 URL).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
