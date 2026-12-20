@@ -49,6 +49,7 @@ Mis à jour le 20 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Commits** : `d78786f` (images) et `a885845` (langue), poussés sur `main` et déployés.
 - **Vérifié en ligne** le 20/12/2026 : `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` en anglais (titre, `lang`, `og:locale`, canonique, liens) ; `/articles`, `/guide`, `/a-propos` en français avec `hreflang` sur les deux dernières ; clic 🌐 sur `/articles?lang=en` → `/articles` en français, sans `localStorage` ; images `/og/` en ligne identiques aux images du PC.
 - **Sitemap bilingue** : `scripts/prerender.mjs` ajoute `/guide?lang=en` et `/a-propos?lang=en`. Les quatre pages bilingues (`/guide` et `/a-propos`, en FR et EN) portent les trois balises `xhtml:link hreflang` (fr, en, x-default). Sitemap à 34 URL (32 + 2). Vérifié après build : XML valide, 34 `<url>`, 12 balises `xhtml:link`.
+- **Corrections d'audit (20/12)** : titres d'onglet courts pour 13 articles (champ `seoTitle`, le `h1` reste le titre complet) et pour l'accueil ; description de l'article `hivernage-batterie-vae` raccourcie (185 → 154 caractères) ; `lastmod` réel (2026-12-20) pour `/guide` et `/a-propos` dans le sitemap ; flux RSS séparés par langue (`rss.xml` pour les 14 articles FR, `rss-en.xml` pour les 14 articles EN), déclarés dans `index.html`. Commit `83ddefd`.
 
 ---
 
