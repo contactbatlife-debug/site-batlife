@@ -6,6 +6,7 @@ import VideoEmbed from "../components/VideoEmbed";
 import { coverFor } from "../lib/seo";
 import { imageAlt } from "../data/imageAlts";
 import { relatedFor } from "../data/guide";
+import { withLang } from "../lib/lang";
 
 // Transforme les liens internes au format [texte](/slug) en vrais liens.
 function renderText(text) {
@@ -202,6 +203,8 @@ export default function Article() {
     .filter(({ block }) => block.type === "h2")
     .map(({ block, id }) => ({ id, text: block.text }));
   const cover = coverFor(article);
+  // Date de mise à jour : affichée seulement si le texte a changé depuis la publication.
+  const updated = article.updated && article.updated !== article.date ? article.updated : null;
 
   const cta = CTA_BY_PAIR[article.pair]?.[article.lang] || (article.lang === "en"
     ? { title: "Ready to take care of your battery?", text: "BatLife is free, no account required, and your data stays on your device." }
@@ -236,6 +239,11 @@ export default function Article() {
         <h1 className="text-2xl sm:text-3xl font-black leading-tight mb-3" style={{ color: "var(--text-primary)" }}>{article.title}</h1>
         <p className="text-xs" style={{ color: "var(--text-label)" }}>
           {formatDate(article.date, article.lang)} · {article.readTime} min {article.lang === "en" ? "read" : "de lecture"}
+          {updated && (
+            <span className="block mt-0.5">
+              {article.lang === "en" ? "Updated" : "Mis à jour le"} {formatDate(updated, article.lang)}
+            </span>
+          )}
         </p>
       </header>
 
@@ -374,6 +382,16 @@ export default function Article() {
           </div>
         </section>
       )}
+
+      {/* Lien vers le guide complet, dans la langue de l'article */}
+      <aside className="mt-8 rounded-xl p-4" style={{ background: "var(--bg-card)", border: "var(--border-card)" }}>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+          {article.lang === "en" ? "New to e-bike batteries? " : "Vous débutez avec votre batterie ? "}
+          <Link to={withLang("/guide", article.lang === "en")} className="font-semibold underline underline-offset-2" style={{ color: "var(--accent-cyan)" }}>
+            {article.lang === "en" ? "Read the complete guide →" : "Lire le guide complet →"}
+          </Link>
+        </p>
+      </aside>
     </article>
   );
 }
