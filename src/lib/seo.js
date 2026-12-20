@@ -11,7 +11,7 @@ import { langParam } from "./lang.js";
 export const SITE = {
   name: "BatLife",
   url: "https://blog.batlife.app",
-  defaultTitle: "BatLife — Santé & autonomie de votre batterie VAE & trottinette",
+  defaultTitle: "BatLife — santé et autonomie de votre batterie VAE",
   defaultDescription:
     "BatLife prolonge la durée de vie de votre batterie de vélo ou trottinette électrique. Guides gratuits : hivernage, calibration, SoH, installation iPhone & Android.",
   defaultImage: "/og-cover.png",
@@ -236,7 +236,8 @@ export function headForRoute(pathname, search = "") {
 
     return {
       ...base,
-      title: `${article.title} | ${SITE.name}`,
+      // Titre d'onglet court si l'article a un champ `seoTitle` (le titre long reste le h1).
+      title: `${article.seoTitle || article.title} | ${SITE.name}`,
       description: article.description,
       ogType: "article",
       publishedTime: article.date,

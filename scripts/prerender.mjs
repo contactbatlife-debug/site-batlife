@@ -113,18 +113,18 @@ console.log(`  ✔ (404)                                      → dist/404.html`
 
 await vite.close();
 
-// --- Flux RSS -------------------------------------------------
+// --- Flux RSS : un flux par langue ----------------------------
 const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
-const rss = `<?xml version="1.0" encoding="UTF-8"?>
+const rssFor = (list, { file, title, description, lang }) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escXml(SITE.defaultTitle)}</title>
+    <title>${escXml(title)}</title>
     <link>${SITE.url}/</link>
-    <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>${escXml(SITE.defaultDescription)}</description>
-    <language>fr-FR</language>
-    <lastBuildDate>${new Date(sorted[0].date + "T12:00:00Z").toUTCString()}</lastBuildDate>
-${sorted
+    <atom:link href="${SITE.url}/${file}" rel="self" type="application/rss+xml" />
+    <description>${escXml(description)}</description>
+    <language>${lang}</language>
+    <lastBuildDate>${new Date(list[0].date + "T12:00:00Z").toUTCString()}</lastBuildDate>
+${list
       .map(
     (a) => `    <item>
       <title>${escXml(a.title)}</title>
@@ -139,16 +139,35 @@ ${sorted
   </channel>
 </rss>
 `;
-fs.writeFileSync(path.join(dist, "rss.xml"), rss);
-console.log("  ✔ flux RSS                                   → dist/rss.xml");
+fs.writeFileSync(
+  path.join(dist, "rss.xml"),
+  rssFor(sorted.filter((a) => a.lang === "fr"), {
+    file: "rss.xml",
+    title: `${SITE.name} — Blog`,
+    description: SITE.defaultDescription,
+    lang: "fr-FR",
+  })
+);
+console.log("  ✔ flux RSS FR                                → dist/rss.xml");
+fs.writeFileSync(
+  path.join(dist, "rss-en.xml"),
+  rssFor(sorted.filter((a) => a.lang === "en"), {
+    file: "rss-en.xml",
+    title: `${SITE.name} — Blog (English)`,
+    description: "Guides, tutorials and tips to make your e-bike or scooter battery last longer.",
+    lang: "en-US",
+  })
+);
+console.log("  ✔ flux RSS EN                                → dist/rss-en.xml");
 
 // --- Sitemap --------------------------------------------------
 const lastmod = sorted[0].date;
 // Pages bilingues par l'adresse : FR sans paramètre, EN avec ?lang=en.
 // Chaque version porte les trois balises hreflang (fr, en, x-default).
+// Date de dernière modification réelle de ces deux pages (textes FR/EN finalisés le 20/12/2026).
 const langPages = [
-  { path: "/guide", priority: "0.9" },
-  { path: "/a-propos", priority: "0.5" },
+  { path: "/guide", priority: "0.9", lastmod: "2026-12-20" },
+  { path: "/a-propos", priority: "0.5", lastmod: "2026-12-20" },
 ];
 const urls = [
   { loc: `${SITE.url}/`, lastmod, priority: "1.0" },
@@ -162,8 +181,8 @@ const urls = [
       { hreflang: "x-default", href: fr },
     ];
     return [
-      { loc: fr, lastmod, priority: p.priority, alternates },
-      { loc: en, lastmod, priority: p.priority, alternates },
+      { loc: fr, lastmod: p.lastmod, priority: p.priority, alternates },
+      { loc: en, lastmod: p.lastmod, priority: p.priority, alternates },
     ];
   }),
   ...sorted.map((a) => ({ loc: `${SITE.url}/${a.slug}`, lastmod: a.date, priority: "0.8" })),
