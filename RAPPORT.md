@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 20 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images et la langue pilotée par l'adresse sont commités, poussés et en ligne.
+Mis à jour le 22 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images et la langue pilotée par l'adresse sont commités, poussés et en ligne.
 
 ---
 
@@ -50,6 +50,12 @@ Mis à jour le 20 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Vérifié en ligne** le 20/12/2026 : `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en` en anglais (titre, `lang`, `og:locale`, canonique, liens) ; `/articles`, `/guide`, `/a-propos` en français avec `hreflang` sur les deux dernières ; clic 🌐 sur `/articles?lang=en` → `/articles` en français, sans `localStorage` ; images `/og/` en ligne identiques aux images du PC.
 - **Sitemap bilingue** : `scripts/prerender.mjs` ajoute `/guide?lang=en` et `/a-propos?lang=en`. Les quatre pages bilingues (`/guide` et `/a-propos`, en FR et EN) portent les trois balises `xhtml:link hreflang` (fr, en, x-default). Sitemap à 34 URL (32 + 2). Vérifié après build : XML valide, 34 `<url>`, 12 balises `xhtml:link`.
 - **Corrections d'audit (20/12)** : titres d'onglet courts pour 13 articles (champ `seoTitle`, le `h1` reste le titre complet) et pour l'accueil ; description de l'article `hivernage-batterie-vae` raccourcie (185 → 154 caractères) ; `lastmod` réel (2026-12-20) pour `/guide` et `/a-propos` dans le sitemap ; flux RSS séparés par langue (`rss.xml` pour les 14 articles FR, `rss-en.xml` pour les 14 articles EN), déclarés dans `index.html`. Commit `83ddefd`.
+
+## Mise à jour du 22 décembre 2026
+
+- **Encadré « À retenir »** : chaque article affiche 3 points clés en haut, entre l'image de couverture et le sommaire. Les phrases sont dans le champ `keyPoints` de `src/data/articles.js`, dans la langue de l'article. Titre « À retenir » en FR, « Key takeaways » en EN. Commit `5567037`.
+- **Images WebP des cartes** : les cartes d'articles (accueil, `/articles`, « À lire aussi ») chargent 14 images WebP 600 × 315 dans `public/og/card/` (2 à 8 Ko chacune, 56 Ko au total, contre 497 Ko pour les JPG). Elles sont générées depuis les JPG 1200 × 630 par `scripts/make-cards.mjs` (`cardCoverFor` dans `src/lib/seo.js`). Le haut d'article et `og:image` gardent le JPG 1200 × 630. Commit `6b298e0`.
+- **Commits** : `5567037` (encadré « À retenir ») et `6b298e0` (WebP des cartes), poussés sur `main` et déployés. Vérifié en ligne : 28 encadrés (14 FR, 14 EN), 14 WebP en `200 image/webp`, JPG et `og:image` inchangés.
 
 ---
 
