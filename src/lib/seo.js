@@ -24,6 +24,11 @@ const abs = (p) => new URL(p, SITE.url).href;
 export const coverFor = (article) =>
   article?.image || (article?.pair ? `/og/${article.pair}.jpg` : null);
 
+// Image légère pour les cartes (600 × 315, WebP), générée par scripts/make-cards.mjs.
+// Si l'article a une image `image` sur mesure, on garde cette image.
+export const cardCoverFor = (article) =>
+  article?.image || (article?.pair ? `/og/card/${article.pair}.webp` : null);
+
 // Date de mise à jour d'un article : champ `updated` (AAAA-MM-JJ) si le texte a changé,
 // sinon la date de publication `date`. Aucune date n'est inventée.
 export const modifiedFor = (article) => article?.updated || article?.date || null;

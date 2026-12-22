@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { coverFor } from "../lib/seo";
+import { cardCoverFor } from "../lib/seo";
 import { imageAlt } from "../data/imageAlts";
 
 export function formatDate(date, lang = "fr") {
@@ -11,7 +11,7 @@ export function formatDate(date, lang = "fr") {
 
 export default function ArticleCard({ article, delay = 0, headingLevel = "h3" }) {
   const Heading = headingLevel;
-  const cover = coverFor(article);
+  const cover = cardCoverFor(article);
   return (
     // ✅ Correction : suppression de "/blog/" dans le lien
     <Link to={`/${article.slug}`}
@@ -21,7 +21,7 @@ export default function ArticleCard({ article, delay = 0, headingLevel = "h3" })
         boxShadow: "var(--shadow-card)", animationDelay: `${delay}ms`,
       }}>
       {cover && (
-        <img src={cover} alt={imageAlt(article)} width="1200" height="630" loading="lazy" decoding="async"
+        <img src={cover} alt={imageAlt(article)} width="600" height="315" loading="lazy" decoding="async"
           className="w-full rounded-xl mb-3 object-cover" style={{ aspectRatio: "1200 / 630" }} />
       )}
       <div className="flex items-center gap-2 mb-2">
