@@ -1518,6 +1518,166 @@ const articles = [
       { type: "tip", text: "Once you have these values, set up your battery in BatLife with our [setup tutorial](/tutorial-configure-battery-batlife)." },
     ]
   },
+  {
+    id: "batterie-gonflee-chaude-odeur",
+    lang: "fr",
+    slug: "batterie-vae-gonflee-chaude-que-faire",
+    pair: "battery-safety",
+    faq: [
+      { q: "Une batterie gonflée peut-elle se remettre toute seule ?", a: "Non. Le gaz formé à l'intérieur ne s'échappe pas et le boîtier ne reprend pas sa forme. Une batterie gonflée doit être mise au rebut et remplacée." },
+      { q: "Une odeur sur la batterie est-elle toujours grave ?", a: "Une légère odeur de plastique neuf ou de poussière chaude après une charge peut venir du boîtier ou du chargeur. Une odeur de solvant, de brûlé ou d'œuf pourri est anormale : arrêtez tout et faites examiner la batterie." },
+      { q: "La garantie couvre-t-elle une batterie gonflée ?", a: "Cela dépend de la cause. Si vous avez utilisé le chargeur d'origine et suivi les conseils du fabricant, contactez le vendeur : beaucoup prennent en charge une batterie gonflée pendant la durée de garantie. N'essayez pas de la réparer avant de le contacter." },
+      { q: "Comment transporter une batterie gonflée ?", a: "Le moins possible, et sans la secouer. Posez-la à plat dans un récipient non inflammable, à l'écart des personnes, et allez directement à la déchetterie ou chez un revendeur. Ne la laissez jamais dans une voiture au soleil." },
+    ],
+    title: "Batterie qui gonfle, chauffe ou sent bizarre : que faire ?",
+    seoTitle: "Batterie VAE gonflée, chaude ou qui sent bizarre",
+    keyPoints: [
+      "Batterie gonflée, très chaude sans raison ou qui sent le solvant : arrêtez tout de suite de l'utiliser et de la charger.",
+      "Ne la pressez pas, ne l'ouvrez pas, ne la percez pas : mettez-la à l'écart, loin de tout ce qui brûle, et surveillez-la.",
+      "Déposez-la vite en déchetterie ou chez votre revendeur ; en cas de fumée ou de feu, évacuez et appelez les pompiers (18 ou 112).",
+    ],
+    description: "Batterie de VAE gonflée, anormalement chaude ou avec une odeur de solvant ? Les signes qui doivent vous alerter, les gestes immédiats et ce qu'il ne faut jamais faire.",
+    date: "2026-12-22",
+    readTime: 5,
+    category: "Entretien",
+    icon: "⚠️",
+    content: [
+      { type: "p", text: "Une batterie de vélo électrique qui gonfle, chauffe ou sent bizarre est un signal d'alerte sérieux. Ce n'est pas une panne ordinaire. Dans la plupart des cas, il ne se passe rien de grave si vous réagissez vite. Voici quoi faire, dans l'ordre, et ce qu'il ne faut jamais faire." },
+      { type: "warning", text: "Si la batterie fume, siffle, dégage une odeur forte ou chauffe fortement : éloignez-vous, ne la touchez pas et appelez les pompiers (18 ou 112 en France)." },
+      { type: "h2", text: "Les signes qui doivent vous alerter" },
+      { type: "list", items: [
+        "Boîtier gonflé, bombé ou déformé : le signe le plus clair. La batterie ne doit jamais être plus épaisse qu'à l'achat.",
+        "Chaleur anormale : elle est tiède après une charge, c'est normal. Elle reste chaude sans raison, ou chauffe à l'arrêt, c'est anormal.",
+        "Odeur inhabituelle : solvant, plastique brûlé, œuf pourri, ou une odeur sucrée et chimique.",
+        "Bruit : sifflement, grésillement ou claquement à l'intérieur du boîtier.",
+        "Traces : suintement, liquide collant, connecteur fondu ou noirci, boîtier fissuré.",
+        "La charge ne s'arrête plus : le chargeur reste rouge très longtemps, ou la batterie ne refroidit pas après la charge."
+      ]},
+      { type: "h2", text: "Ce qu'il faut faire, tout de suite" },
+      { type: "list", items: [
+        "Arrêtez d'utiliser le vélo et débranchez le chargeur. Ne roulez pas pour rentrer avec une batterie gonflée.",
+        "N'appuyez pas sur le boîtier pour voir s'il est mou. Ne l'ouvrez pas, ne le percez pas, ne le serrez pas dans un étau.",
+        "Retirez la batterie du vélo, si c'est possible sans forcer. Sinon, laissez le vélo à l'écart.",
+        "Posez-la à l'écart, loin des meubles, des rideaux et de tout ce qui brûle. Le mieux : dehors, à l'ombre, sur un sol en béton ou en pierre, pas sur du bois ni sur de l'herbe sèche.",
+        "Ne la rechargez plus. Ne la remettez pas sur le vélo pour la décharger.",
+        "Surveillez-la de loin pendant quelques heures. Si elle gonfle encore, chauffe ou fume, éloignez-vous et appelez les pompiers."
+      ]},
+      { type: "warning", text: "Ne stockez jamais une batterie gonflée dans un logement, un garage attenant, une cave ou un coffre de voiture. Ne la jetez pas dans l'eau et ne la mettez pas à la poubelle : elle peut s'enflammer à retardement." },
+      { type: "h2", text: "Faut-il appeler les pompiers ?" },
+      { type: "p", text: "Oui, sans hésiter, si la batterie fume, siffle, projette des étincelles, noircit, ou si un feu a commencé. Éloignez les personnes et les animaux, fermez la porte de la pièce et appelez le 18 ou le 112." },
+      { type: "warning", text: "N'essayez pas d'éteindre seul une batterie au lithium en feu avec un seau d'eau ou un extincteur à poudre. Un feu de batterie peut reprendre plusieurs heures après. Laissez faire les pompiers, et dites-leur que c'est une batterie de vélo électrique." },
+      { type: "p", text: "Si la batterie est seulement gonflée, sans fumée ni chaleur, il n'y a pas d'urgence vitale. Il faut quand même vous en débarrasser vite (voir plus bas)." },
+      { type: "h2", text: "Comment s'en débarrasser sans risque" },
+      { type: "list", items: [
+        "Aujourd'hui ou demain, pas « ce week-end ». Plus une batterie gonflée reste chez vous, plus le risque augmente.",
+        "Déchetterie : la plupart acceptent les batteries de vélo électrique. Appelez avant pour confirmer.",
+        "Revendeur ou réparateur de vélos électriques : beaucoup reprennent les batteries, même d'une autre marque.",
+        "Garantie : si la batterie a moins de deux ans et que vous n'avez rien fait d'anormal, contactez le vendeur. Ne l'envoyez pas par la poste : signalez-la d'abord.",
+        "Transport : posez-la dans un récipient non inflammable, à plat, à l'écart des passagers. Le mieux reste de la porter soi-même, sans la secouer.",
+        "Ne la déposez pas dans le bac à piles du supermarché ni dans la poubelle jaune : c'est une batterie trop grosse pour ces filières."
+      ]},
+      { type: "h2", text: "Pourquoi une batterie gonfle-t-elle ?" },
+      { type: "p", text: "Une batterie gonfle quand ses cellules produisent du gaz à l'intérieur du boîtier étanche. Ce gaz ne peut pas sortir, la pression monte et le plastique se déforme." },
+      { type: "list", items: [
+        "Surchauffe : charge par temps très chaud, chargeur inadapté, batterie laissée en plein soleil.",
+        "Décharge profonde : une batterie restée des mois à 0 %, ou un BMS en défaut.",
+        "Cellule abîmée : chute, choc, eau entrée dans le boîtier, ou défaut d'usine.",
+        "Vieillissement : en fin de vie, certaines cellules lâchent et gonflent."
+      ]},
+      { type: "p", text: "Il n'existe pas de réparation maison. Une batterie gonflée ne redevient jamais normale : faites-la remplacer par un professionnel." },
+      { type: "tip", text: "Une batterie gonflée est dangereuse, mais une batterie qui reste à 100 % ou sous 10 % pendant des jours s'use beaucoup plus vite. Suivez votre SoH dans BatLife pour voir l'usure venir avant qu'elle n'en arrive là." },
+      { type: "h2", text: "Comment éviter que ça recommence" },
+      { type: "list", items: [
+        "Chargez avec le chargeur d'origine, sur une surface non inflammable, chargeur découvert.",
+        "Ne chargez jamais une batterie froide ou sous 0 °C : attendez qu'elle revienne à température ambiante.",
+        "Ne laissez pas la batterie à 100 % pendant des semaines : pour un stockage long, gardez-la autour de 45 %.",
+        "Après une chute ou un accident, inspectez le boîtier, les contacts et les fixations avant de recharger.",
+        "Évitez les chargeurs et les batteries sans marque, vendus très bas prix sur les places de marché.",
+        "Installez un détecteur de fumée dans le local où vous chargez, et ne chargez jamais sans surveillance sur un canapé, un tapis ou un lit."
+      ]},
+      { type: "tip", text: "En bon état, votre batterie reste tiède pendant la charge et refroidit vite. En cas de doute sur sa santé, découvrez [comment lire le SoH de votre batterie](/comprendre-le-soh) et [quand la remplacer](/prix-batterie-vae-remplacement)." }
+    ]
+  },
+  {
+    id: "ebike-battery-swollen-hot-smell",
+    lang: "en",
+    slug: "ebike-battery-swollen-hot-smell",
+    pair: "battery-safety",
+    faq: [
+      { q: "Can a swollen battery recover on its own?", a: "No. The gas formed inside cannot escape and the case does not return to its shape. A swollen battery must be disposed of and replaced." },
+      { q: "Is any smell from the battery serious?", a: "A slight smell of new plastic or hot dust after charging can come from the case or the charger. A smell of solvent, burning or rotten eggs is not normal: stop everything and have the battery examined." },
+      { q: "Does the warranty cover a swollen battery?", a: "It depends on the cause. If you used the original charger and followed the manufacturer's advice, contact the seller: many cover a swollen battery during the warranty period. Do not try to repair it before contacting them." },
+      { q: "How do I transport a swollen battery?", a: "As little as possible, and without shaking it. Lay it flat in a non-flammable container, away from people, and go straight to the recycling centre or a dealer. Never leave it in a car in the sun." },
+    ],
+    title: "Battery swelling, overheating or smelling odd: what should you do?",
+    seoTitle: "Swollen, hot or odd-smelling e-bike battery: what to do",
+    keyPoints: [
+      "Swollen, unusually hot or solvent-smelling battery: stop using and charging it at once.",
+      "Do not press, open or puncture it: move it away from anything flammable and keep an eye on it.",
+      "Take it to a recycling centre or your dealer quickly; if it smokes or catches fire, evacuate and call the fire service (112).",
+    ],
+    description: "Swollen, unusually hot or solvent-smelling e-bike battery? The warning signs, the immediate steps and what you must never do.",
+    date: "2026-12-22",
+    readTime: 5,
+    category: "Maintenance",
+    icon: "⚠️",
+    content: [
+      { type: "p", text: "An e-bike battery that swells, overheats or smells odd is a serious warning sign. It is not an ordinary fault. In most cases nothing bad happens if you react quickly. Here is what to do, in order, and what you must never do." },
+      { type: "warning", text: "If the battery smokes, hisses, gives off a strong smell or gets very hot: move away, do not touch it and call the fire service (112 in Europe)." },
+      { type: "h2", text: "The signs that should alert you" },
+      { type: "list", items: [
+        "Swollen, bulging or deformed case: the clearest sign. The battery should never be thicker than when you bought it.",
+        "Unusual heat: it is warm after charging, that is normal. It stays hot for no reason, or heats up at rest, that is not normal.",
+        "Unusual smell: solvent, burnt plastic, rotten eggs, or a sweet chemical smell.",
+        "Noise: hissing, crackling or clicking inside the case.",
+        "Marks: leaking, sticky liquid, a melted or blackened connector, a cracked case.",
+        "Charging never stops: the charger stays red for a very long time, or the battery does not cool down after charging."
+      ]},
+      { type: "h2", text: "What to do straight away" },
+      { type: "list", items: [
+        "Stop using the bike and unplug the charger. Do not ride home with a swollen battery.",
+        "Do not press the case to see if it is soft. Do not open it, do not puncture it, do not clamp it.",
+        "Remove the battery from the bike if you can do so without forcing. If not, leave the bike away from everything.",
+        "Put it away from furniture, curtains and anything that burns. Best: outdoors, in the shade, on concrete or stone, not on wood or dry grass.",
+        "Do not charge it again. Do not put it back on the bike to discharge it either.",
+        "Watch it from a distance for a few hours. If it swells more, heats up or smokes, move away and call the fire service."
+      ]},
+      { type: "warning", text: "Never store a swollen battery in your home, an attached garage, a cellar or a car boot. Do not throw it in water and do not put it in the bin: it can catch fire later." },
+      { type: "h2", text: "Should you call the fire service?" },
+      { type: "p", text: "Yes, without hesitating, if the battery smokes, hisses, throws sparks, turns black, or if a fire has started. Move people and pets away, close the door of the room and call 112." },
+      { type: "warning", text: "Do not try to put out a burning lithium battery on your own with a bucket of water or a powder extinguisher. A battery fire can start again several hours later. Let the firefighters handle it, and tell them it is an e-bike battery." },
+      { type: "p", text: "If the battery is only swollen, with no smoke and no heat, there is no immediate danger. Still, get rid of it quickly (see below)." },
+      { type: "h2", text: "How to dispose of it safely" },
+      { type: "list", items: [
+        "Today or tomorrow, not \"at the weekend\". The longer a swollen battery stays in your home, the higher the risk.",
+        "Recycling centre: most accept e-bike batteries. Call before to confirm.",
+        "E-bike dealer or repair shop: many take batteries back, even from another brand.",
+        "Warranty: if the battery is less than two years old and you did nothing unusual, contact the seller. Do not post it: report it first.",
+        "Transport: lay it flat in a non-flammable container, away from passengers. Best is to carry it yourself, without shaking it.",
+        "Do not drop it in the supermarket battery bin or the recycling bin: it is too big for those channels."
+      ]},
+      { type: "h2", text: "Why does a battery swell?" },
+      { type: "p", text: "A battery swells when its cells produce gas inside the sealed case. The gas cannot escape, pressure rises and the plastic deforms." },
+      { type: "list", items: [
+        "Overheating: charging in very hot weather, a mismatched charger, a battery left in direct sunlight.",
+        "Deep discharge: a battery left at 0% for months, or a faulty BMS.",
+        "Damaged cell: a fall, a shock, water inside the case, or a factory defect.",
+        "Ageing: at the end of its life, some cells fail and swell."
+      ]},
+      { type: "p", text: "There is no home repair. A swollen battery never returns to normal: have it replaced by a professional." },
+      { type: "tip", text: "A swollen battery is dangerous, but a battery that stays at 100% or below 10% for days wears out much faster. Track your SoH in BatLife to see wear coming before it gets that far." },
+      { type: "h2", text: "How to stop it happening again" },
+      { type: "list", items: [
+        "Charge with the original charger, on a non-flammable surface, with the charger uncovered.",
+        "Never charge a cold battery or one below 0 °C: wait until it returns to room temperature.",
+        "Do not leave the battery at 100% for weeks: for long storage, keep it around 45%.",
+        "After a fall or a crash, check the case, the contacts and the mount before charging again.",
+        "Avoid unbranded chargers and batteries sold very cheaply on marketplaces.",
+        "Fit a smoke detector in the room where you charge, and never charge unattended on a sofa, a rug or a bed."
+      ]},
+      { type: "tip", text: "In good condition, your battery stays warm while charging and cools down quickly. If you doubt its health, read [how to read your battery's SoH](/understand-ebike-battery-soh) and [when to replace it](/ebike-battery-replacement-cost)." }
+    ]
+  },
 ];
 
 // Index par slug construit une seule fois : recherche en O(1) au lieu de .find() à chaque rendu.

@@ -67,6 +67,10 @@ const CTA_BY_PAIR = {
     fr: { title: "Configurez votre tension dans BatLife", text: "Entrez la tension et la capacité de votre batterie pour des estimations justes." },
     en: { title: "Set your voltage in BatLife", text: "Enter your battery's voltage and capacity for accurate estimates." },
   },
+  "battery-safety": {
+    fr: { title: "Vérifiez l'état de votre batterie", text: "BatLife estime la santé de votre batterie à chaque charge. Si elle faiblit, vous le voyez avant la panne." },
+    en: { title: "Check your battery's health", text: "BatLife estimates your battery's health after every charge. If it weakens, you see it before it fails." },
+  },
 };
 
 function Block({ block, id }) {

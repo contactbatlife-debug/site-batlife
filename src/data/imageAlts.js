@@ -1,6 +1,10 @@
 // Texte alternatif des images de couverture (/og/<pair>.jpg), par sujet et par langue.
 // Il décrit l'illustration pour les lecteurs d'écran et pour Google Images.
 const ALTS = {
+  "battery-safety": {
+    fr: "Batterie gonflée qui chauffe à côté d'un panneau d'avertissement",
+    en: "Swollen, overheating battery next to a warning triangle",
+  },
   "battery-voltage": {
     fr: "Batterie bleue à côté d'une jauge et d'une prise électrique",
     en: "Blue battery next to a gauge and an electric plug",

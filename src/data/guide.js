@@ -29,6 +29,12 @@ export const GUIDE_SECTIONS = [
     en: "4. Using BatLife",
     pairs: ["install-app", "configure-app"],
   },
+  {
+    key: "safety",
+    fr: "5. Sécurité",
+    en: "5. Safety",
+    pairs: ["battery-safety"],
+  },
 ];
 
 // Sujets voisins : lien « Pour aller plus loin » en fin d'article.
@@ -47,6 +53,7 @@ export const RELATED_PAIRS = {
   "replacement-cost": ["lifespan", "used-battery", "soh"],
   "install-app": ["configure-app", "soh", "calibration"],
   "configure-app": ["install-app", "calibration", "soh"],
+  "battery-safety": ["plugged-in", "reset", "lifespan"],
 };
 
 const byPair = new Map();
