@@ -9,6 +9,8 @@
 > Mise à jour du 16/12/2026 : 14 paires d'articles (28 pages), FAQ avec données structurées, image de partage par article, CTA adapté au sujet, accessibilité Lighthouse à 100, sélecteur de langue FR/EN sur l'accueil synchronisé avec le blog.
 >
 > Mise à jour du 19/12/2026 : images de couverture affichées dans les articles et sur les cartes, filigrane retiré des 14 images, sommaire cliquable dans les articles longs, signature de l'auteur en fin d'article, accueil qui montre les 3 derniers articles dans la langue du visiteur avec un lien vers l'autre langue, page « Guide complet » (`/guide`), page « À propos » (`/a-propos`), liens « Pour aller plus loin » en fin d'article, menu et pied de page en anglais sur les pages anglaises, texte alternatif sur toutes les images.
+>
+> Mise à jour du 22/12/2026 : 15 paires d'articles (30 pages), encadré « À retenir » en 3 points sur chaque article, cartes en WebP léger (600 × 315), article sécurité « batterie gonflée, chaude ou qui sent bizarre » FR/EN et section « 5. Sécurité » dans `/guide`.
 
 # 1. Stack technique
 
@@ -23,11 +25,11 @@
 - **URLs courtes :** le préfixe `/blog/` a été supprimé. Les articles sont servis à la racine (exemple : `/duree-vie-batterie-vae`).
 - **Redirections 301 :** fichier `_redirects` dans `public/` (`/blog/*  /:splat  301`). Vérifié : une ancienne URL redirige bien en 301.
 - **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD : `Article` sur chaque article, `FAQPage` en plus quand l'article a des questions fréquentes, et `Blog` avec la liste des sujets sur la page `/articles`.
-- **Images de partage et de couverture :** une image 1200×630 par sujet dans `public/og/` (14 JPEG), reprise dans `og:image` et le JSON-LD. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`). La même image s'affiche désormais **dans la page** : en tête de chaque article et sur les cartes de l'accueil, de la liste et des articles liés. Le filigrane « I am Sorry !!!!! » qui se trouvait dans le coin bas gauche des 14 images a été retiré (zone x 0-165, y 572-626 remplie par interpolation verticale du fond ; format 1200×630 conservé).
+- **Images de partage et de couverture :** une image 1200×630 par sujet dans `public/og/` (15 JPEG), reprise dans `og:image` et le JSON-LD. Les cartes utilisent en plus une version WebP légère 600×315 dans `public/og/card/` (15 images, 59 Ko au total), générée par `scripts/make-cards.mjs`. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`). La même image s'affiche désormais **dans la page** : en tête de chaque article et sur les cartes de l'accueil, de la liste et des articles liés. Le filigrane « I am Sorry !!!!! » qui se trouvait dans le coin bas gauche des 14 images a été retiré (zone x 0-165, y 572-626 remplie par interpolation verticale du fond ; format 1200×630 conservé).
 - **CSS intégré :** au build, la feuille de style est insérée dans le HTML ; plus de fichier CSS qui bloque l'affichage.
-- **Fichiers automatiques :** `sitemap.xml` (34 URL : accueil, `/articles`, `/guide` et `/a-propos` en FR et EN, et 28 articles), `rss.xml` (articles FR) et `rss-en.xml` (articles EN) sont générés à chaque build depuis `src/data/articles.js`.
+- **Fichiers automatiques :** `sitemap.xml` (36 URL : accueil, `/articles`, `/guide` et `/a-propos` en FR et EN, et 30 articles), `rss.xml` (15 articles FR) et `rss-en.xml` (15 articles EN) sont générés à chaque build depuis `src/data/articles.js`.
 - **Search Console :** sitemap soumis et URLs inspectées pour accélérer la réindexation.
-- **Bilingue :** balises `hreflang` en place sur les **14 paires** d'articles (28 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
+- **Bilingue :** balises `hreflang` en place sur les **15 paires** d'articles (30 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
 - **Page 404 :** vérifié en ligne, une URL inexistante renvoie un vrai code 404 avec la page « Page introuvable » (pas une page vide en 200).
 
 # 3. Fonctionnalités de l'interface
@@ -37,7 +39,7 @@
 - **Confort de lecture :** barre de progression en haut de page, estimation du temps de lecture, texte à 15 px sur mobile et 16 px sur ordinateur.
 - **Sommaire :** dans tout article qui a au moins 3 titres de section (`h2`), un encadré « Sommaire » cliquable (ou « Contents » en anglais) s'affiche avant le texte. Chaque entrée mène à son titre (ancres `#section-…`). Il est construit automatiquement à partir des titres : rien à saisir dans l'article.
 - **Signature :** chaque article se termine par « Écrit par Marc P., créateur de BatLife. » (en anglais : « Written by Marc P., creator of BatLife. »).
-- **Pages « Guide complet » et « À propos » :** `/guide` range les 14 sujets dans l'ordre de lecture (comprendre, entretenir, acheter, utiliser l'app) ; `/a-propos` présente l'auteur, ce que le blog n'est pas, la gratuité et l'adresse de contact. Les deux pages existent en FR et en EN, avec le bouton 🌐 du menu (même langue mémorisée que l'accueil).
+- **Pages « Guide complet » et « À propos » :** `/guide` range les 15 sujets dans l'ordre de lecture (comprendre, entretenir, acheter, utiliser l'app, sécurité) ; `/a-propos` présente l'auteur, ce que le blog n'est pas, la gratuité et l'adresse de contact. Les deux pages existent en FR et en EN, avec le bouton 🌐 du menu (même langue mémorisée que l'accueil).
 - **Liens entre articles :** un encadré « Pour aller plus loin » (ou « Go further ») en fin de texte, avant la FAQ, donne 3 liens vers les sujets voisins, dans la langue de l'article. Choix des voisins dans `src/data/guide.js` (`RELATED_PAIRS`).
 - **Texte alternatif des images :** une phrase par sujet et par langue dans `src/data/imageAlts.js`, utilisée en tête d'article et sur les cartes. Les lecteurs d'écran et Google Images disposent donc d'une description.
 - **Menu et pied de page sur les pages anglaises :** la langue du menu, du bouton « Ouvrir l'app » / « Open app » et du pied de page suit celle de l'article affiché (`src/App.jsx`, `viewLang`). Un article anglais est en anglais de haut en bas, même si l'interface est en français.
@@ -53,7 +55,7 @@
 
 # 4. Contenu publié
 
-**14 paires**, toutes en français et en anglais, soit **28 pages** (32 pages générées avec l'accueil, la liste, le guide et la page À propos).
+**15 paires**, toutes en français et en anglais, soit **30 pages** (34 pages générées avec l'accueil, la liste, le guide et la page À propos).
 
 1. Batterie qui se décharge toute seule
 2. Durée de vie d'une batterie VAE
@@ -69,6 +71,7 @@
 12. Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer) — *publié le 14/12/2026*
 13. Combien coûte une batterie de vélo électrique de remplacement ? — *publié le 16/12/2026*
 14. Tension d'une batterie de vélo électrique : 36 V, 48 V ou 52 V ? — *publié le 16/12/2026*
+15. Batterie qui gonfle, chauffe ou sent bizarre : que faire ? — *publié le 22/12/2026*
 
 **Rythme visé :** 1 article par semaine.
 
@@ -125,10 +128,10 @@ Ce que le code envoie déjà :
 
 ## c) Blog et SEO
 
-- **14 paires d'articles** bilingues publiées (28 pages).
-- Balises `hreflang` vérifiées dans le code généré : 3 balises sur chacun des 28 articles.
+- **15 paires d'articles** bilingues publiées (30 pages).
+- Balises `hreflang` vérifiées dans le code généré : 3 balises sur chacun des 30 articles.
 - FAQ (2 à 4 questions/réponses par article) avec données structurées `FAQPage`.
-- Une image de partage 1200×630 par sujet dans `public/og/` (14 JPEG), affichée aussi dans les pages (en-tête d'article et cartes) ; filigrane retiré des 14 images le 19/12/2026.
+- Une image de partage 1200×630 par sujet dans `public/og/` (15 JPEG), affichée aussi dans les pages (en-tête d'article et cartes) ; filigrane retiré des 14 images le 19/12/2026. Les cartes chargent une version WebP légère 600×315 dans `public/og/card/` (15 images, 59 Ko au total).
 - Sommaire cliquable automatique (dès 3 sections) et signature de l'auteur en bas de chaque article.
 - Accueil : 3 derniers articles dans la langue du visiteur, lien « English articles → » vers `/articles?lang=en`.
 - CTA avec UTM adapté au thème, et `topic` envoyé à Umami.
@@ -148,6 +151,7 @@ Ce que le code envoie déjà :
 - **19/12/2026 (suite) :** menu et pied de page en anglais sur les articles et les listes anglaises ; texte alternatif sur les 14 images ; page `/guide` ; page `/a-propos` ; encadré « Pour aller plus loin » avec 3 liens par article ; liens Guide / À propos / Articles dans le pied de page ; 32 pages + sitemap à 34 URL.
 - **20/12/2026 :** images `/og` refaites sans filigrane dans Photoshop ; `/articles`, `/guide` et `/a-propos` suivent l'adresse (FR sans paramètre, EN avec `?lang=en`) : titre, description, `lang`, `og:locale`, JSON-LD et liens ; canonique de `/articles` inchangé ; bouton 🌐 sans `localStorage` sur ces pages ; mise en ligne vérifiée ; sitemap : ajout de `/guide?lang=en` et `/a-propos?lang=en` avec les balises `hreflang` fr, en et x-default (34 URL).
 - **22/12/2026 :** encadré « À retenir » (3 points clés par article, champ `keyPoints`, « Key takeaways » en anglais) sur les 28 articles (commit `5567037`) ; images WebP légères 600 × 315 pour les cartes (`public/og/card/`, 14 images, 56 Ko au total, `scripts/make-cards.mjs`), les JPG 1200 × 630 restent pour le haut d'article et le partage (commit `6b298e0`) ; les deux sont en ligne.
+- **22/12/2026 (suite) :** article sécurité « Batterie qui gonfle, chauffe ou sent bizarre : que faire ? » en FR et EN (commit `bcc2abd`) ; nouvelle couverture `public/og/battery-safety.jpg` et sa carte WebP ; section « 5. Sécurité » / « 5. Safety » dans `/guide` ; total : 15 paires, 30 articles, 15 images ; build à 34 pages, sitemap à 36 URL, RSS à 15 articles par langue ; en ligne et vérifié.
 
 # 9. Feuille de route
 
@@ -155,7 +159,7 @@ Ce que le code envoie déjà :
 
 - Publier la vidéo hivernale sur les réseaux sociaux.
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
-- Renvoyer `sitemap.xml` dans Search Console (34 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 28 articles ; Search Console peut encore signaler d'anciennes paires.
+- Renvoyer `sitemap.xml` dans Search Console (36 URL) et contrôler les rapports `hreflang`. Le code est bon sur les 30 articles ; Search Console peut encore signaler d'anciennes paires.
 - Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
 - Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
 

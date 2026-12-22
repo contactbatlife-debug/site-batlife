@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 22 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images et la langue pilotée par l'adresse sont commités, poussés et en ligne.
+Mis à jour le 22 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP et l'article sécurité sont commités, poussés et en ligne.
 
 ---
 
@@ -54,8 +54,10 @@ Mis à jour le 22 décembre 2026 : les lots accessibilité, contenu, images, som
 ## Mise à jour du 22 décembre 2026
 
 - **Encadré « À retenir »** : chaque article affiche 3 points clés en haut, entre l'image de couverture et le sommaire. Les phrases sont dans le champ `keyPoints` de `src/data/articles.js`, dans la langue de l'article. Titre « À retenir » en FR, « Key takeaways » en EN. Commit `5567037`.
-- **Images WebP des cartes** : les cartes d'articles (accueil, `/articles`, « À lire aussi ») chargent 14 images WebP 600 × 315 dans `public/og/card/` (2 à 8 Ko chacune, 56 Ko au total, contre 497 Ko pour les JPG). Elles sont générées depuis les JPG 1200 × 630 par `scripts/make-cards.mjs` (`cardCoverFor` dans `src/lib/seo.js`). Le haut d'article et `og:image` gardent le JPG 1200 × 630. Commit `6b298e0`.
-- **Commits** : `5567037` (encadré « À retenir ») et `6b298e0` (WebP des cartes), poussés sur `main` et déployés. Vérifié en ligne : 28 encadrés (14 FR, 14 EN), 14 WebP en `200 image/webp`, JPG et `og:image` inchangés.
+- **Images WebP des cartes** : les cartes d'articles (accueil, `/articles`, « À lire aussi ») chargent 15 images WebP 600 × 315 dans `public/og/card/` (2 à 8 Ko chacune, 59 Ko au total, contre 513 Ko pour les JPG). Elles sont générées depuis les JPG 1200 × 630 par `scripts/make-cards.mjs` (`cardCoverFor` dans `src/lib/seo.js`). Le haut d'article et `og:image` gardent le JPG 1200 × 630. Commit `6b298e0`.
+- **Article sécurité** : « Batterie qui gonfle, chauffe ou sent bizarre : que faire ? » en FR (`/batterie-vae-gonflee-chaude-que-faire`) et « Battery swelling, overheating or smelling odd: what should you do? » en EN (`/ebike-battery-swollen-hot-smell`). Signes d'alerte, gestes immédiats, appel aux pompiers (18 ou 112), mise au rebut, causes et prévention. Nouvelle couverture `public/og/battery-safety.jpg` (1200 × 630, 16,6 Ko) et sa carte WebP (3,3 Ko), texte alternatif, CTA du sujet, liens « Pour aller plus loin ». Section « 5. Sécurité » / « 5. Safety » ajoutée dans `/guide` (`GUIDE_SECTIONS`). Commit `bcc2abd`.
+- **Totaux** : 15 paires FR/EN, soit 30 articles ; 15 images de couverture JPG et 15 cartes WebP ; build à 34 pages + 404 + RSS + sitemap à 36 URL ; RSS à 15 articles par langue.
+- **Commits** : `83ddefd` (corrections d'audit), `5567037` (encadré « À retenir »), `6b298e0` (WebP des cartes), `ab1e2c2` (docs) et `bcc2abd` (article sécurité), poussés sur `main` et déployés. Vérifié en ligne : 30 encadrés (15 FR, 15 EN), 15 WebP en `200 image/webp`, les 2 pages de l'article sécurité en `200` avec `hreflang`, FAQ et `og:image`, JPG et `og:image` inchangés.
 
 ---
 
@@ -129,7 +131,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
-   - Google Search Console : renvoyez `sitemap.xml` (34 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
+   - Google Search Console : renvoyez `sitemap.xml` (36 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
@@ -145,8 +147,8 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images par interpolation), `33fc07c` (encadré « Vous débutez ? » sur l'accueil), `2f58301` (liste FR par défaut, date de mise à jour, liens dans l'article hiver), `436ec49` (images remplacées, filigrane revenu), `56b4d96`, `a5e2bb3` (corrections du 19/12), `5d757e2` (README court), `d78786f` (filigrane retiré des 14 images dans Photoshop), `a885845` (langue de `/articles`, `/guide` et `/a-propos` pilotée par l'adresse).
+- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images par interpolation), `33fc07c` (encadré « Vous débutez ? » sur l'accueil), `2f58301` (liste FR par défaut, date de mise à jour, liens dans l'article hiver), `436ec49` (images remplacées, filigrane revenu), `56b4d96`, `a5e2bb3` (corrections du 19/12), `5d757e2` (README court), `d78786f` (filigrane retiré des 14 images dans Photoshop), `a885845` (langue de `/articles`, `/guide` et `/a-propos` pilotée par l'adresse), `83ddefd` (audit), `5567037` (encadré « À retenir »), `6b298e0` (WebP des cartes), `ab1e2c2` (docs), `bcc2abd` (article sécurité).
 - Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec ces changements (32 pages, 28 articles, `/guide`, `/a-propos`, sitemap à 34 URL).
+- `dist/` est reconstruit avec ces changements (34 pages, 30 articles, `/guide` à 5 sections, `/a-propos`, sitemap à 36 URL).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
