@@ -59,6 +59,10 @@ Mis à jour le 22 décembre 2026 : les lots accessibilité, contenu, images, som
 - **Totaux** : 15 paires FR/EN, soit 30 articles ; 15 images de couverture JPG et 15 cartes WebP ; build à 34 pages + 404 + RSS + sitemap à 36 URL ; RSS à 15 articles par langue.
 - **Commits** : `83ddefd` (corrections d'audit), `5567037` (encadré « À retenir »), `6b298e0` (WebP des cartes), `ab1e2c2` (docs) et `bcc2abd` (article sécurité), poussés sur `main` et déployés. Vérifié en ligne : 30 encadrés (15 FR, 15 EN), 15 WebP en `200 image/webp`, les 2 pages de l'article sécurité en `200` avec `hreflang`, FAQ et `og:image`, JPG et `og:image` inchangés.
 
+## Surveillance de `public/og` (23 décembre 2026)
+
+Les images `public/og/*.jpg` et `public/og/card/*.webp` sont maintenant sous surveillance. Le script d'installation `scripts/og-watch-setup.ps1` (à lancer en administrateur, une seule fois) active l'audit Windows des échecs d'écriture, retire le droit d'écriture sur les 30 images et installe la tâche planifiée. Le veilleur `scripts/og-watch.ps1` tourne en tâche de fond sous le compte SYSTEM, par la tâche planifiée `BatLife-OgWatch`, relancée à chaque démarrage de Windows. Il note dans le journal `scripts/og-watch.log` chaque modification, chaque changement de contenu et chaque tentative refusée, avec l'heure, le fichier, les droits demandés et le nom du programme. Les journaux `scripts/og-watch.log` et `scripts/og-watch-setup.log` sont ignorés par Git (`*.log`). Pour modifier une image, retirez d'abord le refus d'écriture (`icacls "public\og\<nom>.jpg" /remove:d *S-1-1-0`), puis relancez le script d'installation en administrateur. Commit `80f9a26`.
+
 ---
 
 ## 1. Ce qui a été fait
