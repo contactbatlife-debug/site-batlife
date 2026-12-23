@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 22 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP et l'article sécurité sont commités, poussés et en ligne.
+Mis à jour le 23 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés, sauf le commit `9be3b8a` (rapport), encore local.
 
 ---
 
@@ -151,7 +151,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## 3. État actuel du dossier
 
-- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images par interpolation), `33fc07c` (encadré « Vous débutez ? » sur l'accueil), `2f58301` (liste FR par défaut, date de mise à jour, liens dans l'article hiver), `436ec49` (images remplacées, filigrane revenu), `56b4d96`, `a5e2bb3` (corrections du 19/12), `5d757e2` (README court), `d78786f` (filigrane retiré des 14 images dans Photoshop), `a885845` (langue de `/articles`, `/guide` et `/a-propos` pilotée par l'adresse), `83ddefd` (audit), `5567037` (encadré « À retenir »), `6b298e0` (WebP des cartes), `ab1e2c2` (docs), `bcc2abd` (article sécurité).
+- Commits en ligne : `2e3e70f` et `72832bd` (14 décembre), `8ffa087` puis `3444901` (Umami), `107564e` (contraste, titres, index des slugs, skill React), `defdc93` (titre du cadre Instagram), `6bd104b` (FAQ, nouveaux sujets, images, CTA par sujet, lien d'évitement, CSS intégré), `da8ab27` (sélecteur de langue FR/EN sur l'accueil), `7e21293` (synchronisation blog/accueil), `9c8b67a` (images de couverture, sommaire, accueil par langue, signature), `508fdfe` (filigrane retiré des 14 images par interpolation), `33fc07c` (encadré « Vous débutez ? » sur l'accueil), `2f58301` (liste FR par défaut, date de mise à jour, liens dans l'article hiver), `436ec49` (images remplacées, filigrane revenu), `56b4d96`, `a5e2bb3` (corrections du 19/12), `5d757e2` (README court), `d78786f` (filigrane retiré des 14 images dans Photoshop), `a885845` (langue de `/articles`, `/guide` et `/a-propos` pilotée par l'adresse), `83ddefd` (audit), `5567037` (encadré « À retenir »), `6b298e0` (WebP des cartes), `ab1e2c2` (docs), `bcc2abd` (article sécurité), `80f9a26` (surveillance de `public/og`) et `9be3b8a` (surveillance dans le rapport, pas encore poussé).
 - Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
 - `dist/` est reconstruit avec ces changements (34 pages, 30 articles, `/guide` à 5 sections, `/a-propos`, sitemap à 36 URL).
