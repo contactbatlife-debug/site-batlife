@@ -93,16 +93,25 @@ const vite = await createServer({
 const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
 
 // ✅ Correction : /articles et /:slug (plus de /blog/)
-// ✅ Routes avec le préfixe /fr/
-// ✅ Retour à la normale : routes à la racine
-const routes = ["/", "/articles", "/guide", "/a-propos", ...articles.map((a) => `/${a.slug}`)];
+// ✅ Pages bilingues : FR à la racine, EN sous /en/ (/en/articles, /en/guide, /en/about)
+const routes = [
+  "/",
+  "/articles",
+  "/en/articles",
+  "/guide",
+  "/en/guide",
+  "/a-propos",
+  "/en/about",
+  ...articles.map((a) => `/${a.slug}`),
+];
 for (const route of routes) {
   const head = headForRoute(route);
   const html = fillTemplate(template, head, render(route));
-  // Fichiers PLATS (slug.html) : Cloudflare Pages sert alors /slug SANS slash final,
+  // Fichiers PLATS (slug.html, en/guide.html) : Cloudflare Pages sert alors /slug et /en/guide SANS slash final,
   // ce qui aligne URL servie = canonical = sitemap (fin des doublons avec/sans slash).
   const file = route === "/" ? "index.html" : route.slice(1) + ".html";
   const dest = path.join(dist, file);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);
   console.log(`  ✔ ${route.padEnd(42)} → dist/${file} (${(html.length / 1024).toFixed(1)} Ko)`);
 }
@@ -162,19 +171,19 @@ console.log("  ✔ flux RSS EN                                → dist/rss-en.xm
 
 // --- Sitemap --------------------------------------------------
 const lastmod = sorted[0].date;
-// Pages bilingues par l'adresse : FR sans paramètre, EN avec ?lang=en.
+// Pages bilingues par l'adresse : FR sans préfixe, EN sous /en/.
 // Chaque version porte les trois balises hreflang (fr, en, x-default).
-// Date de dernière modification réelle de ces deux pages (textes FR/EN finalisés le 20/12/2026).
+// Date de dernière modification réelle de ces pages (adresses EN séparées, le 24/12/2026).
 const langPages = [
-  { path: "/guide", priority: "0.9", lastmod: "2026-12-20" },
-  { path: "/a-propos", priority: "0.5", lastmod: "2026-12-20" },
+  { fr: "/articles", en: "/en/articles", priority: "0.9", lastmod: "2026-12-24" },
+  { fr: "/guide", en: "/en/guide", priority: "0.9", lastmod: "2026-12-24" },
+  { fr: "/a-propos", en: "/en/about", priority: "0.5", lastmod: "2026-12-24" },
 ];
 const urls = [
   { loc: `${SITE.url}/`, lastmod, priority: "1.0" },
-  { loc: `${SITE.url}/articles`, lastmod, priority: "0.9" },
   ...langPages.flatMap((p) => {
-    const fr = `${SITE.url}${p.path}`;
-    const en = `${fr}?lang=en`;
+    const fr = `${SITE.url}${p.fr}`;
+    const en = `${SITE.url}${p.en}`;
     const alternates = [
       { hreflang: "fr", href: fr },
       { hreflang: "en", href: en },

@@ -228,7 +228,7 @@ export default function Article() {
         <div className="h-full transition-[width] duration-150" style={{ width: `${progress}%`, background: "linear-gradient(90deg,#38bdf8,#818cf8,#4ade80)" }} />
       </div>
 
-      <Link to="/articles" className="inline-block text-sm mb-6 fade-up" style={{ color: "var(--accent-cyan)" }}>
+      <Link to={withLang("/articles", article.lang === "en")} className="inline-block text-sm mb-6 fade-up" style={{ color: "var(--accent-cyan)" }}>
         {article.lang === "en" ? "← All articles" : "← Tous les articles"}
       </Link>
 

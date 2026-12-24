@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
+import { langFromPath, withLang } from "../lib/lang";
 
 // Les catégories anglaises sont les mêmes thèmes que les françaises :
 // on les regroupe sous un seul libellé quand on affiche les deux langues.
@@ -21,12 +22,13 @@ const LANGS = [
 export default function Blog() {
   const [query, setQuery] = useState("");
   // La langue du filtre ET de la page suit uniquement l'adresse :
-  // /articles (FR), /articles?lang=fr (FR), /articles?lang=en (EN), /articles?lang=all (FR + EN).
+  // /articles (FR), /en/articles (EN), /articles?lang=all (FR + EN).
   // Pas d'état local : le menu, le titre de l'onglet et la liste restent toujours d'accord.
-  const { search } = useLocation();
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const urlLang = new URLSearchParams(search).get("lang");
-  const lang = urlLang === "en" || urlLang === "fr" || urlLang === "all" ? urlLang : "fr";
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const filterAll = cleanPath === "/articles" && new URLSearchParams(search).get("lang") === "all";
+  const lang = filterAll ? "all" : langFromPath(cleanPath);
   const [category, setCategory] = useState(null); // null = tous les thèmes
 
   const isEn = lang === "en";
@@ -34,7 +36,7 @@ export default function Blog() {
   const pickLang = (key) => {
     setCategory(null);
     // L'adresse porte le filtre choisi.
-    const to = key === "all" ? "/articles?lang=all" : key === "en" ? "/articles?lang=en" : "/articles";
+    const to = key === "all" ? "/articles?lang=all" : withLang("/articles", key === "en");
     navigate(to, { replace: true });
   };
   // Textes de la page : ils suivent la langue de l'adresse.

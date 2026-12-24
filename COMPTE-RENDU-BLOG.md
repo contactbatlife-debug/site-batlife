@@ -27,7 +27,7 @@
 - **Métadonnées dynamiques :** chaque page pré-rendue contient son propre `<title>`, sa description, sa balise `canonical` et ses données structurées JSON-LD : `Article` sur chaque article, `FAQPage` en plus quand l'article a des questions fréquentes, et `Blog` avec la liste des sujets sur la page `/articles`.
 - **Images de partage et de couverture :** une image 1200×630 par sujet dans `public/og/` (15 JPEG), reprise dans `og:image` et le JSON-LD. Les cartes utilisent en plus une version WebP légère 600×315 dans `public/og/card/` (15 images, 59 Ko au total), générée par `scripts/make-cards.mjs`. Le chemin est déduit du champ `pair` de l'article (`/og/<pair>.jpg`). La même image s'affiche désormais **dans la page** : en tête de chaque article et sur les cartes de l'accueil, de la liste et des articles liés. Le filigrane « I am Sorry !!!!! » qui se trouvait dans le coin bas gauche des 14 images a été retiré (zone x 0-165, y 572-626 remplie par interpolation verticale du fond ; format 1200×630 conservé).
 - **CSS intégré :** au build, la feuille de style est insérée dans le HTML ; plus de fichier CSS qui bloque l'affichage.
-- **Fichiers automatiques :** `sitemap.xml` (36 URL : accueil, `/articles`, `/guide` et `/a-propos` en FR et EN, et 30 articles), `rss.xml` (15 articles FR) et `rss-en.xml` (15 articles EN) sont générés à chaque build depuis `src/data/articles.js`.
+- **Fichiers automatiques :** `sitemap.xml` (37 URL : accueil, `/articles` et `/en/articles`, `/guide` et `/en/guide`, `/a-propos` et `/en/about`, et 30 articles), `rss.xml` (15 articles FR) et `rss-en.xml` (15 articles EN) sont générés à chaque build depuis `src/data/articles.js`.
 - **Search Console :** sitemap soumis et URLs inspectées pour accélérer la réindexation.
 - **Bilingue :** balises `hreflang` en place sur les **15 paires** d'articles (30 pages), soit 3 balises par page (`fr`, `en`, `x-default`). Vérifié sur le build : 3 balises sur chaque article, aucune page sans paire.
 - **Page 404 :** vérifié en ligne, une URL inexistante renvoie un vrai code 404 avec la page « Page introuvable » (pas une page vide en 200).
@@ -55,7 +55,7 @@
 
 # 4. Contenu publié
 
-**15 paires**, toutes en français et en anglais, soit **30 pages** (34 pages générées avec l'accueil, la liste, le guide et la page À propos).
+**15 paires**, toutes en français et en anglais, soit **30 pages** (37 pages générées avec l'accueil, la liste, le guide et la page À propos en FR et EN).
 
 1. Batterie qui se décharge toute seule
 2. Durée de vie d'une batterie VAE
@@ -152,6 +152,7 @@ Ce que le code envoie déjà :
 - **20/12/2026 :** images `/og` refaites sans filigrane dans Photoshop ; `/articles`, `/guide` et `/a-propos` suivent l'adresse (FR sans paramètre, EN avec `?lang=en`) : titre, description, `lang`, `og:locale`, JSON-LD et liens ; canonique de `/articles` inchangé ; bouton 🌐 sans `localStorage` sur ces pages ; mise en ligne vérifiée ; sitemap : ajout de `/guide?lang=en` et `/a-propos?lang=en` avec les balises `hreflang` fr, en et x-default (34 URL).
 - **22/12/2026 :** encadré « À retenir » (3 points clés par article, champ `keyPoints`, « Key takeaways » en anglais) sur les 28 articles (commit `5567037`) ; images WebP légères 600 × 315 pour les cartes (`public/og/card/`, 14 images, 56 Ko au total, `scripts/make-cards.mjs`), les JPG 1200 × 630 restent pour le haut d'article et le partage (commit `6b298e0`) ; les deux sont en ligne.
 - **22/12/2026 (suite) :** article sécurité « Batterie qui gonfle, chauffe ou sent bizarre : que faire ? » en FR et EN (commit `bcc2abd`) ; nouvelle couverture `public/og/battery-safety.jpg` et sa carte WebP ; section « 5. Sécurité » / « 5. Safety » dans `/guide` ; total : 15 paires, 30 articles, 15 images ; build à 34 pages, sitemap à 36 URL, RSS à 15 articles par langue ; en ligne et vérifié.
+- **24/12/2026 :** pages anglaises sur de vraies adresses : `/en/articles`, `/en/guide`, `/en/about` (au lieu de `?lang=en`) ; HTML pré-rendu, titre, description, `lang`, `og:locale`, canonique et JSON-LD en anglais ; redirection des anciennes adresses `?lang=en` ; sitemap à 37 URL sans `?lang=` ; build à 37 pages.
 
 # 9. Feuille de route
 

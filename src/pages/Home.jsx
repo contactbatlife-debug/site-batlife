@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
+import { withLang } from "../lib/lang";
 
 const WEB_APP_URL = "https://batlife.app/?utm_source=blog&utm_medium=hero&utm_campaign=home";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=app.batlife.twa";
@@ -29,7 +30,7 @@ const T = {
     guideText: "Le guide complet range les 14 sujets dans l'ordre : comprendre, entretenir, acheter, utiliser l'app.",
     guideLink: "Ouvrir le guide complet →",
     otherLang: "English articles →",
-    otherLangTo: "/articles?lang=en",
+    otherLangTo: "/en/articles",
     privacyTitle: "🔒 Vos données restent chez vous",
     privacyText: "BatLife fonctionne entièrement en local sur votre appareil. Aucun compte, aucun tracking, aucun serveur. Vous pouvez exporter une sauvegarde JSON ou CSV à tout moment pour changer d'appareil en toute sérénité.",
   },
@@ -55,7 +56,7 @@ const T = {
     guideText: "The complete guide puts the 14 topics in order: understand, care, buy, use the app.",
     guideLink: "Open the complete guide →",
     otherLang: "Articles en français →",
-    otherLangTo: "/articles?lang=fr",
+    otherLangTo: "/articles",
     privacyTitle: "🔒 Your data stays with you",
     privacyText: "BatLife runs entirely on your device. No account, no tracking, no server. You can export a JSON or CSV backup at any time to switch devices with peace of mind.",
   },
@@ -149,7 +150,7 @@ export default function Home({ uiLang = "fr" }) {
       <section className="rounded-2xl p-5 fade-up" style={{ background: "rgba(56,189,248,0.08)", border: "0.5px solid rgba(56,189,248,0.3)" }}>
         <h2 className="text-base font-bold mb-1" style={{ color: "var(--text-primary)" }}>{t.guideTitle}</h2>
         <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--text-secondary)" }}>{t.guideText}</p>
-        <Link to="/guide" className="text-sm font-semibold underline underline-offset-2" style={{ color: "var(--accent-cyan)" }}>{t.guideLink}</Link>
+        <Link to={withLang("/guide", isEn)} className="text-sm font-semibold underline underline-offset-2" style={{ color: "var(--accent-cyan)" }}>{t.guideLink}</Link>
       </section>
 
       {/* Fonctionnalités */}
@@ -175,7 +176,7 @@ export default function Home({ uiLang = "fr" }) {
           <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>{t.latest}</h2>
           <div className="flex items-center gap-4 text-sm font-semibold">
             <Link to={t.otherLangTo} className="hover:underline" style={{ color: "var(--text-label)" }}>{t.otherLang}</Link>
-            <Link to="/articles" style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
+            <Link to={withLang("/articles", isEn)} style={{ color: "var(--accent-cyan)" }}>{t.allArticles}</Link>
           </div>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">

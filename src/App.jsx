@@ -4,7 +4,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SEO from "./components/SEO";
 import { articlesBySlug } from "./data/articles";
-import { langParam, URL_LANG_PAGES, withLang } from "./lib/lang";
+import { langFromPath, langParam, URL_LANG_PAGES, withLang } from "./lib/lang";
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import Article from "./pages/Article";
@@ -55,24 +55,30 @@ export default function App() {
   }, []);
   // Langue du menu, du pied de page et des pages :
   // - un article suit sa propre langue ;
-  // - /articles, /guide et /a-propos suivent uniquement l'adresse (FR sans paramètre, EN avec ?lang=en) ;
+  // - /articles, /guide et /a-propos suivent uniquement l'adresse (FR sans préfixe, EN sous /en/) ;
   // - le reste suit la langue du visiteur (localStorage).
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const currentArticle = articlesBySlug.get(pathname.replace(/^\/+/, ""));
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   const urlOnly = URL_LANG_PAGES.includes(cleanPath);
-  const queryLang = urlOnly ? langParam(search) : null;
-  const viewLang = currentArticle?.lang || queryLang || (urlOnly ? "fr" : uiLang);
-  // Bouton 🌐 : choix explicite. Sur /articles, /guide et /a-propos, il change seulement ?lang=.
+  const viewLang = currentArticle?.lang || (urlOnly ? langFromPath(cleanPath) : uiLang);
+  // Anciennes adresses ?lang=en|fr → redirection vers la vraie adresse /en/... ou /...
+  useEffect(() => {
+    if (!urlOnly) return;
+    const query = langParam(search);
+    if (!query) return;
+    const pathLang = langFromPath(cleanPath);
+    if (query !== pathLang) navigate(withLang(cleanPath, query === "en"), { replace: true });
+  }, [urlOnly, cleanPath, search, navigate]);
+  // Bouton 🌐 : choix explicite. Sur les pages bilingues, il mène à l'adresse de l'autre langue.
   const toggleViewLang = useCallback(() => {
     if (urlOnly) {
-      navigate(queryLang === "en" ? cleanPath : withLang(cleanPath, true));
+      navigate(withLang(cleanPath, langFromPath(cleanPath) === "fr"));
       return;
     }
     changeLang(viewLang === "en" ? "fr" : "en");
-    if (queryLang) navigate(cleanPath);
-  }, [urlOnly, viewLang, queryLang, cleanPath, changeLang, navigate]);
+  }, [urlOnly, viewLang, cleanPath, changeLang, navigate]);
 
   return (
     <div className="min-h-screen flex flex-col relative">
@@ -91,8 +97,11 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home uiLang={uiLang} />} />
           <Route path="/articles" element={<Blog uiLang={viewLang} />} />
+          <Route path="/en/articles" element={<Blog uiLang={viewLang} />} />
           <Route path="/guide" element={<Guide uiLang={viewLang} />} />
+          <Route path="/en/guide" element={<Guide uiLang={viewLang} />} />
           <Route path="/a-propos" element={<About uiLang={viewLang} />} />
+          <Route path="/en/about" element={<About uiLang={viewLang} />} />
           <Route path="/:slug" element={<Article />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

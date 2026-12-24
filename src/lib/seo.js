@@ -6,7 +6,6 @@
 // Toute nouvelle page/route doit être décrite ici.
 // ============================================================
 import articles, { articlesBySlug } from "../data/articles.js";
-import { langParam } from "./lang.js";
 
 export const SITE = {
   name: "BatLife",
@@ -56,15 +55,13 @@ export const slugTranslations = (() => {
  * Retourne les métadonnées complètes d'une route (chemin sans origine).
  * { title, description, canonical, robots, ogType, image, publishedTime, modifiedTime, alternates, jsonld }
  */
-export function headForRoute(pathname, search = "") {
+export function headForRoute(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  // Langue lue dans l'adresse (?lang=en) pour /articles, /guide et /a-propos.
-  const queryLang = langParam(search);
   const canonical = abs(path);
-  const alternatesFor = (frUrl, enUrl) => [
-    { hreflang: "fr", href: frUrl },
-    { hreflang: "en", href: enUrl },
-    { hreflang: "x-default", href: frUrl },
+  const alternatesFor = (frPath, enPath) => [
+    { hreflang: "fr", href: abs(frPath) },
+    { hreflang: "en", href: abs(enPath) },
+    { hreflang: "x-default", href: abs(frPath) },
   ];
 
   const base = {
@@ -92,10 +89,10 @@ export function headForRoute(pathname, search = "") {
   // 1. Page d'accueil
   if (path === "/") return base;
 
-  // 2. Page de liste des articles — texte FR par défaut, EN avec ?lang=en.
-  // Le canonique reste /articles dans les deux cas : ?lang= n'est qu'un filtre.
-  if (path === "/articles") {
-    const isEn = queryLang === "en";
+  // 2. Page de liste des articles — FR sur /articles, EN sur /en/articles.
+  // Le filtre « FR + EN » (/articles?lang=all) reste un filtre de /articles.
+  if (path === "/articles" || path === "/en/articles") {
+    const isEn = path === "/en/articles";
     const title = isEn
       ? `The BatLife blog: e-bike & scooter battery guides | ${SITE.name}`
       : `Blog : guides batterie VAE & trottinette | ${SITE.name}`;
@@ -106,6 +103,7 @@ export function headForRoute(pathname, search = "") {
       ...base,
       title,
       description,
+      alternates: alternatesFor("/articles", "/en/articles"),
       lang: isEn ? "en" : "fr",
       ogLocale: isEn ? "en_US" : "fr_FR",
       jsonld: {
@@ -128,56 +126,52 @@ export function headForRoute(pathname, search = "") {
     };
   }
 
-  // 2b. Page « Guide complet » — texte FR par défaut, EN avec ?lang=en
-  if (path === "/guide") {
-    const isEn = queryLang === "en";
+  // 2b. Page « Guide complet » — FR sur /guide, EN sur /en/guide.
+  if (path === "/guide" || path === "/en/guide") {
+    const isEn = path === "/en/guide";
     const title = isEn
       ? `The complete e-bike battery guide | ${SITE.name}`
       : `Guide complet de la batterie VAE | ${SITE.name}`;
     const description = isEn
       ? "The complete guide: understanding SoH, winter storage, calibration, checking a used battery, using BatLife. Every article in order."
       : "Le guide complet : comprendre le SoH, l'hivernage, la calibration, vérifier une batterie d'occasion, utiliser BatLife. Tous les articles dans l'ordre.";
-    const enUrl = abs("/guide?lang=en");
     return {
       ...base,
       title,
       description,
-      canonical: isEn ? enUrl : canonical,
       lang: isEn ? "en" : "fr",
       ogLocale: isEn ? "en_US" : "fr_FR",
-      alternates: alternatesFor(canonical, enUrl),
+      alternates: alternatesFor("/guide", "/en/guide"),
       jsonld: {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         name: isEn ? "The complete e-bike battery guide" : "Guide complet de la batterie VAE",
-        url: isEn ? enUrl : canonical,
+        url: canonical,
         description,
         inLanguage: isEn ? "en-US" : "fr-FR",
       },
     };
   }
 
-  // 2c. Page « À propos » — texte FR par défaut, EN avec ?lang=en
-  if (path === "/a-propos") {
-    const isEn = queryLang === "en";
+  // 2c. Page « À propos » — FR sur /a-propos, EN sur /en/about.
+  if (path === "/a-propos" || path === "/en/about") {
+    const isEn = path === "/en/about";
     const title = isEn ? `About BatLife | ${SITE.name}` : `À propos | ${SITE.name}`;
     const description = isEn
       ? "Who writes the BatLife blog: Marc P., creator of the app. A free blog, with no ads and no data collection."
       : "Qui écrit sur le blog BatLife : Marc P., créateur de l'application. Un blog gratuit, sans publicité et sans collecte de données.";
-    const enUrl = abs("/a-propos?lang=en");
     return {
       ...base,
       title,
       description,
-      canonical: isEn ? enUrl : canonical,
       lang: isEn ? "en" : "fr",
       ogLocale: isEn ? "en_US" : "fr_FR",
-      alternates: alternatesFor(canonical, enUrl),
+      alternates: alternatesFor("/a-propos", "/en/about"),
       jsonld: {
         "@context": "https://schema.org",
         "@type": "AboutPage",
         name: title,
-        url: isEn ? enUrl : canonical,
+        url: canonical,
         description,
         inLanguage: isEn ? "en-US" : "fr-FR",
         mainEntity: { "@type": "Organization", name: SITE.name, url: abs("/") },

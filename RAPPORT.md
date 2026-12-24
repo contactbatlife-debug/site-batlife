@@ -135,7 +135,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
-   - Google Search Console : renvoyez `sitemap.xml` (36 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
+   - Google Search Console : renvoyez `sitemap.xml` (37 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
@@ -154,5 +154,15 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 - Historique des commits : cette liste n'est plus tenue à jour ici. Pour voir tous les commits en ligne, avec leur numéro et leur message, lancez `git log --oneline` ou ouvrez la page Commits du dépôt GitHub.
 - Dossier de travail propre : rien en attente de commit.
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec ces changements (34 pages, 30 articles, `/guide` à 5 sections, `/a-propos`, sitemap à 36 URL).
+- `dist/` est reconstruit avec ces changements (37 pages, 30 articles, `/guide` à 5 sections, `/a-propos`, `/en/articles`, `/en/guide`, `/en/about`, sitemap à 37 URL).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
+
+---
+
+## Mise à jour du 24 décembre 2026
+
+- **Pages anglaises sur de vraies adresses** : `/en/articles`, `/en/guide` et `/en/about` remplacent `/articles?lang=en`, `/guide?lang=en` et `/a-propos?lang=en`. Chaque page est pré-rendue en anglais (HTML, `<title>`, description, `lang`, `og:locale`, canonique auto-référente, JSON-LD).
+- **Redirections** : une visite sur une ancienne adresse `?lang=en` (ou `?lang=fr`) mène à la nouvelle adresse via JavaScript ; les liens internes, le bouton 🌐, le menu et le pied de page utilisent les nouvelles adresses.
+- **Sitemap** : plus aucun `?lang=` ; 37 URL, avec `/articles` et `/en/articles`, `/guide` et `/en/guide`, `/a-propos` et `/en/about`, chacun avec les trois balises `hreflang` (fr, en, x-default).
+- **Filtre de langue de la liste** : `/articles` (FR), `/en/articles` (EN), `/articles?lang=all` (FR + EN).
+- **Vérifié après build** : 37 pages, 37 `<url>` dans le sitemap, aucun `?lang=`, HTML anglais et canoniques corrects sur les trois pages EN ; servi en local en `200` sur `/en/articles`, `/en/guide` et `/en/about`.

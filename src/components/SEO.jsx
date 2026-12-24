@@ -39,10 +39,10 @@ function upsertAlternate(href, hrefLang) {
 }
 
 export default function SEO() {
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const head = headForRoute(pathname, search);
+    const head = headForRoute(pathname);
 
     // ➕ NOUVEAU : Nettoyer les balises hreflang (sans toucher au lien RSS alternate)
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
@@ -82,7 +82,7 @@ export default function SEO() {
 
     const ld = document.getElementById("seo-jsonld");
     if (ld) ld.textContent = head.jsonld ? JSON.stringify(head.jsonld) : "";
-  }, [pathname, search]);
+  }, [pathname]);
 
   return null;
 }
