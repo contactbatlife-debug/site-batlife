@@ -15,7 +15,7 @@ export const GUIDE_SECTIONS = [
     key: "care",
     fr: "2. Entretien et calibrage",
     en: "2. Care and calibration",
-    pairs: ["calibration", "winter-storage", "plugged-in", "reset"],
+    pairs: ["calibration", "winter-storage", "plugged-in", "reset", "wont-charge"],
   },
   {
     key: "buy",
@@ -54,6 +54,7 @@ export const RELATED_PAIRS = {
   "install-app": ["configure-app", "soh", "calibration"],
   "configure-app": ["install-app", "calibration", "soh"],
   "battery-safety": ["plugged-in", "reset", "lifespan"],
+  "wont-charge": ["reset", "battery-safety", "replacement-cost"],
 };
 
 const byPair = new Map();

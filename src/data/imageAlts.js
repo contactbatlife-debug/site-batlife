@@ -61,6 +61,10 @@ const ALTS = {
     fr: "Batterie branchée avec un flocon de neige",
     en: "Plugged-in battery with a snowflake",
   },
+  "wont-charge": {
+    fr: "Batterie de vélo électrique avec un chargeur débranché et un éclair barré",
+    en: "E-bike battery with an unplugged charger and a crossed-out lightning bolt",
+  },
 };
 
 export const imageAlt = (article) => ALTS[article?.pair]?.[article?.lang] || article?.title || "";

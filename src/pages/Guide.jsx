@@ -76,7 +76,7 @@ export default function Guide({ uiLang = "fr" }) {
       ))}
 
       <p className="text-sm fade-up">
-        <Link to={withLang("/articles", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.all}</Link>
+        <Link to={withLang("/", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.all}</Link>
       </p>
     </div>
   );

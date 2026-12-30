@@ -92,11 +92,10 @@ const vite = await createServer({
 });
 const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
 
-// ✅ Correction : /articles et /:slug (plus de /blog/)
+// ✅ Une seule liste par langue : FR sur /, EN sur /en/articles
 // ✅ Pages bilingues : FR à la racine, EN sous /en/ (/en/articles, /en/guide, /en/about)
 const routes = [
   "/",
-  "/articles",
   "/en/articles",
   "/guide",
   "/en/guide",
@@ -170,17 +169,15 @@ fs.writeFileSync(
 console.log("  ✔ flux RSS EN                                → dist/rss-en.xml");
 
 // --- Sitemap --------------------------------------------------
-const lastmod = sorted[0].date;
 // Pages bilingues par l'adresse : FR sans préfixe, EN sous /en/.
 // Chaque version porte les trois balises hreflang (fr, en, x-default).
-// Date de dernière modification réelle de ces pages (adresses EN séparées, le 24/12/2026).
+// Date de dernière modification réelle : accueil le 29/12/2026, guide et à propos le 24/12/2026.
 const langPages = [
-  { fr: "/articles", en: "/en/articles", priority: "0.9", lastmod: "2026-12-24" },
+  { fr: "/", en: "/en/articles", priority: "1.0", lastmod: "2026-12-29" },
   { fr: "/guide", en: "/en/guide", priority: "0.9", lastmod: "2026-12-24" },
   { fr: "/a-propos", en: "/en/about", priority: "0.5", lastmod: "2026-12-24" },
 ];
 const urls = [
-  { loc: `${SITE.url}/`, lastmod, priority: "1.0" },
   ...langPages.flatMap((p) => {
     const fr = `${SITE.url}${p.fr}`;
     const en = `${SITE.url}${p.en}`;

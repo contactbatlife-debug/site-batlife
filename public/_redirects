@@ -1,2 +1,5 @@
 # Redirection des anciennes URLs avec /blog/ vers la racine (pour le SEO)
 /blog/*  /:splat  301
+
+# Ancienne liste française : une seule liste FR, sur l'accueil
+/articles  /  301

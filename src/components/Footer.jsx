@@ -5,12 +5,8 @@ export default function Footer({ uiLang = "fr" }) {
   const isEn = uiLang === "en";
   return (
     <footer className="mt-12 py-8 text-center" style={{ borderTop: "0.5px solid rgba(255,255,255,0.08)" }}>
-      <div className="flex items-center justify-center gap-2 mb-5">
-        <span className="text-xl">🔋</span>
-        <span className="font-bold" style={{
-          background: "linear-gradient(135deg,#38bdf8,#818cf8)",
-          WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-        }}>BatLife</span>
+      <div className="flex items-center justify-center mb-5">
+        <img src="/logo.png" alt="BatLife" width="381" height="128" className="h-7 w-auto" />
       </div>
 
       {/* Compatibilité appareils */}
@@ -26,7 +22,7 @@ export default function Footer({ uiLang = "fr" }) {
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-2 text-sm">
         <Link to={withLang("/guide", isEn)} style={{ color: "var(--accent-cyan)" }}>Guide</Link>
         <Link to={withLang("/a-propos", isEn)} style={{ color: "var(--accent-cyan)" }}>{isEn ? "About" : "À propos"}</Link>
-        <Link to={withLang("/articles", isEn)} style={{ color: "var(--accent-cyan)" }}>Articles</Link>
+        <Link to={withLang("/", isEn)} style={{ color: "var(--accent-cyan)" }}>Articles</Link>
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4 text-sm">

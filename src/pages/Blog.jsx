@@ -1,51 +1,19 @@
 import { useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import articles from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
-import { langFromPath, withLang } from "../lib/lang";
 
-// Les catégories anglaises sont les mêmes thèmes que les françaises :
-// on les regroupe sous un seul libellé quand on affiche les deux langues.
-const CATEGORY_LABELS = {
-  Maintenance: "Entretien",
-  Tutorials: "Tutoriels",
-  Understanding: "Comprendre",
-};
-const labelOf = (article) => CATEGORY_LABELS[article.category] || article.category;
-
-const LANGS = [
-  { key: "all", label: "FR + EN" },
-  { key: "fr", label: "FR" },
-  { key: "en", label: "EN" },
-];
-
-export default function Blog() {
+// Une seule liste par langue : FR sur /, EN sur /en/articles.
+export default function Blog({ lang = "fr", intro = null }) {
   const [query, setQuery] = useState("");
-  // La langue du filtre ET de la page suit uniquement l'adresse :
-  // /articles (FR), /en/articles (EN), /articles?lang=all (FR + EN).
-  // Pas d'état local : le menu, le titre de l'onglet et la liste restent toujours d'accord.
-  const { pathname, search } = useLocation();
-  const navigate = useNavigate();
-  const cleanPath = pathname.replace(/\/+$/, "") || "/";
-  const filterAll = cleanPath === "/articles" && new URLSearchParams(search).get("lang") === "all";
-  const lang = filterAll ? "all" : langFromPath(cleanPath);
   const [category, setCategory] = useState(null); // null = tous les thèmes
-
   const isEn = lang === "en";
 
-  const pickLang = (key) => {
-    setCategory(null);
-    // L'adresse porte le filtre choisi.
-    const to = key === "all" ? "/articles?lang=all" : withLang("/articles", key === "en");
-    navigate(to, { replace: true });
-  };
-  // Textes de la page : ils suivent la langue de l'adresse.
+  // Textes de la page : ils suivent la langue de la liste.
   const t = isEn
     ? {
       title: "The BatLife blog",
       subtitle: "Guides, tutorials and tips to make your battery last longer.",
       search: "Search an article…",
-      language: "Language:",
       theme: "Theme:",
       all: "All",
       empty: "No article matches your search.",
@@ -55,33 +23,30 @@ export default function Blog() {
       title: "Le blog BatLife",
       subtitle: "Guides, tutoriels et conseils pour prolonger la durée de vie de votre batterie.",
       search: "Rechercher un article…",
-      language: "Langue :",
       theme: "Thème :",
       all: "Tous",
       empty: "Aucun article ne correspond à votre recherche.",
       count: (n) => `${n} article${n > 1 ? "s" : ""}`,
     };
   const allLabel = t.all;
-  // En anglais, on garde les noms de catégories anglais ; sinon, les libellés français.
-  const themeLabel = (article) => (isEn ? article.category : labelOf(article));
 
   const byLang = useMemo(
-    () => (lang === "all" ? articles : articles.filter(a => a.lang === lang)),
+    () => articles.filter(a => a.lang === lang),
     [lang]
   );
 
   const categories = useMemo(
-    () => [...new Set([...byLang].sort((a, b) => b.date.localeCompare(a.date)).map(themeLabel))],
-    [byLang, lang]
+    () => [...new Set([...byLang].sort((a, b) => b.date.localeCompare(a.date)).map(a => a.category))],
+    [byLang]
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return [...byLang]
       .sort((a, b) => b.date.localeCompare(a.date))
-      .filter(a => category === null || themeLabel(a) === category)
+      .filter(a => category === null || a.category === category)
       .filter(a => !q || a.title.toLowerCase().includes(q) || a.description.toLowerCase().includes(q));
-  }, [byLang, query, category, lang]);
+  }, [byLang, query, category]);
 
   const chipActive = {
     background: "linear-gradient(135deg,rgba(56,189,248,0.25),rgba(99,102,241,0.2))",
@@ -106,6 +71,8 @@ export default function Blog() {
         </p>
       </header>
 
+      {intro}
+
       {/* Recherche + filtres */}
       <div className="space-y-3 fade-up" style={{ animationDelay: "80ms" }}>
         <input type="search" value={query} onChange={e => setQuery(e.target.value)}
@@ -113,20 +80,6 @@ export default function Blog() {
           aria-label={t.search}
           className="w-full rounded-xl px-4 py-2.5 text-sm outline-none"
           style={{ background: "var(--bg-input)", border: "var(--border-input)", color: "var(--text-primary)" }} />
-
-        {/* Langue */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold" style={{ color: "var(--text-label)" }}>
-            {t.language}
-          </span>
-          {LANGS.map(l => (
-            <button key={l.key} onClick={() => pickLang(l.key)}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
-              style={lang === l.key ? chipActive : chipIdle}>
-              {l.label}
-            </button>
-          ))}
-        </div>
 
         {/* Thème */}
         <div className="flex flex-wrap items-center gap-2">

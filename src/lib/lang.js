@@ -4,24 +4,16 @@ export const langParam = (search = "") => {
   return value === "en" || value === "fr" ? value : null;
 };
 
-// Pages dont la langue suit uniquement l'adresse :
-// FR sans préfixe (/articles, /guide, /a-propos), EN sous /en/ (/en/articles, /en/guide, /en/about).
-export const URL_LANG_PAGES = [
-  "/articles",
-  "/guide",
-  "/a-propos",
-  "/en/articles",
-  "/en/guide",
-  "/en/about",
-];
-
 // Correspondance FR ↔ EN des pages bilingues (une seule source pour toute l'application).
 const EN_PATHS = {
-  "/articles": "/en/articles",
+  "/": "/en/articles",
   "/guide": "/en/guide",
   "/a-propos": "/en/about",
 };
 const FR_PATHS = Object.fromEntries(Object.entries(EN_PATHS).map(([fr, en]) => [en, fr]));
+
+// Pages dont la langue suit uniquement l'adresse (FR et EN).
+export const URL_LANG_PAGES = [...Object.keys(EN_PATHS), ...Object.values(EN_PATHS)];
 
 // Langue d'une page bilingue d'après son adresse : "en" pour /en/..., "fr" sinon.
 export const langFromPath = (path = "/") => (FR_PATHS[path] ? "en" : "fr");

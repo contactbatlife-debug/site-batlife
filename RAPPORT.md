@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 23 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés.
+Mis à jour le 30 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés. Le déploiement automatique GitHub Actions est actif depuis le 27/12/2026. Le nouvel accueil FR/EN, ses redirections, le logo, les cartes de vœux, le nouvel article du sujet 1 et le nettoyage du code sont commités et poussés sur la branche `brouillon` le 30/12/2026, sans déploiement (mise en ligne prévue le 31/12/2026 sur `main`).
 
 ---
 
@@ -67,6 +67,8 @@ Les images `public/og/*.jpg` et `public/og/card/*.webp` sont maintenant sous sur
 
 ## 1. Ce qui a été fait
 
+> État au 14/12/2026. Les ajouts suivants sont dans les mises à jour datées ci-dessous. En particulier, le filtre de langue de la liste et l'ancien accueil ont été remplacés le 29/12/2026.
+
 ### Navigation (mobile)
 
 | Problème | Correction | Fichier |
@@ -124,7 +126,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ### Décisions prises
 
-1. **« 280+ modèles de véhicules »** : conservé tel quel sur l'accueil, confirmé par vous le 15 décembre 2026.
+1. **« 280+ modèles de véhicules »** : l'ancien accueil avec le bandeau de chiffres et les 6 fonctionnalités est remplacé le 29/12/2026 par la liste des articles. La présentation complète de l'app reste sur batlife.app.
 2. **Mesure Umami** : Umami Cloud remplace Cloudflare Web Analytics. Le code charge Umami avec l'identifiant public du site ; la variable de build `VITE_UMAMI_WEBSITE_ID` peut le remplacer (voir `COMPTE-RENDU-BLOG.md`, section 6). Aucune mention de confidentialité visible n'est ajoutée.
 
 ### Priorité haute
@@ -135,7 +137,8 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 4. **Vérifications après mise en ligne :**
    - Le lien Play Store n'est pas vérifié côté site : vous l'avez testé, pas moi. Cliquez dessus une fois en ligne.
-   - Google Search Console : renvoyez `sitemap.xml` (37 URL) et demandez l'indexation des pages récentes (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
+   - Nouvel accueil : vérifier en ligne `/` et `/en/articles` (bloc « BatLife en bref / in brief », bouton batlife.app, carte de vœux, logo) et la redirection 301 de `/articles` vers `/`.
+   - Google Search Console : après la mise en ligne du nouvel accueil, renvoyez `sitemap.xml` (36 URL, sans `/articles`) et demandez l'indexation de `/` et `/en/articles` (méthode détaillée dans l'échange du 19/12 : Indexation → Sitemaps, puis Inspection de l'URL → Demander une indexation, environ 10 à 15 demandes par jour).
    - Facebook Sharing Debugger et LinkedIn Post Inspector : forcez le re-scrapage de l'accueil.
    - Testez une URL inventée (ex. `/blog/test-404`) : elle doit afficher la page « introuvable ».
 
@@ -152,9 +155,13 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ## 3. État actuel du dossier
 
 - Historique des commits : cette liste n'est plus tenue à jour ici. Pour voir tous les commits en ligne, avec leur numéro et leur message, lancez `git log --oneline` ou ouvrez la page Commits du dépôt GitHub.
-- Dossier de travail propre : rien en attente de commit.
+- Changements locaux en attente (mise en ligne prévue le 31/12/2026) :
+  - nouveau logo (`public/logo.png`, `public/icon-192.png`, `public/icon-512.png`, `public/apple-touch-icon.png`, ancien `public/favicon.svg` supprimé, `index.html`, `src/lib/seo.js`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`) ;
+  - nouvel accueil FR/EN et redirections (`src/pages/Home.jsx`, `src/components/HomeIntro.jsx`, `src/pages/Blog.jsx`, `src/App.jsx`, `src/lib/lang.js`, `src/lib/seo.js`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`, `src/pages/About.jsx`, `src/pages/Article.jsx`, `src/pages/Guide.jsx`, `index.html`, `public/_redirects`, `scripts/prerender.mjs`) ;
+  - carte de vœux (`public/voeux/`, `src/components/HomeIntro.jsx`) ;
+  - documentation (`COMPTE-RENDU-BLOG.md`, `RAPPORT.md`, `COMPTE-RENDU-BLOG.docx`).
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
-- `dist/` est reconstruit avec ces changements (37 pages, 30 articles, `/guide` à 5 sections, `/a-propos`, `/en/articles`, `/en/guide`, `/en/about`, sitemap à 37 URL).
+- `dist/` est reconstruit avec ces changements (36 pages : 30 articles, accueil `/` et `/en/articles`, `/guide` et `/en/guide`, `/a-propos` et `/en/about` ; sitemap à 36 URL, sans `/articles`).
 - Fichier `CORRECTIONS.md` : il décrit l'ancien travail SEO (16 novembre 2026). Il reste valable, ce rapport le complète.
 
 ---
@@ -166,3 +173,33 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 - **Sitemap** : plus aucun `?lang=` ; 37 URL, avec `/articles` et `/en/articles`, `/guide` et `/en/guide`, `/a-propos` et `/en/about`, chacun avec les trois balises `hreflang` (fr, en, x-default).
 - **Filtre de langue de la liste** : `/articles` (FR), `/en/articles` (EN), `/articles?lang=all` (FR + EN).
 - **Vérifié après build** : 37 pages, 37 `<url>` dans le sitemap, aucun `?lang=`, HTML anglais et canoniques corrects sur les trois pages EN ; servi en local en `200` sur `/en/articles`, `/en/guide` et `/en/about`.
+
+## Mise à jour du 27 décembre 2026
+
+- **Déploiement automatique** : le projet Cloudflare Pages `site-batlife` ne peut pas être lié à GitHub (créé en Direct Upload). Un workflow GitHub Actions (`.github/workflows/deploy.yml`) construit le site et le déploie donc à chaque push sur `main`, avec les secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Commit `a5862f7`, poussé sur `main`. Premier run réussi. Vérifié en ligne : `/en/articles`, `/en/guide`, `/en/about` en `200`, sitemap à 37 URL sans `?lang=`.
+- **Search Console** : demandes d'indexation faites pour les 18 adresses anglaises (15 articles et `/en/articles`, `/en/guide`, `/en/about`). L'indexation et la correction « Page en double » sont à vérifier dans les prochains jours.
+- **Nouveau logo (en local)** : logo complet dans l'en-tête et le pied de page, `icon-192.png` comme favicon, `apple-touch-icon.png` pour iPhone, `icon-512.png` dans les données structurées. Build vérifié (37 pages). Pas encore commité ni poussé : mise en ligne prévue le 31/12/2026.
+- **Cartes de vœux (en local)** : `public/voeux/` et `src/pages/Home.jsx` préparés dans un autre chat. À relire avant le push du 31/12/2026.
+
+## Mise à jour du 30 décembre 2026
+
+- **Image de vœux 2027 corrigée** : l'ancienne image de l'accueil (`public/voeux/voeux-2027-reseaux-web.jpg`) contenait deux fautes (« sughaite », « cheque »). Elle est remplacée par la nouvelle image fournie le 30/12/2026, convertie en JPEG : `voeux-2027-reseaux-web.jpg` (1024 × 1024, 169 Ko) et `voeux-2027-reseaux.jpg` (1600 × 1600, 796 Ko). Le texte alternatif de `src/components/HomeIntro.jsx` (FR et EN) est mis à jour avec le nouveau message.
+- **Nouvel article du sujet 1 (en local)** : « Batterie de vélo électrique qui ne charge plus : causes et solutions » (FR, `/batterie-vae-ne-charge-plus`) et « E-bike battery won't charge: causes and fixes » (EN, `/ebike-battery-wont-charge`), paire `wont-charge`, date 30/12/2026. Contenu : premiers réflexes (prise, chargeur, LED, fusible), chargeur ou batterie, BMS bloqué après une longue décharge, charge par temps froid ou chaud, signes d'alerte, garantie, réparateur et remplacement. Ajouts : CTA `wont-charge` dans `src/pages/Article.jsx`, `RELATED_PAIRS` et section « Entretien et calibrage » dans `src/data/guide.js`, texte alternatif dans `src/data/imageAlts.js`, image de couverture `public/og/wont-charge.jpg` (1200 × 630, 15,7 Ko) et carte `public/og/card/wont-charge.webp` (3 Ko). La protection et la surveillance de `public/og` ont été remises en place après l'ajout. Build vérifié : 38 pages, sitemap à 38 URL, `hreflang` et `FAQPage` présents sur les deux pages.
+- **Commit et push du 30/12/2026** : tous les changements (nouvel accueil, redirections, logo, cartes de vœux, article du sujet 1, documentation, `SUJETS-ARTICLES.md`) sont commités et poussés sur la branche `brouillon`. Aucun déploiement : le workflow GitHub Actions ne se déclenche que sur `main`.
+- **Sujet 7 de `SUJETS-ARTICLES.md` (transporter sa batterie VAE)** : sources des compagnies aériennes revérifiées. easyJet est sourcée (page « Dangerous goods » : véhicules motorisés personnels, dont les vélos électriques, interdits) et Ryanair est sourcée (page d'aide : batteries de plus de 100 Wh refusées, en cabine comme en soute). Transavia et Lufthansa sont retirées : leurs pages n'ont pas pu être consultées (accès bloqué).
+- **Train (TER)** : la page officielle TER Centre-Val de Loire (réseau Rémi) a été vérifiée le 30/12/2026. Elle interdit de recharger la batterie du vélo ou de la trottinette à bord. Elle ne demande pas de retirer la batterie. L'exemple « Centre-Val de Loire » pour le retrait de la batterie est retiré du sujet 7, car aucune page TER officielle lue ne confirme cette règle. Pages TER bloquées, non lues : Auvergne-Rhône-Alpes, Grand Est, Nouvelle-Aquitaine, PACA (site ter.sncf.com), Bretagne (page embarquement), Occitanie (page embarquement). `veloabord.fr` ne parle pas de la batterie.
+- **Ce qu'il faudra revérifier avant la publication du sujet 7 (avion et voiture)** :
+  - Avion : les seuils IATA et FAA (100 Wh en cabine, 160 Wh avec l'accord de la compagnie, plus de 160 Wh interdit), et une nouvelle édition des règles IATA au 1er janvier.
+  - Avion : les pages officielles d'Air France, easyJet et Ryanair. Les règles des compagnies changent souvent. La phrase « batterie de VAE souvent 400 à 750 Wh » reste un ordre de grandeur, pas une règle.
+  - Voiture : le texte de l'ADR 2027, applicable au 01/01/2027, surtout l'exemption 1.1.3.1 a) i) pour un particulier.
+  - Voiture : l'article R312-19 du code de la route sur Légifrance, et les pages Bosch et INRS (charge à 30–60 %, à moitié, température, rangement dans l'habitacle).
+  - Train : la page TER de chaque région et la compagnie aérienne retenue par le voyageur.
+
+## Mise à jour du 29 décembre 2026
+
+- **Nouvel accueil FR/EN (en local)** : `/` devient la liste des 15 articles FR et `/en/articles` la liste des 15 articles EN. Même mise en page sur les deux : bloc « BatLife en bref » / « BatLife in brief », bouton « Ouvrir batlife.app » / « Open batlife.app », carte de vœux 2027 (jusqu'au 31/01/2027 inclus), recherche, filtre par thème et cartes. Le filtre de langue de la liste (FR + EN / FR / EN) est retiré : une seule liste par langue.
+- **Redirections** : `public/_redirects` ajoute `/articles  /  301` ; dans l'application, `/articles` mène à `/` et un ancien lien `/articles?lang=en` mène à `/en/articles` (`LegacyArticles` dans `src/App.jsx`). Les anciennes adresses `?lang=en|fr` de `/guide`, `/a-propos` et de l'accueil restent redirigées par `useEffect`. La règle 301 Cloudflare n'est pas encore vérifiée en ligne (pas de push).
+- **SEO** : `/` a pour canonique `https://blog.batlife.app/`, les accueils `/` et `/en/articles` portent les balises `hreflang` fr, en et x-default, le JSON-LD `Blog` liste 15 articles dans la langue de chaque accueil, et le sitemap passe à 36 URL sans `/articles`.
+- **Nettoyage** : la recherche et le thème ne restent plus actifs en changeant de langue (`key={lang}` sur `Blog` dans `src/pages/Home.jsx`). L'ancien état de langue `uiLang`, `changeLang`, `LANG_KEY` et `localStorage` est retiré de `src/App.jsx` ; `viewLang` suit l'article ou l'adresse. `URL_LANG_PAGES` est dérivé de `EN_PATHS` dans `src/lib/lang.js` et utilisé par `Navbar.jsx`. `defaultTitle` et le JSON-LD `WebSite` par défaut sont retirés de `src/lib/seo.js` ; `lastmod` inutilisé et un commentaire périmé sont retirés de `scripts/prerender.mjs`.
+- **Vérifié en local** : `npm run build` passe (36 pages) ; HTML FR et EN avec le bloc, le bouton, la carte de vœux et 15 cartes chacun ; JSON-LD `Blog` à 15 articles par langue ; 404 en `noindex` sans JSON-LD ; sitemap à 36 URL ; `/articles` redirige vers `/` dans le navigateur ; une recherche « hiver » sur `/` puis le passage à `/en/articles` efface la recherche et affiche 15 articles EN.
+- **État** : rien n'est commité ni poussé. Mise en ligne prévue le 31/12/2026 avec le logo et les cartes de vœux. Documentation mise à jour (`COMPTE-RENDU-BLOG.md`, `RAPPORT.md`, `COMPTE-RENDU-BLOG.docx`).

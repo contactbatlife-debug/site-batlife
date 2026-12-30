@@ -10,7 +10,6 @@ import articles, { articlesBySlug } from "../data/articles.js";
 export const SITE = {
   name: "BatLife",
   url: "https://blog.batlife.app",
-  defaultTitle: "BatLife — santé et autonomie de votre batterie VAE",
   defaultDescription:
     "BatLife prolonge la durée de vie de votre batterie de vélo ou trottinette électrique. Guides gratuits : hivernage, calibration, SoH, installation iPhone & Android.",
   defaultImage: "/og-cover.png",
@@ -65,7 +64,6 @@ export function headForRoute(pathname) {
   ];
 
   const base = {
-    title: SITE.defaultTitle,
     description: SITE.defaultDescription,
     canonical,
     robots: "index, follow",
@@ -75,23 +73,11 @@ export function headForRoute(pathname) {
     modifiedTime: null,
     lang: "fr",
     ogLocale: "fr_FR",
-    alternates: [], // ➕ NOUVEAU
-    jsonld: {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: SITE.name,
-      url: abs("/"),
-      description: SITE.defaultDescription,
-      inLanguage: "fr-FR",
-    },
+    alternates: [],
   };
 
-  // 1. Page d'accueil
-  if (path === "/") return base;
-
-  // 2. Page de liste des articles — FR sur /articles, EN sur /en/articles.
-  // Le filtre « FR + EN » (/articles?lang=all) reste un filtre de /articles.
-  if (path === "/articles" || path === "/en/articles") {
+  // 1. Page d'accueil = liste des articles FR ; liste EN sur /en/articles.
+  if (path === "/" || path === "/en/articles") {
     const isEn = path === "/en/articles";
     const title = isEn
       ? `The BatLife blog: e-bike & scooter battery guides | ${SITE.name}`
@@ -103,7 +89,7 @@ export function headForRoute(pathname) {
       ...base,
       title,
       description,
-      alternates: alternatesFor("/articles", "/en/articles"),
+      alternates: alternatesFor("/", "/en/articles"),
       lang: isEn ? "en" : "fr",
       ogLocale: isEn ? "en_US" : "fr_FR",
       jsonld: {
@@ -113,7 +99,8 @@ export function headForRoute(pathname) {
         url: canonical,
         description,
         inLanguage: isEn ? "en-US" : "fr-FR",
-        blogPost: [...articles]
+        blogPost: articles
+          .filter((a) => a.lang === (isEn ? "en" : "fr"))
           .sort((a, b) => b.date.localeCompare(a.date))
           .map((a) => ({
             "@type": "BlogPosting",
@@ -218,7 +205,7 @@ export function headForRoute(pathname) {
       publisher: {
         "@type": "Organization",
         name: SITE.name,
-        logo: { "@type": "ImageObject", url: abs("/favicon.svg") },
+        logo: { "@type": "ImageObject", url: abs("/icon-512.png") },
       },
       mainEntityOfPage: canonical,
     };

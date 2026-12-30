@@ -1678,6 +1678,174 @@ const articles = [
       { type: "tip", text: "In good condition, your battery stays warm while charging and cools down quickly. If you doubt its health, read [how to read your battery's SoH](/understand-ebike-battery-soh) and [when to replace it](/ebike-battery-replacement-cost)." }
     ]
   },
+  {
+    id: "batterie-vae-ne-charge-plus",
+    lang: "fr",
+    slug: "batterie-vae-ne-charge-plus",
+    pair: "wont-charge",
+    faq: [
+      { q: "Pourquoi la LED du chargeur est-elle verte dès le branchement ?", a: "Le chargeur ne voit pas la batterie. Vérifiez d'abord la prise murale et le connecteur côté batterie, bien enfoncé et sans broche tordue. Vérifiez aussi le fusible externe s'il y en a un. Si tout est bon, la batterie est peut-être bloquée par son BMS après une longue décharge." },
+      { q: "Peut-on réveiller une batterie restée vide longtemps ?", a: "Parfois. Laissez le chargeur d'origine branché comme l'indique la notice, en surveillant la température. Certaines batteries repartent après quelques heures. Si rien ne se passe, ne forcez pas : un réparateur peut tester la batterie et son BMS." },
+      { q: "Comment savoir si le chargeur est en cause ?", a: "Essayez un chargeur d'origine identique (même tension, même connecteur) : si la batterie charge, votre chargeur est en panne. Un réparateur peut aussi mesurer la tension de sortie du chargeur au multimètre et la comparer à l'étiquette." },
+      { q: "Une batterie qui ne charge plus est-elle toujours morte ?", a: "Non. Un fusible grillé, un connecteur abîmé, un BMS bloqué ou une longue décharge se réparent parfois pour bien moins cher qu'une batterie neuve. En revanche, une batterie gonflée, très chaude ou qui sent bizarre doit être remplacée." },
+    ],
+    title: "Batterie de vélo électrique qui ne charge plus : causes et solutions",
+    seoTitle: "Batterie VAE qui ne charge plus : causes et solutions",
+    keyPoints: [
+      "LED verte dès le branchement : le chargeur ne voit pas la batterie. Vérifiez prise, connecteur et fusible externe.",
+      "Une batterie restée des mois à 0 % peut être bloquée par son BMS. Elle se réveille parfois avec le chargeur d'origine, sinon chez un réparateur.",
+      "Batterie gonflée, très chaude ou odeur inhabituelle : arrêtez la charge et ne la remettez pas en service.",
+    ],
+    description: "Batterie de vélo électrique qui ne charge plus ? Les vérifications simples, comment savoir si c'est le chargeur ou la batterie, le BMS bloqué et les solutions.",
+    date: "2026-12-30",
+    readTime: 6,
+    category: "Entretien",
+    icon: "🔌",
+    content: [
+      { type: "p", text: "Vous branchez le chargeur et rien ne se passe : la LED reste verte, la batterie ne monte pas. C'est une panne courante. Dans beaucoup de cas, la batterie n'est pas morte : un mauvais contact, un fusible ou un BMS bloqué suffisent à tout arrêter. Voici comment chercher, dans l'ordre, sans rien démonter." },
+      { type: "h2", text: "Les premiers réflexes : prise, chargeur, LED, fusible" },
+      { type: "p", text: "Commencez par le plus simple. Ces vérifications prennent cinq minutes et évitent souvent un déplacement." },
+      { type: "list", items: [
+        "La prise murale : branchez un autre appareil dessus pour vérifier qu'elle fonctionne.",
+        "Les deux raccords : chargeur bien enfoncé côté batterie, prise secteur bien branchée, câble non pincé ni abîmé.",
+        "La LED du chargeur : rouge ou orange, la charge est en cours. Verte dès le branchement alors que la batterie est vide, le chargeur ne détecte pas la batterie. Regardez aussi l'écran ou les voyants de la batterie.",
+        "Le connecteur de charge : broches tordues, saleté, oxydation ou jeu. Soufflez, essuyez avec un chiffon sec, et ne redressez pas les broches avec un tournevis.",
+        "Le fusible : certaines batteries ont un fusible externe près de la prise de charge. Consultez la notice : s'il se remplace, remettez un fusible strictement identique (même calibre).",
+        "Le bon chargeur : utilisez le chargeur d'origine, avec la même tension et le même connecteur."
+      ]},
+      { type: "warning", text: "N'ouvrez jamais le boîtier de la batterie, même pour vérifier un fusible interne. Ne bricolez pas le connecteur et n'utilisez pas un chargeur d'une autre tension : c'est le meilleur moyen de déclencher un feu." },
+      { type: "h2", text: "Chargeur ou batterie : comment savoir qui est en cause" },
+      { type: "p", text: "Deux tests simples permettent de séparer les deux." },
+      { type: "list", items: [
+        "Test avec un chargeur identique : un magasin ou quelqu'un qui a le même modèle peut vous prêter le sien. Si la batterie charge, c'est votre chargeur qui est en panne.",
+        "Mesure au multimètre : le chargeur branché au secteur mais pas à la batterie doit délivrer la tension inscrite sur son étiquette (par exemple 42 V pour une batterie 36 V, 54,6 V pour une 48 V). Si vous ne savez pas mesurer sans risquer de toucher les broches, un réparateur le fait en quelques minutes.",
+        "Tension de la batterie : si elle reste à 0 V ou très basse sur les broches de charge malgré un chargeur qui fonctionne, le BMS est probablement en sécurité ou une cellule est morte. N'ouvrez pas la batterie.",
+        "Symptômes à surveiller : un chargeur qui clignote, qui chauffe fort ou qui siffle ne doit plus être utilisé."
+      ]},
+      { type: "tip", text: "Un chargeur se remplace facilement, à condition de reprendre la même tension, le même courant et le même connecteur. En cas de doute, montrez l'ancien chargeur au vendeur." },
+      { type: "h2", text: "Batterie restée vide longtemps : le BMS bloque la charge" },
+      { type: "p", text: "Le BMS, le circuit de protection de la batterie, coupe le courant quand la tension descend trop bas pour protéger les cellules. C'est fréquent après un hivernage sans recharge : le chargeur voit une batterie à 0 V, ne la reconnaît pas, et sa LED reste verte." },
+      { type: "p", text: "Ce que vous pouvez essayer, sans insister :" },
+      { type: "list", items: [
+        "Brancher le chargeur d'origine et le laisser quelques heures, en surveillant la température. Sur certains modèles, le BMS se réveille et la charge démarre.",
+        "Suivre la procédure de la notice ou de l'application du vélo : certaines marques prévoient un mode de réveil.",
+        "Si la batterie reste froide, sans aucun signe de charge après plusieurs heures, débranchez et arrêtez."
+      ]},
+      { type: "warning", text: "Ne branchez pas la batterie sur une alimentation de laboratoire, un chargeur plus puissant ou le vélo pour forcer la charge. Une batterie trop déchargée peut chauffer ou s'enflammer. Faites-la contrôler par un professionnel." },
+      { type: "p", text: "Un réparateur peut tester les cellules et le BMS, remplacer le BMS ou reconditionner la batterie. Pour comprendre ce qui se passe, lisez [comment réinitialiser le BMS d'une batterie VAE](/reinitialiser-batterie-vae) et [comment vérifier une batterie d'occasion](/verifier-batterie-vae-occasion)." },
+      { type: "h2", text: "Batterie froide ou chaude : la sécurité de charge" },
+      { type: "p", text: "Le BMS bloque aussi la charge pour des raisons de température." },
+      { type: "list", items: [
+        "Froid : sous 0 °C, une batterie Li-Ion ne doit pas être chargée. Rentrez-la et attendez une à deux heures qu'elle revienne à température ambiante.",
+        "Chaleur : après une sortie par forte chaleur ou une charge rapide, laissez-la refroidir avant de rebrancher.",
+        "Même à température correcte, ne chargez jamais sur un canapé, un lit ou un tapis, et ne laissez pas le chargeur couvert.",
+        "Après une chute ou un accident, vérifiez le boîtier et le connecteur avant de recharger."
+      ]},
+      { type: "warning", text: "Chargez sur une surface non inflammable, chargeur découvert, dans une pièce avec un détecteur de fumée. Voir [comment hiverner votre batterie](/hivernage-batterie-vae) pour éviter qu'elle tombe à 0 % pendant l'hiver." },
+      { type: "h2", text: "Quand ne pas insister (gonflement, odeur, chaleur)" },
+      { type: "p", text: "Certains signes veulent dire stop immédiatement." },
+      { type: "list", items: [
+        "Boîtier gonflé, bombé ou déformé.",
+        "Odeur de solvant, de plastique brûlé ou d'œuf pourri.",
+        "Chaleur anormale sans charge, sifflement ou grésillement.",
+        "Connecteur ou boîtier fondu, noirci ou fissuré."
+      ]},
+      { type: "p", text: "Dans ces cas : débranchez, ne pressez pas le boîtier, ne l'ouvrez pas, éloignez la batterie de tout ce qui brûle et déposez-la vite en déchetterie ou chez un revendeur." },
+      { type: "warning", text: "Si la batterie fume, projette des étincelles ou prend feu : éloignez-vous, fermez la porte de la pièce et appelez les pompiers (18 ou 112 en France). Tous les gestes sont dans [batterie gonflée, chaude ou qui sent bizarre](/batterie-vae-gonflee-chaude-que-faire)." },
+      { type: "h2", text: "Les solutions : garantie, réparateur, batterie de remplacement" },
+      { type: "list", items: [
+        "Garantie : si la batterie a moins de deux ans et que vous avez utilisé le chargeur d'origine, contactez le vendeur avant tout. Ne démontez rien.",
+        "Réparateur : il mesure la tension, teste le chargeur et le BMS, remplace un fusible ou un connecteur. Demandez un devis avant les travaux.",
+        "Remplacement : si la batterie est ancienne ou abîmée, comparez le prix d'une batterie neuve avec une réparation. Vérifiez la tension, la capacité et le connecteur : [comprendre les tensions 36, 48 et 52 V](/tension-batterie-vae-36v-48v) et [prix d'une batterie de remplacement](/prix-batterie-vae-remplacement).",
+        "Le remplacement n'est pas toujours urgent : avant de dépenser, faites confirmer le diagnostic."
+      ]},
+      { type: "tip", text: "Une batterie qui ne charge plus n'est pas forcément usée. Après la réparation, suivez son SoH dans BatLife : vous verrez si elle a retrouvé sa capacité, et [comment lire le SoH de votre batterie](/comprendre-le-soh)." }
+    ]
+  },
+  {
+    id: "ebike-battery-wont-charge",
+    lang: "en",
+    slug: "ebike-battery-wont-charge",
+    pair: "wont-charge",
+    faq: [
+      { q: "Why is the charger LED green as soon as I plug it in?", a: "The charger cannot see the battery. First check the wall socket and the battery connector (fully pushed in, no bent pin), then the external fuse if there is one. If all is fine, the battery may be locked by its BMS after a long discharge." },
+      { q: "Can a battery left flat for months recover?", a: "Sometimes. Leave the original charger connected as described in the manual and watch the temperature: some batteries recover after a few hours. If nothing happens, do not force it: a repair shop can test the battery and its BMS." },
+      { q: "How can I tell if the charger is at fault?", a: "Try an identical original charger (same voltage, same connector): if the battery charges, your charger is faulty. A repair shop can also measure the charger output voltage with a multimeter and compare it with the label." },
+      { q: "Is a battery that won't charge always dead?", a: "No. A blown fuse, a damaged connector, a locked BMS or a deep discharge can sometimes be fixed for far less than a new battery. But a swollen battery, or one that gets very hot or smells odd, must be replaced." },
+    ],
+    title: "E-bike battery won't charge: causes and fixes",
+    seoTitle: "E-bike battery won't charge: causes and fixes",
+    keyPoints: [
+      "LED green as soon as you plug in: the charger does not see the battery. Check the socket, the connector and the external fuse.",
+      "A battery left at 0% for months can be locked by its BMS. It sometimes recovers with the original charger, otherwise at a repair shop.",
+      "Swollen, very hot or odd smell: stop charging and do not use the battery again.",
+    ],
+    description: "E-bike battery won't charge? The simple checks, how to tell a charger fault from a battery fault, the locked BMS and the solutions.",
+    date: "2026-12-30",
+    readTime: 6,
+    category: "Maintenance",
+    icon: "🔌",
+    content: [
+      { type: "p", text: "You plug in the charger and nothing happens: the LED stays green and the battery does not charge. This is a common fault. In many cases the battery is not dead: a bad contact, a fuse or a locked BMS is enough to stop everything. Here is how to check, in order, without taking anything apart." },
+      { type: "h2", text: "First checks: socket, charger, LED, fuse" },
+      { type: "p", text: "Start with the simplest checks. They take five minutes and often save a trip to the shop." },
+      { type: "list", items: [
+        "Wall socket: plug in another device to check that it works.",
+        "Both connections: charger pushed fully into the battery, mains plug firmly in, cable not pinched or damaged.",
+        "Charger LED: red or orange means charging. Green as soon as you plug in while the battery is empty means the charger does not detect the battery. Also check the battery display or indicator lights.",
+        "Charge connector: bent pins, dirt, oxidation or play. Blow on it, wipe it with a dry cloth, and do not bend pins back with a screwdriver.",
+        "Fuse: some batteries have an external fuse near the charge port. Check the manual: if it is replaceable, fit a fuse with exactly the same rating.",
+        "Right charger: use the original charger, with the same voltage and the same connector."
+      ]},
+      { type: "warning", text: "Never open the battery case, even to check an internal fuse. Do not tamper with the connector and do not use a charger of a different voltage: that is the easiest way to start a fire." },
+      { type: "h2", text: "Charger or battery: how to find the culprit" },
+      { type: "p", text: "Two simple tests tell the two apart." },
+      { type: "list", items: [
+        "Test with an identical charger: a shop or someone with the same model can lend you theirs. If the battery charges, your charger is faulty.",
+        "Multimeter reading: the charger plugged into the mains but not into the battery should deliver the voltage printed on its label (for example 42 V for a 36 V battery, 54.6 V for a 48 V one). If you cannot measure without touching the pins, a repair shop will do it in a few minutes.",
+        "Battery voltage: if it stays at 0 V or very low on the charge pins even with a working charger, the BMS is probably in protection mode or a cell is dead. Do not open the battery.",
+        "Watch for these signs: a charger that blinks, gets very hot or hisses should no longer be used."
+      ]},
+      { type: "tip", text: "A charger is easy to replace, as long as you pick the same voltage, the same current and the same connector. If in doubt, show the old charger to your dealer." },
+      { type: "h2", text: "Battery left flat for months: the BMS blocks charging" },
+      { type: "p", text: "The BMS, the battery protection circuit, cuts the current when the voltage drops too low to protect the cells. This often happens after winter storage without recharging: the charger sees a 0 V battery, does not recognise it, and its LED stays green." },
+      { type: "p", text: "What you can try, without forcing:" },
+      { type: "list", items: [
+        "Leave the original charger connected for a few hours, watching the temperature. On some models the BMS wakes up and charging starts.",
+        "Follow the procedure in the manual or the bike app: some brands provide a wake-up mode.",
+        "If the battery stays cold with no sign of charging after several hours, unplug it and stop."
+      ]},
+      { type: "warning", text: "Do not connect the battery to a lab power supply, a more powerful charger or the bike to force charging. A deeply discharged battery can overheat or catch fire. Have it checked by a professional." },
+      { type: "p", text: "A repair shop can test the cells and the BMS, replace the BMS or rebuild the battery. To understand what is going on, read [how to reset an e-bike battery BMS](/reset-ebike-battery) and [how to check a used battery](/check-used-ebike-battery)." },
+      { type: "h2", text: "Cold or hot battery: charging safely" },
+      { type: "p", text: "The BMS also blocks charging for temperature reasons." },
+      { type: "list", items: [
+        "Cold: below 0 °C, a Li-Ion battery must not be charged. Bring it inside and wait one to two hours until it reaches room temperature.",
+        "Heat: after a ride in hot weather or a fast charge, let it cool down before plugging in again.",
+        "Even at a good temperature, never charge on a sofa, a bed or a rug, and never leave the charger covered.",
+        "After a fall or an accident, check the case and the connector before charging again."
+      ]},
+      { type: "warning", text: "Charge on a non-flammable surface, with the charger uncovered, in a room with a smoke detector. See [how to store your battery for winter](/ebike-battery-winter-storage) to stop it dropping to 0% over winter." },
+      { type: "h2", text: "When not to push it (swelling, smell, heat)" },
+      { type: "p", text: "Some signs mean stop at once." },
+      { type: "list", items: [
+        "Swollen, bulging or deformed case.",
+        "Smell of solvent, burnt plastic or rotten eggs.",
+        "Unusual heat while not charging, hissing or crackling.",
+        "Melted, blackened or cracked connector or case."
+      ]},
+      { type: "p", text: "In these cases: unplug it, do not press the case, do not open it, move the battery away from anything flammable and take it quickly to a recycling centre or a dealer." },
+      { type: "warning", text: "If the battery smokes, throws sparks or catches fire: move away, close the door of the room and call the fire service (112 in Europe). All the steps are in [battery swelling, overheating or smelling odd](/ebike-battery-swollen-hot-smell)." },
+      { type: "h2", text: "The solutions: warranty, repair shop, replacement battery" },
+      { type: "list", items: [
+        "Warranty: if the battery is less than two years old and you used the original charger, contact the seller first. Do not take anything apart.",
+        "Repair shop: they measure voltage, test the charger and the BMS, replace a fuse or a connector. Ask for a quote before any work.",
+        "Replacement: if the battery is old or damaged, compare the price of a new battery with a repair. Check voltage, capacity and connector: [understanding 36, 48 and 52 V batteries](/ebike-battery-voltage-36v-48v) and [replacement battery cost](/ebike-battery-replacement-cost).",
+        "Replacement is not always urgent: before you spend, have the diagnosis confirmed."
+      ]},
+      { type: "tip", text: "A battery that won't charge is not necessarily worn out. After the repair, track its SoH in BatLife: you will see whether it has recovered its capacity, and [how to read your battery's SoH](/understand-ebike-battery-soh)." }
+    ]
+  },
 ];
 
 // Index par slug construit une seule fois : recherche en O(1) au lieu de .find() à chaque rendu.

@@ -101,7 +101,7 @@ export default function About({ uiLang = "fr" }) {
 
       <p className="flex flex-wrap gap-4 text-sm fade-up">
         <Link to={withLang("/guide", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.guide}</Link>
-        <Link to={withLang("/articles", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.articles}</Link>
+        <Link to={withLang("/", isEn)} className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{t.articles}</Link>
       </p>
     </div>
   );

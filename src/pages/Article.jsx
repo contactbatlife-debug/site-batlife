@@ -71,6 +71,10 @@ const CTA_BY_PAIR = {
     fr: { title: "Vérifiez l'état de votre batterie", text: "BatLife estime la santé de votre batterie à chaque charge. Si elle faiblit, vous le voyez avant la panne." },
     en: { title: "Check your battery's health", text: "BatLife estimates your battery's health after every charge. If it weakens, you see it before it fails." },
   },
+  "wont-charge": {
+    fr: { title: "Suivez la santé de votre batterie dans BatLife", text: "Après une réparation ou une longue décharge, BatLife estime le SoH de votre batterie à chaque charge. Gratuit et sans compte." },
+    en: { title: "Track your battery's health in BatLife", text: "After a repair or a long discharge, BatLife estimates your battery's SoH after every charge. Free, no account required." },
+  },
 };
 
 function Block({ block, id }) {
@@ -188,7 +192,7 @@ export default function Article() {
       <div className="text-center py-20">
         <div className="text-4xl mb-4">🔍</div>
         <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>Cet article n'existe pas.</p>
-        <Link to="/articles" className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>← Tous les articles</Link>
+        <Link to="/" className="text-sm font-semibold" style={{ color: "var(--accent-cyan)" }}>← Tous les articles</Link>
       </div>
     );
   }
@@ -228,7 +232,7 @@ export default function Article() {
         <div className="h-full transition-[width] duration-150" style={{ width: `${progress}%`, background: "linear-gradient(90deg,#38bdf8,#818cf8,#4ade80)" }} />
       </div>
 
-      <Link to={withLang("/articles", article.lang === "en")} className="inline-block text-sm mb-6 fade-up" style={{ color: "var(--accent-cyan)" }}>
+      <Link to={withLang("/", article.lang === "en")} className="inline-block text-sm mb-6 fade-up" style={{ color: "var(--accent-cyan)" }}>
         {article.lang === "en" ? "← All articles" : "← Tous les articles"}
       </Link>
 
