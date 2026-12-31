@@ -3,6 +3,7 @@ import VideoEmbed from "./VideoEmbed";
 const WEB_APP_URL = "https://batlife.app/?utm_source=blog&utm_medium=home_brief&utm_campaign=home";
 
 // Vidéos YouTube de présentation de BatLife (34 s) : version française et version anglaise.
+// Les deux vidéos sont au format vertical (Short) : cadre 9:16.
 const VIDEO_IDS = { fr: "Le18WVFCVv4", en: "WXSuj4BV2ZM" };
 
 // Les vœux 2027 s'affichent jusqu'au 31 janvier 2027 inclus (1er février 2027 à minuit, heure locale).
@@ -49,7 +50,7 @@ export default function HomeIntro({ lang = "fr" }) {
         <p className="text-xs mb-1" style={{ color: "var(--text-label)" }}>
           {t.videoNote}
         </p>
-        <VideoEmbed videoId={videoId} title={t.videoTitle} vertical={isEn} />
+        <VideoEmbed videoId={videoId} title={t.videoTitle} vertical />
         <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer"
           data-umami-event="app_click" data-umami-event-placement="home_brief"
           className="inline-block px-4 py-2 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5"
