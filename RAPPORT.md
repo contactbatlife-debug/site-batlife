@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 30 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés. Le déploiement automatique GitHub Actions est actif depuis le 27/12/2026. Le nouvel accueil FR/EN, ses redirections, le logo, les cartes de vœux, le nouvel article du sujet 1 et le nettoyage du code sont commités et poussés sur la branche `brouillon` le 30/12/2026, sans déploiement (mise en ligne prévue le 31/12/2026 sur `main`).
+Mis à jour le 31 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés. Le déploiement automatique GitHub Actions est actif depuis le 27/12/2026. Le nouvel accueil FR/EN, ses redirections, le logo, les cartes de vœux, le nouvel article du sujet 1, les vidéos de présentation sur l'accueil et le nettoyage du code sont sur la branche `brouillon`, sans déploiement (mise en ligne prévue le 31/12/2026 sur `main`).
 
 ---
 
@@ -159,6 +159,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
   - nouveau logo (`public/logo.png`, `public/icon-192.png`, `public/icon-512.png`, `public/apple-touch-icon.png`, ancien `public/favicon.svg` supprimé, `index.html`, `src/lib/seo.js`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`) ;
   - nouvel accueil FR/EN et redirections (`src/pages/Home.jsx`, `src/components/HomeIntro.jsx`, `src/pages/Blog.jsx`, `src/App.jsx`, `src/lib/lang.js`, `src/lib/seo.js`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`, `src/pages/About.jsx`, `src/pages/Article.jsx`, `src/pages/Guide.jsx`, `index.html`, `public/_redirects`, `scripts/prerender.mjs`) ;
   - carte de vœux (`public/voeux/`, `src/components/HomeIntro.jsx`) ;
+  - vidéos YouTube de présentation sur l'accueil, française et anglaise (`src/components/HomeIntro.jsx`, `src/components/VideoEmbed.jsx`) ;
   - documentation (`COMPTE-RENDU-BLOG.md`, `RAPPORT.md`, `COMPTE-RENDU-BLOG.docx`).
 - Les fichiers temporaires `.wrangler/` sont ignorés par Git.
 - `dist/` est reconstruit avec ces changements (36 pages : 30 articles, accueil `/` et `/en/articles`, `/guide` et `/en/guide`, `/a-propos` et `/en/about` ; sitemap à 36 URL, sans `/articles`).
@@ -203,3 +204,10 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 - **Nettoyage** : la recherche et le thème ne restent plus actifs en changeant de langue (`key={lang}` sur `Blog` dans `src/pages/Home.jsx`). L'ancien état de langue `uiLang`, `changeLang`, `LANG_KEY` et `localStorage` est retiré de `src/App.jsx` ; `viewLang` suit l'article ou l'adresse. `URL_LANG_PAGES` est dérivé de `EN_PATHS` dans `src/lib/lang.js` et utilisé par `Navbar.jsx`. `defaultTitle` et le JSON-LD `WebSite` par défaut sont retirés de `src/lib/seo.js` ; `lastmod` inutilisé et un commentaire périmé sont retirés de `scripts/prerender.mjs`.
 - **Vérifié en local** : `npm run build` passe (36 pages) ; HTML FR et EN avec le bloc, le bouton, la carte de vœux et 15 cartes chacun ; JSON-LD `Blog` à 15 articles par langue ; 404 en `noindex` sans JSON-LD ; sitemap à 36 URL ; `/articles` redirige vers `/` dans le navigateur ; une recherche « hiver » sur `/` puis le passage à `/en/articles` efface la recherche et affiche 15 articles EN.
 - **État** : rien n'est commité ni poussé. Mise en ligne prévue le 31/12/2026 avec le logo et les cartes de vœux. Documentation mise à jour (`COMPTE-RENDU-BLOG.md`, `RAPPORT.md`, `COMPTE-RENDU-BLOG.docx`).
+
+## Mise à jour du 31 décembre 2026
+
+- **Vidéos YouTube de présentation sur l'accueil (en local)** : deux vidéos de la chaîne YouTube « BatLife Appli » (34 s, intégration autorisée) sont ajoutées dans le bloc « BatLife en bref » / « BatLife in brief », entre le texte de présentation et le bouton batlife.app. Sur `/` : « BatLife — suivez la santé de votre batterie de VAE » (`Le18WVFCVv4`), cadre 16:9. Sur `/en/articles` : « BatLife — track your e-bike battery health » (`WXSuj4BV2ZM`, format Short), cadre vertical 9:16 limité à 280 px de large et centré (`vertical` sur `VideoEmbed`). Chaque page affiche la vidéo de sa langue. Notes « BatLife en vidéo (34 s) » en FR et « BatLife in video (34 s) » en EN ; titre du cadre (`title`) dans la langue de la page. Code : `src/components/HomeIntro.jsx` (`VIDEO_IDS`, composant `VideoEmbed`). `src/components/VideoEmbed.jsx` ajoute `loading="lazy"` au cadre YouTube, pour ne pas charger la vidéo avant que le visiteur n'approche de la zone.
+- **Vérifié après build** : 38 pages, sitemap à 38 URL ; `/` contient un cadre `youtube.com/embed/Le18WVFCVv4` en 16:9 (`pb-[56.25%]`) et `/en/articles` un cadre `youtube.com/embed/WXSuj4BV2ZM` en 9:16 (`pb-[177.78%]`, `max-w-[280px]`, centré), chacun avec `loading="lazy"` et le bon titre. Rendu visuel dans le navigateur non vérifié.
+- **Documents** : `COMPTE-RENDU-BLOG.md` (en-tête, section 3 « Composants riches » et « Accueil FR et EN », section 7 « Vidéos », historique 31/12), `RAPPORT.md` (cette mise à jour, état du dossier) et `COMPTE-RENDU-BLOG.docx` régénéré depuis le Markdown.
+- **État** : pas encore commité. Mise en ligne prévue le 31/12/2026 sur `main`.
