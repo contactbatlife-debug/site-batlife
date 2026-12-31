@@ -1,7 +1,7 @@
 # Compte rendu — 14 décembre 2026
 
 Revue du site, corrections faites, et ce qu'il reste à faire.
-Mis à jour le 31 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés. Le déploiement automatique GitHub Actions est actif depuis le 27/12/2026. Le nouvel accueil FR/EN, ses redirections, le logo, les cartes de vœux, le nouvel article du sujet 1, les vidéos de présentation sur l'accueil et le nettoyage du code sont sur la branche `brouillon`, sans déploiement (mise en ligne prévue le 31/12/2026 sur `main`).
+Mis à jour le 31 décembre 2026 : les lots accessibilité, contenu, images, sommaire, signature, accueil par langue, le nettoyage des images, la langue pilotée par l'adresse, l'encadré « À retenir », les cartes WebP, l'article sécurité et la surveillance de `public/og` sont commités et poussés. Le déploiement automatique GitHub Actions est actif depuis le 27/12/2026. Le nouvel accueil FR/EN, ses redirections, le logo, les cartes de vœux, le nouvel article du sujet 1, les vidéos de présentation sur l'accueil et le nettoyage du code sont publiés sur `main` depuis le 31/12/2026 (déploiement Cloudflare Pages réussi, commit `bd90ef7`).
 
 ---
 
@@ -155,7 +155,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 ## 3. État actuel du dossier
 
 - Historique des commits : cette liste n'est plus tenue à jour ici. Pour voir tous les commits en ligne, avec leur numéro et leur message, lancez `git log --oneline` ou ouvrez la page Commits du dépôt GitHub.
-- Changements locaux en attente (mise en ligne prévue le 31/12/2026) :
+- Changements publiés le 31/12/2026 (commit `bd90ef7`) :
   - nouveau logo (`public/logo.png`, `public/icon-192.png`, `public/icon-512.png`, `public/apple-touch-icon.png`, ancien `public/favicon.svg` supprimé, `index.html`, `src/lib/seo.js`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`) ;
   - nouvel accueil FR/EN et redirections (`src/pages/Home.jsx`, `src/components/HomeIntro.jsx`, `src/pages/Blog.jsx`, `src/App.jsx`, `src/lib/lang.js`, `src/lib/seo.js`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`, `src/pages/About.jsx`, `src/pages/Article.jsx`, `src/pages/Guide.jsx`, `index.html`, `public/_redirects`, `scripts/prerender.mjs`) ;
   - carte de vœux (`public/voeux/`, `src/components/HomeIntro.jsx`) ;
@@ -207,7 +207,7 @@ Pourquoi votre autonomie VAE chute en hiver (et comment la récupérer)
 
 ## Mise à jour du 31 décembre 2026
 
-- **Vidéos YouTube de présentation sur l'accueil (en local)** : deux vidéos de la chaîne YouTube « BatLife Appli » (34 s, intégration autorisée) sont ajoutées dans le bloc « BatLife en bref » / « BatLife in brief », entre le texte de présentation et le bouton batlife.app. Sur `/` : « BatLife — suivez la santé de votre batterie de VAE » (`Le18WVFCVv4`), cadre 16:9. Sur `/en/articles` : « BatLife — track your e-bike battery health » (`WXSuj4BV2ZM`, format Short), cadre vertical 9:16 limité à 280 px de large et centré (`vertical` sur `VideoEmbed`). Chaque page affiche la vidéo de sa langue. Notes « BatLife en vidéo (34 s) » en FR et « BatLife in video (34 s) » en EN ; titre du cadre (`title`) dans la langue de la page. Code : `src/components/HomeIntro.jsx` (`VIDEO_IDS`, composant `VideoEmbed`). `src/components/VideoEmbed.jsx` ajoute `loading="lazy"` au cadre YouTube, pour ne pas charger la vidéo avant que le visiteur n'approche de la zone.
+- **Vidéos YouTube de présentation sur l'accueil (publié)** : deux vidéos de la chaîne YouTube « BatLife Appli » (34 s, intégration autorisée) sont ajoutées dans le bloc « BatLife en bref » / « BatLife in brief », entre le texte de présentation et le bouton batlife.app. Sur `/` : « BatLife — suivez la santé de votre batterie de VAE » (`Le18WVFCVv4`), cadre 16:9. Sur `/en/articles` : « BatLife — track your e-bike battery health » (`WXSuj4BV2ZM`, format Short), cadre vertical 9:16 limité à 280 px de large et centré (`vertical` sur `VideoEmbed`). Chaque page affiche la vidéo de sa langue. Notes « BatLife en vidéo (34 s) » en FR et « BatLife in video (34 s) » en EN ; titre du cadre (`title`) dans la langue de la page. Code : `src/components/HomeIntro.jsx` (`VIDEO_IDS`, composant `VideoEmbed`). `src/components/VideoEmbed.jsx` ajoute `loading="lazy"` au cadre YouTube, pour ne pas charger la vidéo avant que le visiteur n'approche de la zone.
 - **Vérifié après build** : 38 pages, sitemap à 38 URL ; `/` contient un cadre `youtube.com/embed/Le18WVFCVv4` en 16:9 (`pb-[56.25%]`) et `/en/articles` un cadre `youtube.com/embed/WXSuj4BV2ZM` en 9:16 (`pb-[177.78%]`, `max-w-[280px]`, centré), chacun avec `loading="lazy"` et le bon titre. Rendu visuel dans le navigateur non vérifié.
 - **Documents** : `COMPTE-RENDU-BLOG.md` (en-tête, section 3 « Composants riches » et « Accueil FR et EN », section 7 « Vidéos », historique 31/12), `RAPPORT.md` (cette mise à jour, état du dossier) et `COMPTE-RENDU-BLOG.docx` régénéré depuis le Markdown.
-- **État** : pas encore commité. Mise en ligne prévue le 31/12/2026 sur `main`.
+- **État** : commit `bd90ef7`, poussé sur `main`, déployé sur Cloudflare Pages le 31/12/2026 (run GitHub Actions réussi). Vérifié en ligne : `/` (vidéo française, cadre 16:9), `/en/articles` (vidéo anglaise, cadre 9:16), 301 `/articles` → `/`, icônes, 2 pages de l'article du sujet 1, `/guide`, `/a-propos` et leurs versions EN, sitemap à 38 URL.
