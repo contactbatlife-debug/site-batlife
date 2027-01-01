@@ -7,6 +7,7 @@ import { coverFor } from "../lib/seo";
 import { imageAlt } from "../data/imageAlts";
 import { relatedFor } from "../data/guide";
 import { withLang } from "../lib/lang";
+import { socialShareUrl } from "../lib/utm";
 
 // Transforme les liens internes au format [texte](/slug) en vrais liens.
 function renderText(text) {
@@ -204,6 +205,8 @@ export default function Article() {
   ].slice(0, 2);
 
   const url = typeof window !== "undefined" ? window.location.href : "";
+  // Liens de partage avec UTM, pour savoir quel canal amène le visiteur puis le clic vers l'appli.
+  const shareUrl = (channel) => socialShareUrl(url, channel, article.slug);
 
   // Sommaire : construit à partir des titres de section (h2) de l'article.
   const sections = article.content
@@ -219,7 +222,7 @@ export default function Article() {
     : { title: "Prêt à prendre soin de votre batterie ?", text: "BatLife est gratuit, sans compte, et vos données restent sur votre appareil." });
 
   const copyLink = () => {
-    navigator.clipboard?.writeText(url).then(() => {
+    navigator.clipboard?.writeText(shareUrl("copy")).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }).catch(() => {});
@@ -368,7 +371,7 @@ export default function Article() {
       {/* Partage */}
       <div className="flex flex-wrap items-center gap-2 mt-8 pt-6" style={{ borderTop: "0.5px solid rgba(255,255,255,0.08)" }}>
         <span className="text-xs mr-1" style={{ color: "var(--text-label)" }}>{article.lang === "en" ? "Share:" : "Partager :"}</span>
-        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl("linkedin"))}`}
           target="_blank" rel="noopener noreferrer"
           className="px-3 py-1.5 rounded-lg text-xs font-semibold"
           style={{ background: "rgba(56,189,248,0.1)", border: "0.5px solid rgba(56,189,248,0.3)", color: "var(--accent-cyan)" }}>
@@ -381,7 +384,7 @@ export default function Article() {
             : (article.lang === "en" ? "🔗 Copy link" : "🔗 Copier le lien")}
         </button>
         {canShare && (
-          <button onClick={() => navigator.share({ title: article.title, url }).catch(() => {})}
+          <button onClick={() => navigator.share({ title: article.title, url: shareUrl("share") }).catch(() => {})}
             className="px-3 py-1.5 rounded-lg text-xs font-semibold"
             style={{ background: "rgba(168,85,247,0.1)", border: "0.5px solid rgba(168,85,247,0.3)", color: "var(--accent-purple)" }}>
             📤 Partager

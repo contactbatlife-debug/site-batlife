@@ -20,7 +20,7 @@
 >
 > Mise à jour du 31/12/2026 (publié le même jour) : les vidéos YouTube de présentation de BatLife (34 s) sont intégrées sur l'accueil, dans le bloc « BatLife en bref » / « BatLife in brief » : version française sur `/`, version anglaise sur `/en/articles`, les deux en cadre vertical 9:16 (les deux vidéos sont au format Short). Documentation mise à jour.
 >
-> Mise à jour du 01/01/2027 : données structurées `VideoObject` pour les deux vidéos de présentation de l'accueil, dans le HTML pré-rendu de `/` et de `/en/articles` (dans le même bloc JSON-LD que `Blog`, avec `@graph`).
+> Mise à jour du 01/01/2027 : données structurées `VideoObject` pour les deux vidéos de présentation de l'accueil, dans le HTML pré-rendu de `/` et de `/en/articles` (dans le même bloc JSON-LD que `Blog`, avec `@graph`). Même jour : paramètres UTM sur les liens de partage et report du canal d'arrivée dans `utm_content` des liens vers l'appli.
 
 # 1. Stack technique
 
@@ -53,7 +53,7 @@
 - **Liens entre articles :** un encadré « Pour aller plus loin » (ou « Go further ») en fin de texte, avant la FAQ, donne 3 liens vers les sujets voisins, dans la langue de l'article. Choix des voisins dans `src/data/guide.js` (`RELATED_PAIRS`).
 - **Texte alternatif des images :** une phrase par sujet et par langue dans `src/data/imageAlts.js`, utilisée en tête d'article et sur les cartes. Les lecteurs d'écran et Google Images disposent donc d'une description.
 - **Menu et pied de page sur les pages anglaises :** la langue du menu, du bouton « Ouvrir l'app » / « Open app » et du pied de page suit celle de l'article affiché ou de l'adresse (`src/App.jsx`, `viewLang`). Un article anglais est en anglais de haut en bas.
-- **Partage :** boutons LinkedIn, copie du lien et partage natif mobile (Web Share API).
+- **Partage :** boutons LinkedIn, copie du lien et partage natif mobile (Web Share API). Chaque lien partagé porte des paramètres UTM : `utm_source=linkedin` (LinkedIn), `utm_source=copy` (copie du lien) ou `utm_source=share` (partage natif), `utm_medium=social` et `utm_campaign=article_<slug>`. Si un visiteur arrive avec un `utm_source` dans l'adresse, ce canal est reporté dans `utm_content` sur les liens vers batlife.app (voir section 6).
 - **Composants riches :** encadrés « Astuce » (vert) et « Attention » (orange), intégration YouTube via `VideoEmbed`, intégration Instagram via un bloc `{ type: "instagram" }`. Le script Instagram ne se charge que sur les pages qui en contiennent un ; un titre (« Publication Instagram » / « Instagram post ») est ajouté au cadre après son chargement. La vidéo YouTube de présentation de BatLife est intégrée sur l'accueil (voir « Accueil FR et EN »). Le cadre YouTube se charge en différé (`loading="lazy"`). Cadre 16:9 par défaut ; l'option `vertical` donne un cadre 9:16 (format Short), limité à 280 px de large. Les deux vidéos de l'accueil utilisent `vertical`.
 - **Questions fréquentes :** 2 à 4 questions/réponses par article, affichées en fin d'article sous « Questions fréquentes » (titres `h3`), et déclarées en `FAQPage` pour Google.
 - **Appel à l'action :** bouton « Découvrir BatLife » en fin d'article, dont le texte s'adapte au thème (calibration, SoH, hivernage, prix…) et qui renvoie aussi vers le guide d'installation.
@@ -101,7 +101,7 @@
 Ce que le code envoie déjà :
 
 - un événement `app_click`, avec l'emplacement dans `placement` : `navbar` (menu « Ouvrir l'app »), `home_brief` (bloc « BatLife en bref » sur les deux accueils), `about_web` et `about_play_store` (page À propos), `article_cta` (bouton de fin d'article, avec le slug dans l'URL de la page et le thème dans `topic`) et `footer_play_store` (pied de page « Play Store ») ;
-- des UTM cohérents sur les liens vers l'app web : `utm_source=blog`, `utm_medium=nav` (menu), `utm_medium=home_brief` (accueil) ou `utm_medium=cta` (article), avec `utm_campaign=all_pages`, `home` ou `article_<slug>`.
+- des UTM cohérents sur les liens vers l'app web : `utm_source=blog`, `utm_medium=nav` (menu), `utm_medium=home_brief` (accueil) ou `utm_medium=cta` (article), avec `utm_campaign=all_pages`, `home` ou `article_<slug>`. Si la page a été ouverte depuis un lien partagé (`utm_source` dans l'adresse, par exemple `linkedin`), ce canal est ajouté au clic dans `utm_content` (`utm_content=linkedin`).
 
 **Compte et site :** le compte Umami Cloud est créé (plan Hobby, région UE) et le site `blog.batlife.app` est ajouté.
 
@@ -171,6 +171,7 @@ Ce que le code envoie déjà :
 - **30/12/2026 (en local, pas publié) :** article du sujet 1 « Batterie de vélo électrique qui ne charge plus : causes et solutions » en FR et EN (`wont-charge`), avec CTA, liens voisins, section « Entretien et calibrage » du guide, texte alternatif, couverture `public/og/wont-charge.jpg` et carte WebP ; build à 38 pages, sitemap à 38 URL, `hreflang` et `FAQPage` sur les deux pages. Image de vœux 2027 corrigée (fautes « sughaite » et « cheque ») : `public/voeux/voeux-2027-reseaux-web.jpg` et `voeux-2027-reseaux.jpg`, texte alternatif mis à jour. Sujet 7 de `SUJETS-ARTICLES.md` : easyJet et Ryanair sourcées, Transavia et Lufthansa retirées, règle TER Centre-Val de Loire vérifiée (recharge interdite à bord), liste de ce qu'il faudra revérifier avant publication. Commit local et push sur la branche `brouillon`, sans déploiement (le workflow ne déploie que `main`).
 - **31/12/2026 (publié) :** vidéos YouTube de présentation de BatLife (chaîne BatLife Appli, 34 s, intégration autorisée) ajoutées sur l'accueil, dans le bloc « BatLife en bref » / « BatLife in brief » (`src/components/HomeIntro.jsx`), avant le bouton batlife.app : « BatLife — suivez la santé de votre batterie de VAE » (`Le18WVFCVv4`) sur `/` et « BatLife — track your e-bike battery health » (`WXSuj4BV2ZM`, format Short) sur `/en/articles`. Note « BatLife en vidéo (34 s) » en FR, « BatLife in video (34 s) » en EN ; titre du cadre dans la langue de la page. Les identifiants sont dans `VIDEO_IDS` (un par langue). `src/components/VideoEmbed.jsx` : chargement différé (`loading="lazy"`) et option `vertical` (cadre 9:16, largeur 280 px, centré). La vidéo française est d'abord restée en 16:9 ; corrigé le même jour : les deux vidéos sont au format Short, donc les deux sont en cadre 9:16 (`vertical` sur les deux). Documentation mise à jour (`COMPTE-RENDU-BLOG.md`, `RAPPORT.md`, `COMPTE-RENDU-BLOG.docx`). Commit `bd90ef7` et correction, poussés sur `main`, déployés sur Cloudflare Pages le 31/12/2026.
 - **01/01/2027 :** données structurées `VideoObject` pour les deux vidéos de présentation de l'accueil, dans le JSON-LD pré-rendu de `/` et de `/en/articles`. Le `@graph` de chaque accueil contient maintenant deux nœuds : `Blog` (comme avant) et `VideoObject` (`name`, `description` dans la langue de la page, `thumbnailUrl` = `maxresdefault.jpg`, `uploadDate`, `duration` = `PT34S`, `embedUrl`, `publisher` BatLife avec le logo). Métadonnées reprises de la chaîne « BatLife Appli » : `Le18WVFCVv4` publiée le 31/12/2026 à 11:50:59 UTC, `WXSuj4BV2ZM` publiée le 31/12/2026 à 13:04:49 UTC. Code : `src/lib/seo.js` (`HOME_VIDEOS`, branche accueil de `headForRoute`). Documentation mise à jour (`COMPTE-RENDU-BLOG.md`, `RAPPORT.md`, `COMPTE-RENDU-BLOG.docx`). Commit `c6cee6c`, poussé sur `main`, déployé sur Cloudflare Pages le 01/01/2027.
+- **01/01/2027 (liens de partage) :** les liens partagés depuis un article portent des UTM (`utm_source=linkedin`, `copy` ou `share`, `utm_medium=social`, `utm_campaign=article_<slug>`). Le canal d'arrivée (`utm_source` de l'adresse) est reporté dans `utm_content` sur les liens vers batlife.app, pour savoir quel réseau amène les clics vers l'appli. Code : `src/lib/utm.js` (`socialShareUrl`), `src/pages/Article.jsx` (LinkedIn, copie, partage natif), `src/main.jsx` (écouteur de clic sur les liens `https://batlife.app`).
 
 # 9. Feuille de route
 
@@ -180,7 +181,6 @@ Ce que le code envoie déjà :
 - Publier la vidéo hivernale sur les réseaux sociaux.
 - Vérifier dans Search Console que les anciennes URLs redirigées ont disparu et que les nouvelles pages sont indexées.
 - Contrôler dans Search Console l'indexation des 18 adresses anglaises demandées le 24 et le 27/12/2026, puis les rapports `hreflang`. Le code est bon sur les 30 articles ; Search Console peut encore signaler d'anciennes paires.
-- Ajouter les paramètres UTM aux liens partagés sur les réseaux sociaux (non fait dans le code aujourd'hui).
 - Après 30 jours de mesure, analyser les pages vues et les clics `app_click` par article et par emplacement.
 
 **Moyen terme**
