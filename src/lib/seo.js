@@ -7,6 +7,25 @@
 // ============================================================
 import articles, { articlesBySlug } from "../data/articles.js";
 
+// Vidéos YouTube de présentation BatLife (34 s) affichées sur l'accueil.
+// Titre, description et date de publication viennent de la chaîne « BatLife Appli ».
+const HOME_VIDEOS = {
+  fr: {
+    id: "Le18WVFCVv4",
+    name: "BatLife — suivez la santé de votre batterie de VAE",
+    description:
+      "BatLife en 30 secondes : suivez votre autonomie, enregistrez vos trajets GPS, consultez vos statistiques, échangez avec le coach batterie, gagnez des badges et utilisez les outils d'entretien.",
+    uploadDate: "2026-12-31T11:50:59+00:00",
+  },
+  en: {
+    id: "WXSuj4BV2ZM",
+    name: "BatLife — track your e-bike battery health",
+    description:
+      "BatLife in 30 seconds: track your range, record GPS rides, check your stats, meet the battery coach, earn badges and use the handy tools.",
+    uploadDate: "2026-12-31T13:04:49+00:00",
+  },
+};
+
 export const SITE = {
   name: "BatLife",
   url: "https://blog.batlife.app",
@@ -85,6 +104,7 @@ export function headForRoute(pathname) {
     const description = isEn
       ? "Tutorials and care tips to make your e-bike or scooter battery last longer: winter storage, calibration, SoH, installing the app."
       : "Tutoriels et conseils d'entretien pour prolonger la durée de vie de votre batterie : hivernage, calibration, SoH, installation de l'app.";
+    const video = HOME_VIDEOS[isEn ? "en" : "fr"];
     return {
       ...base,
       title,
@@ -94,21 +114,41 @@ export function headForRoute(pathname) {
       ogLocale: isEn ? "en_US" : "fr_FR",
       jsonld: {
         "@context": "https://schema.org",
-        "@type": "Blog",
-        name: isEn ? `The ${SITE.name} blog` : `Le blog ${SITE.name}`,
-        url: canonical,
-        description,
-        inLanguage: isEn ? "en-US" : "fr-FR",
-        blogPost: articles
-          .filter((a) => a.lang === (isEn ? "en" : "fr"))
-          .sort((a, b) => b.date.localeCompare(a.date))
-          .map((a) => ({
-            "@type": "BlogPosting",
-            headline: a.title,
-            url: abs(`/${a.slug}`),
-            datePublished: a.date,
-            dateModified: modifiedFor(a),
-          })),
+        "@graph": [
+          {
+            "@type": "Blog",
+            name: isEn ? `The ${SITE.name} blog` : `Le blog ${SITE.name}`,
+            url: canonical,
+            description,
+            inLanguage: isEn ? "en-US" : "fr-FR",
+            blogPost: articles
+              .filter((a) => a.lang === (isEn ? "en" : "fr"))
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .map((a) => ({
+                "@type": "BlogPosting",
+                headline: a.title,
+                url: abs(`/${a.slug}`),
+                datePublished: a.date,
+                dateModified: modifiedFor(a),
+              })),
+          },
+          // Vidéo de présentation de l'accueil, dans la langue de la page.
+          {
+            "@type": "VideoObject",
+            name: video.name,
+            description: video.description,
+            thumbnailUrl: [`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`],
+            uploadDate: video.uploadDate,
+            duration: "PT34S",
+            embedUrl: `https://www.youtube.com/embed/${video.id}`,
+            publisher: {
+              "@type": "Organization",
+              name: SITE.name,
+              url: abs("/"),
+              logo: { "@type": "ImageObject", url: abs("/icon-512.png") },
+            },
+          },
+        ],
       },
     };
   }
